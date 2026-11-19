@@ -1,0 +1,482 @@
+{
+ "version": "2026-11-19",
+ "note": "Fictional held-out paragraphs written for the retest of Nov 24, 2026. No real people.",
+ "paragraphs": [
+  {
+   "id": "H01",
+   "original": "Since 2022, I manage a waste bank on my street. Last month, we collected almost 300 kilograms of plastic bottles and sold them to recycling factory in the next town. The money pay for school books for twelve children whose parents work as street cleaners.",
+   "reference": "Since 2022, I have managed a waste bank on my street. Last month, we collected almost 300 kilograms of plastic bottles and sold them to a recycling factory in the next town. The money pays for school books for twelve children whose parents work as street cleaners.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "manage",
+       "have managed"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "manage",
+        "have been managing"
+       ]
+      ],
+      [
+       [
+        "I manage",
+        "I've managed"
+       ]
+      ],
+      [
+       [
+        "I manage",
+        "I've been managing"
+       ]
+      ]
+     ],
+     "cue_in_prompt": true
+    },
+    {
+     "category": "article",
+     "edits": [
+      [
+       "",
+       "a"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "",
+        "the"
+       ]
+      ],
+      [
+       [
+        "factory",
+        "factories"
+       ]
+      ]
+     ]
+    },
+    {
+     "category": "subject-verb agreement",
+     "edits": [
+      [
+       "pay",
+       "pays"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "pay",
+        "paid"
+       ]
+      ]
+     ]
+    }
+   ],
+   "optional": [
+    [
+     "school books",
+     "schoolbooks"
+    ]
+   ],
+   "traps": [
+    "collected"
+   ]
+  },
+  {
+   "id": "H02",
+   "original": "When I was a second-year student, I join the campus newspaper as a reporter. Two years ago, I become its editor, and now I lead a team of nine writers. This work has taught me to check every facts before we print a story.",
+   "reference": "When I was a second-year student, I joined the campus newspaper as a reporter. Two years ago, I became its editor, and now I lead a team of nine writers. This work has taught me to check every fact before we print a story.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "join",
+       "joined"
+      ]
+     ],
+     "alternatives": [],
+     "cue_in_prompt": true
+    },
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "become",
+       "became"
+      ]
+     ],
+     "alternatives": [],
+     "cue_in_prompt": false
+    },
+    {
+     "category": "noun number",
+     "edits": [
+      [
+       "facts",
+       "fact"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "every",
+        "all"
+       ]
+      ],
+      [
+       [
+        "every",
+        "all the"
+       ]
+      ],
+      [
+       [
+        "every",
+        "the"
+       ]
+      ]
+     ]
+    }
+   ],
+   "optional": [
+    [
+     "editor, and",
+     "editor and"
+    ]
+   ],
+   "traps": [
+    "lead"
+   ]
+  },
+  {
+   "id": "H03",
+   "original": "My younger brother is deaf, so I start learning sign language when I was nine years old. Since 2021, I have taught basic signs to teachers at three primary schools. Many teachers still thinks that deaf children cannot participate on regular lessons.",
+   "reference": "My younger brother is deaf, so I started learning sign language when I was nine years old. Since 2021, I have taught basic signs to teachers at three primary schools. Many teachers still think that deaf children cannot participate in regular lessons.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "start",
+       "started"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "start",
+        "began"
+       ]
+      ]
+     ],
+     "cue_in_prompt": true
+    },
+    {
+     "category": "subject-verb agreement",
+     "edits": [
+      [
+       "thinks",
+       "think"
+      ]
+     ],
+     "alternatives": []
+    },
+    {
+     "category": "preposition",
+     "edits": [
+      [
+       "on",
+       "in"
+      ]
+     ],
+     "alternatives": []
+    }
+   ],
+   "optional": [],
+   "traps": [
+    "have taught"
+   ]
+  },
+  {
+   "id": "H04",
+   "original": "Last semester, my classmates and I test the water in the river behind our campus. We found that the level of lead was three times higher from the safe limit. Since that day, I have wanted to studying environmental chemistry so that I can protect rivers like this one.",
+   "reference": "Last semester, my classmates and I tested the water in the river behind our campus. We found that the level of lead was three times higher than the safe limit. Since that day, I have wanted to study environmental chemistry so that I can protect rivers like this one.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "test",
+       "tested"
+      ]
+     ],
+     "alternatives": [],
+     "cue_in_prompt": false
+    },
+    {
+     "category": "preposition",
+     "edits": [
+      [
+       "from",
+       "than"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "higher from",
+        ""
+       ]
+      ],
+      [
+       [
+        "higher from",
+        "above"
+       ]
+      ]
+     ]
+    },
+    {
+     "category": "verb form",
+     "edits": [
+      [
+       "studying",
+       "study"
+      ]
+     ],
+     "alternatives": []
+    }
+   ],
+   "optional": [
+    [
+     "chemistry so",
+     "chemistry, so"
+    ],
+    [
+     "so that",
+     "so"
+    ]
+   ],
+   "traps": [
+    "have wanted"
+   ]
+  },
+  {
+   "id": "H05",
+   "original": "During my internship at the city transport office, I analysed travel data and organised a survey of two hundred bus passengers. Many of them travelled more than an hour to reach the city centre. I hope this master's programme will teach me to design routes that favour people who walk and cycle.",
+   "reference": "During my internship at the city transport office, I analysed travel data and organised a survey of two hundred bus passengers. Many of them travelled more than an hour to reach the city centre. I hope this master's programme will teach me to design routes that favour people who walk and cycle.",
+   "errors": [],
+   "optional": [],
+   "traps": []
+  },
+  {
+   "id": "H06",
+   "original": "In 2021, we had only one old laptop in the robotics club, so fifteen members must share it. I wrote a proposal to a local company, and they gave us five used computer. Last july, our team won second place in a national competition.",
+   "reference": "In 2021, we had only one old laptop in the robotics club, so fifteen members had to share it. I wrote a proposal to a local company, and they gave us five used computers. Last July, our team won second place in a national competition.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "must",
+       "had to"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "must",
+        "needed to"
+       ]
+      ]
+     ],
+     "cue_in_prompt": true
+    },
+    {
+     "category": "noun number",
+     "edits": [
+      [
+       "computer",
+       "computers"
+      ]
+     ],
+     "alternatives": []
+    },
+    {
+     "category": "capitalization",
+     "edits": [
+      [
+       "july",
+       "July"
+      ]
+     ],
+     "alternatives": []
+    }
+   ],
+   "optional": [
+    [
+     "company, and",
+     "company and"
+    ],
+    [
+     "they",
+     "it"
+    ]
+   ],
+   "traps": [
+    "had",
+    "won"
+   ]
+  },
+  {
+   "id": "H07",
+   "original": "I have recorded folk songs in my grandmother's language since my first year at university. Every year, fewer children speak it at home, and most of the singers are now over seventy. In 2023, I uploaded sixty recordings to an open archive so that teachers could use them in class.",
+   "reference": "I have recorded folk songs in my grandmother's language since my first year at university. Every year, fewer children speak it at home, and most of the singers are now over seventy. In 2023, I uploaded sixty recordings to an open archive so that teachers could use them in class.",
+   "errors": [],
+   "optional": [],
+   "traps": []
+  },
+  {
+   "id": "H08",
+   "original": "Since last year, I am volunteering at a legal aid office that helps migrant workers. Most of them do not have a copy of their contract, so they cannot claim their unpaid wages. I want to study employment law and become lawyer who speaks for them.",
+   "reference": "Since last year, I have been volunteering at a legal aid office that helps migrant workers. Most of them do not have a copy of their contract, so they cannot claim their unpaid wages. I want to study employment law and become a lawyer who speaks for them.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "am",
+       "have been"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "am volunteering",
+        "have volunteered"
+       ]
+      ],
+      [
+       [
+        "I am",
+        "I've been"
+       ]
+      ],
+      [
+       [
+        "I am volunteering",
+        "I've volunteered"
+       ]
+      ]
+     ],
+     "cue_in_prompt": true
+    },
+    {
+     "category": "article",
+     "edits": [
+      [
+       "",
+       "a"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "",
+        "the"
+       ]
+      ]
+     ]
+    }
+   ],
+   "optional": [
+    [
+     "contract",
+     "contracts"
+    ],
+    [
+     "a copy",
+     "copies"
+    ]
+   ],
+   "traps": []
+  },
+  {
+   "id": "H09",
+   "original": "Last year, three of my friends stop their studies because of stress. At that time, students must wait six weeks to see the campus psychologist. I decided to trained as a peer supporter, and now I listen to two students every evening.",
+   "reference": "Last year, three of my friends stopped their studies because of stress. At that time, students had to wait six weeks to see the campus psychologist. I decided to train as a peer supporter, and now I listen to two students every evening.",
+   "errors": [
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "stop",
+       "stopped"
+      ]
+     ],
+     "alternatives": [],
+     "cue_in_prompt": true
+    },
+    {
+     "category": "verb tense",
+     "edits": [
+      [
+       "must",
+       "had to"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "must",
+        "needed to"
+       ]
+      ]
+     ],
+     "cue_in_prompt": false
+    },
+    {
+     "category": "verb form",
+     "edits": [
+      [
+       "trained",
+       "train"
+      ]
+     ],
+     "alternatives": [
+      [
+       [
+        "",
+        "be"
+       ]
+      ]
+     ]
+    }
+   ],
+   "optional": [
+    [
+     "supporter, and",
+     "supporter and"
+    ]
+   ],
+   "traps": [
+    "listen"
+   ]
+  },
+  {
+   "id": "H10",
+   "original": "My mother runs a small batik workshop that employs six women from our village. I keep the accounts and photograph every new design for our online shop. With a degree in business management, I hope to find buyers abroad and offer the workers a steady income.",
+   "reference": "My mother runs a small batik workshop that employs six women from our village. I keep the accounts and photograph every new design for our online shop. With a degree in business management, I hope to find buyers abroad and offer the workers a steady income.",
+   "errors": [],
+   "optional": [],
+   "traps": []
+  }
+ ]
+}

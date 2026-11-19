@@ -1,0 +1,3 @@
+# Keep test data byte-exact, so the SHA-256 values in the README match on every system.
+public/test/** -text
+docs/results/** -text

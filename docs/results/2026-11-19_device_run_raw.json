@@ -1,0 +1,1376 @@
+{
+ "test": "on-device-correction",
+ "path": "firebase-sdk-only-on-device",
+ "availability": null,
+ "finishedAt": "2026-11-19T07:43:21.181Z",
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+ "brands": [
+  {
+   "brand": "Not-A.Brand",
+   "version": "99"
+  },
+  {
+   "brand": "Google Chrome",
+   "version": "157"
+  },
+  {
+   "brand": "Chromium",
+   "version": "157"
+  }
+ ],
+ "hardwareConcurrency": 6,
+ "deviceMemoryGB": 8,
+ "runs": 3,
+ "results": [
+  {
+   "id": "P01",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Last year I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience makes me want to study education because I believe every child deserves a good teacher.",
+   "corrected": "Last year I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience makes me want to study education because I believe every child deserves a good teacher.",
+   "source": "on_device",
+   "ms": 10045
+  },
+  {
+   "id": "P02",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "corrected": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "source": "on_device",
+   "ms": 2198
+  },
+  {
+   "id": "P03",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have been working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "corrected": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have been working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "source": "on_device",
+   "ms": 2203
+  },
+  {
+   "id": "P04",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "During my final year, I led a team of five students in building a water filter for a primary school. The project taught me how to listen to users before designing a solution, and I want to deepen this skill through a master's degree in environmental engineering.",
+   "corrected": "During my final year, I led a team of five students in building a water filter for a primary school. The project taught me how to listen to users before designing a solution, and I want to deepen this skill through a master's degree in environmental engineering.",
+   "source": "on_device",
+   "ms": 2326
+  },
+  {
+   "id": "P05",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I will start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "corrected": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I will start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "source": "on_device",
+   "ms": 2973
+  },
+  {
+   "id": "P06",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "I have been interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.",
+   "corrected": "I have been interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.",
+   "source": "on_device",
+   "ms": 3209
+  },
+  {
+   "id": "P07",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "After graduating, I worked at a non-profit organization that supports women farmers. I organized training programs on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "corrected": "After graduating, I worked at a non-profit organization that supports women farmers. I organized training programs on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "source": "on_device",
+   "ms": 2455
+  },
+  {
+   "id": "P08",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.",
+   "corrected": "My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.",
+   "source": "on_device",
+   "ms": 2313
+  },
+  {
+   "id": "P09",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my studies, I will return to Indonesia and become an urban planner.",
+   "corrected": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my studies, I will return to Indonesia and become an urban planner.",
+   "source": "on_device",
+   "ms": 2088
+  },
+  {
+   "id": "P10",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "corrected": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "source": "on_device",
+   "ms": 2030
+  },
+  {
+   "id": "P11",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "corrected": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "source": "on_device",
+   "ms": 1858
+  },
+  {
+   "id": "P12",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "corrected": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "source": "on_device",
+   "ms": 1965
+  },
+  {
+   "id": "P13",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results showed that villages with more mangroves had less damage.",
+   "corrected": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results showed that villages with more mangroves had less damage.",
+   "source": "on_device",
+   "ms": 1948
+  },
+  {
+   "id": "P14",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "corrected": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "source": "on_device",
+   "ms": 2001
+  },
+  {
+   "id": "P15",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "corrected": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "source": "on_device",
+   "ms": 1984
+  },
+  {
+   "id": "P16",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today, I want to learn how digital tools can make small ports more efficient.",
+   "corrected": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today, I want to learn how digital tools can make small ports more efficient.",
+   "source": "on_device",
+   "ms": 2127
+  },
+  {
+   "id": "P17",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever, and we had to travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "corrected": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever, and we had to travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "source": "on_device",
+   "ms": 2338
+  },
+  {
+   "id": "P18",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "I have worked as a data analyst for three years. My job is to help the local government understand poverty data, but many staff members do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "corrected": "I have worked as a data analyst for three years. My job is to help the local government understand poverty data, but many staff members do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "source": "on_device",
+   "ms": 2039
+  },
+  {
+   "id": "P19",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "**Corrected paragraph:**\n\nMy research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends a simple message to farmers before heavy rain.",
+   "corrected": "**Corrected paragraph:**\n\nMy research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends a simple message to farmers before heavy rain.",
+   "source": "on_device",
+   "ms": 2127
+  },
+  {
+   "id": "P20",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "corrected": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "source": "on_device",
+   "ms": 1984
+  },
+  {
+   "id": "P21",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "My long-term goal is to build a training center for young farmers in my region. The center will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "corrected": "My long-term goal is to build a training center for young farmers in my region. The center will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "source": "on_device",
+   "ms": 2210
+  },
+  {
+   "id": "P22",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "During the pandemic, I helped my mother sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "corrected": "During the pandemic, I helped my mother sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "source": "on_device",
+   "ms": 1937
+  },
+  {
+   "id": "P23",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "I am applying for this scholarship because it supports students who want to work in public service. After my studies, I plan to join the ministry of education as a policy analyst. I will focus on teacher training in remote areas.",
+   "corrected": "I am applying for this scholarship because it supports students who want to work in public service. After my studies, I plan to join the ministry of education as a policy analyst. I will focus on teacher training in remote areas.",
+   "source": "on_device",
+   "ms": 2177
+  },
+  {
+   "id": "P24",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "corrected": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "source": "on_device",
+   "ms": 2020
+  },
+  {
+   "id": "P25",
+   "prompt": "v1",
+   "run": 1,
+   "raw": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "corrected": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "source": "on_device",
+   "ms": 2014
+  },
+  {
+   "id": "P01",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Last year I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience makes me want to study education because I believe every child deserves a good teacher.\"}",
+   "corrected": "Last year I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience makes me want to study education because I believe every child deserves a good teacher.",
+   "source": "on_device",
+   "ms": 2725
+  },
+  {
+   "id": "P02",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.\"}",
+   "corrected": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "source": "on_device",
+   "ms": 2601
+  },
+  {
+   "id": "P03",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"I graduated from university in 2024 with a degree in civil engineering. Since then, I am working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.\"}",
+   "corrected": "I graduated from university in 2024 with a degree in civil engineering. Since then, I am working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "source": "on_device",
+   "ms": 2461
+  },
+  {
+   "id": "P04",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.\"}",
+   "corrected": "During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.",
+   "source": "on_device",
+   "ms": 2755
+  },
+  {
+   "id": "P05",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.\"}",
+   "corrected": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "source": "on_device",
+   "ms": 2488
+  },
+  {
+   "id": "P06",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"I am interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.\"}",
+   "corrected": "I am interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.",
+   "source": "on_device",
+   "ms": 2837
+  },
+  {
+   "id": "P07",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"After graduating, I worked at a non-profit organisation that supports women farmers. I organised training programmes on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.\"}",
+   "corrected": "After graduating, I worked at a non-profit organisation that supports women farmers. I organised training programmes on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "source": "on_device",
+   "ms": 2867
+  },
+  {
+   "id": "P08",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.\"}",
+   "corrected": "My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.",
+   "source": "on_device",
+   "ms": 2843
+  },
+  {
+   "id": "P09",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my study, I will return to Indonesia and become an urban planner.\"}",
+   "corrected": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my study, I will return to Indonesia and become an urban planner.",
+   "source": "on_device",
+   "ms": 2665
+  },
+  {
+   "id": "P10",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.\"}",
+   "corrected": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "source": "on_device",
+   "ms": 2679
+  },
+  {
+   "id": "P11",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.\"}",
+   "corrected": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "source": "on_device",
+   "ms": 2605
+  },
+  {
+   "id": "P12",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.\"}",
+   "corrected": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "source": "on_device",
+   "ms": 2810
+  },
+  {
+   "id": "P13",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.\"}",
+   "corrected": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "source": "on_device",
+   "ms": 2627
+  },
+  {
+   "id": "P14",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.\"}",
+   "corrected": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "source": "on_device",
+   "ms": 2550
+  },
+  {
+   "id": "P15",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.\"}",
+   "corrected": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "source": "on_device",
+   "ms": 2831
+  },
+  {
+   "id": "P16",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today I want to learn how digital tools can make small ports more efficient.\"}",
+   "corrected": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today I want to learn how digital tools can make small ports more efficient.",
+   "source": "on_device",
+   "ms": 2523
+  },
+  {
+   "id": "P17",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever and we must travel four hours to the nearest clinic. That day, I decided to become a doctor.\"}",
+   "corrected": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever and we must travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "source": "on_device",
+   "ms": 2596
+  },
+  {
+   "id": "P18",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"I have worked as a data analyst for three years. My job is to help the local government to understand the poverty data, but many staff do not trust the numbers. I want to learn how to communicate data more clearly.\"}",
+   "corrected": "I have worked as a data analyst for three years. My job is to help the local government to understand the poverty data, but many staff do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "source": "on_device",
+   "ms": 2523
+  },
+  {
+   "id": "P19",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends a simple message to farmers before heavy rain.\"}",
+   "corrected": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends a simple message to farmers before heavy rain.",
+   "source": "on_device",
+   "ms": 2474
+  },
+  {
+   "id": "P20",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.\"}",
+   "corrected": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "source": "on_device",
+   "ms": 2331
+  },
+  {
+   "id": "P21",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"My long-term goal is to build a training centre for young farmers in my region. The centre will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.\"}",
+   "corrected": "My long-term goal is to build a training centre for young farmers in my region. The centre will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "source": "on_device",
+   "ms": 2762
+  },
+  {
+   "id": "P22",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"During the pandemic, I helped my mother to sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.\"}",
+   "corrected": "During the pandemic, I helped my mother to sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "source": "on_device",
+   "ms": 2341
+  },
+  {
+   "id": "P23",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.\"}",
+   "corrected": "I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "source": "on_device",
+   "ms": 2550
+  },
+  {
+   "id": "P24",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.\"}",
+   "corrected": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "source": "on_device",
+   "ms": 2644
+  },
+  {
+   "id": "P25",
+   "prompt": "v2",
+   "run": 1,
+   "raw": "{\"corrected\": \"My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.\"}",
+   "corrected": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "source": "on_device",
+   "ms": 2990
+  },
+  {
+   "id": "P01",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Last year, I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience made me want to study education because I believe every child deserves a good teacher.",
+   "corrected": "Last year, I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience made me want to study education because I believe every child deserves a good teacher.",
+   "source": "on_device",
+   "ms": 2748
+  },
+  {
+   "id": "P02",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "corrected": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "source": "on_device",
+   "ms": 2427
+  },
+  {
+   "id": "P03",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have been working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "corrected": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have been working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "source": "on_device",
+   "ms": 2440
+  },
+  {
+   "id": "P04",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "During my final year, I led a team of five students in building a water filter for a primary school. The project taught me how to listen to users before designing a solution, and I want to deepen this skill through a master's degree in environmental engineering.",
+   "corrected": "During my final year, I led a team of five students in building a water filter for a primary school. The project taught me how to listen to users before designing a solution, and I want to deepen this skill through a master's degree in environmental engineering.",
+   "source": "on_device",
+   "ms": 2450
+  },
+  {
+   "id": "P05",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I started a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "corrected": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I started a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "source": "on_device",
+   "ms": 2496
+  },
+  {
+   "id": "P06",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "I have been interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design micro-hydro systems for remote villages.",
+   "corrected": "I have been interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design micro-hydro systems for remote villages.",
+   "source": "on_device",
+   "ms": 2452
+  },
+  {
+   "id": "P07",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "After graduating, I worked at a non-profit organization that supports women farmers. I organized training programs on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "corrected": "After graduating, I worked at a non-profit organization that supports women farmers. I organized training programs on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "source": "on_device",
+   "ms": 2354
+  },
+  {
+   "id": "P08",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "My biggest challenge was when my mother got sick during my second year. I had to work part-time at a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and graduated with a GPA of 3.7.",
+   "corrected": "My biggest challenge was when my mother got sick during my second year. I had to work part-time at a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and graduated with a GPA of 3.7.",
+   "source": "on_device",
+   "ms": 2832
+  },
+  {
+   "id": "P09",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my studies, I will return to Indonesia and become an urban planner.",
+   "corrected": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my studies, I will return to Indonesia and become an urban planner.",
+   "source": "on_device",
+   "ms": 2473
+  },
+  {
+   "id": "P10",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "corrected": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "source": "on_device",
+   "ms": 2441
+  },
+  {
+   "id": "P11",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "corrected": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "source": "on_device",
+   "ms": 2125
+  },
+  {
+   "id": "P12",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "corrected": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "source": "on_device",
+   "ms": 2389
+  },
+  {
+   "id": "P13",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "corrected": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "source": "on_device",
+   "ms": 2241
+  },
+  {
+   "id": "P14",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so that members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "corrected": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so that members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "source": "on_device",
+   "ms": 2197
+  },
+  {
+   "id": "P15",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we have few marine scientists. I want to contribute to the protection of coral reefs in eastern Indonesia.",
+   "corrected": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we have few marine scientists. I want to contribute to the protection of coral reefs in eastern Indonesia.",
+   "source": "on_device",
+   "ms": 2063
+  },
+  {
+   "id": "P16",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today, I want to learn how digital tools can make small ports more efficient.",
+   "corrected": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today, I want to learn how digital tools can make small ports more efficient.",
+   "source": "on_device",
+   "ms": 2162
+  },
+  {
+   "id": "P17",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever, and we had to travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "corrected": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever, and we had to travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "source": "on_device",
+   "ms": 2158
+  },
+  {
+   "id": "P18",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "I have worked as a data analyst for three years. My job is to help the local government understand the poverty data, but many staff members do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "corrected": "I have worked as a data analyst for three years. My job is to help the local government understand the poverty data, but many staff members do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "source": "on_device",
+   "ms": 2086
+  },
+  {
+   "id": "P19",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends simple messages to farmers before heavy rain.",
+   "corrected": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends simple messages to farmers before heavy rain.",
+   "source": "on_device",
+   "ms": 2082
+  },
+  {
+   "id": "P20",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "corrected": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "source": "on_device",
+   "ms": 2027
+  },
+  {
+   "id": "P21",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "My long-term goal is to build a training center for young farmers in my region. The center will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "corrected": "My long-term goal is to build a training center for young farmers in my region. The center will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "source": "on_device",
+   "ms": 2369
+  },
+  {
+   "id": "P22",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "During the pandemic, I helped my mother sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "corrected": "During the pandemic, I helped my mother sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "source": "on_device",
+   "ms": 2008
+  },
+  {
+   "id": "P23",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "corrected": "I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "source": "on_device",
+   "ms": 2102
+  },
+  {
+   "id": "P24",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "corrected": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "source": "on_device",
+   "ms": 2067
+  },
+  {
+   "id": "P25",
+   "prompt": "v1",
+   "run": 2,
+   "raw": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "corrected": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "source": "on_device",
+   "ms": 2068
+  },
+  {
+   "id": "P01",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Last year I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience makes me want to study education, because I believe every child deserves a good teacher.\"}",
+   "corrected": "Last year I joined a volunteer program in my city. I taught children how to read, and I am learning many things about patience. This experience makes me want to study education, because I believe every child deserves a good teacher.",
+   "source": "on_device",
+   "ms": 2489
+  },
+  {
+   "id": "P02",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.\"}",
+   "corrected": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "source": "on_device",
+   "ms": 2596
+  },
+  {
+   "id": "P03",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"I graduated from university in 2024 with a degree in civil engineering. Since then, I am working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.\"}",
+   "corrected": "I graduated from university in 2024 with a degree in civil engineering. Since then, I am working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "source": "on_device",
+   "ms": 2494
+  },
+  {
+   "id": "P04",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.\"}",
+   "corrected": "During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.",
+   "source": "on_device",
+   "ms": 2613
+  },
+  {
+   "id": "P05",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.\"}",
+   "corrected": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "source": "on_device",
+   "ms": 2472
+  },
+  {
+   "id": "P06",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"I am interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design micro-hydro systems for remote villages.\"}",
+   "corrected": "I am interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design micro-hydro systems for remote villages.",
+   "source": "on_device",
+   "ms": 2568
+  },
+  {
+   "id": "P07",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"After graduating, I worked at a non-profit organisation that supports women farmers. I organised training programmes on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.\"}",
+   "corrected": "After graduating, I worked at a non-profit organisation that supports women farmers. I organised training programmes on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "source": "on_device",
+   "ms": 2736
+  },
+  {
+   "id": "P08",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.\"}",
+   "corrected": "My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.",
+   "source": "on_device",
+   "ms": 2831
+  },
+  {
+   "id": "P09",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my study, I will return to Indonesia and become an urban planner.\"}",
+   "corrected": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my study, I will return to Indonesia and become an urban planner.",
+   "source": "on_device",
+   "ms": 2515
+  },
+  {
+   "id": "P10",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.\"}",
+   "corrected": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "source": "on_device",
+   "ms": 2585
+  },
+  {
+   "id": "P11",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.\"}",
+   "corrected": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "source": "on_device",
+   "ms": 2396
+  },
+  {
+   "id": "P12",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.\"}",
+   "corrected": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "source": "on_device",
+   "ms": 2504
+  },
+  {
+   "id": "P13",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.\"}",
+   "corrected": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "source": "on_device",
+   "ms": 2425
+  },
+  {
+   "id": "P14",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.\"}",
+   "corrected": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "source": "on_device",
+   "ms": 2542
+  },
+  {
+   "id": "P15",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.\"}",
+   "corrected": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "source": "on_device",
+   "ms": 2343
+  },
+  {
+   "id": "P16",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today I want to learn how digital tools can make small ports more efficient.\"}",
+   "corrected": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today I want to learn how digital tools can make small ports more efficient.",
+   "source": "on_device",
+   "ms": 2445
+  },
+  {
+   "id": "P17",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever and we must travel four hours to the nearest clinic. That day, I decided to become a doctor.\"}",
+   "corrected": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever and we must travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "source": "on_device",
+   "ms": 2770
+  },
+  {
+   "id": "P18",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"I have worked as a data analyst for three years. My job is to help the local government understand the poverty data, but many staff do not trust the numbers. I want to learn how to communicate data more clearly.\"}",
+   "corrected": "I have worked as a data analyst for three years. My job is to help the local government understand the poverty data, but many staff do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "source": "on_device",
+   "ms": 2703
+  },
+  {
+   "id": "P19",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends simple messages to farmers before heavy rain.\"}",
+   "corrected": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends simple messages to farmers before heavy rain.",
+   "source": "on_device",
+   "ms": 2507
+  },
+  {
+   "id": "P20",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.\"}",
+   "corrected": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "source": "on_device",
+   "ms": 2461
+  },
+  {
+   "id": "P21",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"My long-term goal is to build a training centre for young farmers in my region. The centre will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.\"}",
+   "corrected": "My long-term goal is to build a training centre for young farmers in my region. The centre will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "source": "on_device",
+   "ms": 2635
+  },
+  {
+   "id": "P22",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"During the pandemic, I helped my mother to sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.\"}",
+   "corrected": "During the pandemic, I helped my mother to sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "source": "on_device",
+   "ms": 2341
+  },
+  {
+   "id": "P23",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.\"}",
+   "corrected": "I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "source": "on_device",
+   "ms": 2392
+  },
+  {
+   "id": "P24",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.\"}",
+   "corrected": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "source": "on_device",
+   "ms": 2419
+  },
+  {
+   "id": "P25",
+   "prompt": "v2",
+   "run": 2,
+   "raw": "{\"corrected\": \"My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.\"}",
+   "corrected": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "source": "on_device",
+   "ms": 2485
+  },
+  {
+   "id": "P01",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Last year I joined a volunteer program in my city. I taught children how to read and I am learning many things about patience. This experience makes me want to study education because I believe every child deserves a good teacher.",
+   "corrected": "Last year I joined a volunteer program in my city. I taught children how to read and I am learning many things about patience. This experience makes me want to study education because I believe every child deserves a good teacher.",
+   "source": "on_device",
+   "ms": 3033
+  },
+  {
+   "id": "P02",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "corrected": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "source": "on_device",
+   "ms": 3467
+  },
+  {
+   "id": "P03",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have been working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "corrected": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have been working as a site engineer for a small construction company. I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "source": "on_device",
+   "ms": 2406
+  },
+  {
+   "id": "P04",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.",
+   "corrected": "During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.",
+   "source": "on_device",
+   "ms": 2400
+  },
+  {
+   "id": "P05",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I will start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "corrected": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I will start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "source": "on_device",
+   "ms": 2388
+  },
+  {
+   "id": "P06",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "I have been interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.",
+   "corrected": "I have been interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.",
+   "source": "on_device",
+   "ms": 2267
+  },
+  {
+   "id": "P07",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "After graduating, I worked at a non-profit organization that supports women farmers. I organized training programs on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "corrected": "After graduating, I worked at a non-profit organization that supports women farmers. I organized training programs on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "source": "on_device",
+   "ms": 2116
+  },
+  {
+   "id": "P08",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "My biggest challenge was when my mother got sick during my second year. I had to work part-time at a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and graduated with a GPA of 3.7.",
+   "corrected": "My biggest challenge was when my mother got sick during my second year. I had to work part-time at a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and graduated with a GPA of 3.7.",
+   "source": "on_device",
+   "ms": 2303
+  },
+  {
+   "id": "P09",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my studies, I will return to Indonesia and become a urban planner.",
+   "corrected": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my studies, I will return to Indonesia and become a urban planner.",
+   "source": "on_device",
+   "ms": 2043
+  },
+  {
+   "id": "P10",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Teaching English to children in my neighborhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "corrected": "Teaching English to children in my neighborhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "source": "on_device",
+   "ms": 2034
+  },
+  {
+   "id": "P11",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "corrected": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "source": "on_device",
+   "ms": 1978
+  },
+  {
+   "id": "P12",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "corrected": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "source": "on_device",
+   "ms": 2096
+  },
+  {
+   "id": "P13",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "corrected": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "source": "on_device",
+   "ms": 2062
+  },
+  {
+   "id": "P14",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "corrected": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "source": "on_device",
+   "ms": 2064
+  },
+  {
+   "id": "P15",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "corrected": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "source": "on_device",
+   "ms": 1930
+  },
+  {
+   "id": "P16",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today, I want to learn how digital tools can make small ports more efficient.",
+   "corrected": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today, I want to learn how digital tools can make small ports more efficient.",
+   "source": "on_device",
+   "ms": 2108
+  },
+  {
+   "id": "P17",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever, and we had to travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "corrected": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever, and we had to travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "source": "on_device",
+   "ms": 2085
+  },
+  {
+   "id": "P18",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "I have worked as a data analyst for three years. My job is to help the local government understand the poverty data, but many staff do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "corrected": "I have worked as a data analyst for three years. My job is to help the local government understand the poverty data, but many staff do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "source": "on_device",
+   "ms": 1999
+  },
+  {
+   "id": "P19",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends simple messages to farmers before heavy rain.",
+   "corrected": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends simple messages to farmers before heavy rain.",
+   "source": "on_device",
+   "ms": 1968
+  },
+  {
+   "id": "P20",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "corrected": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "source": "on_device",
+   "ms": 2001
+  },
+  {
+   "id": "P21",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "My long-term goal is to build a training center for young farmers in my region. The center will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "corrected": "My long-term goal is to build a training center for young farmers in my region. The center will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "source": "on_device",
+   "ms": 3379
+  },
+  {
+   "id": "P22",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "During the pandemic, I helped my mother sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "corrected": "During the pandemic, I helped my mother sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "source": "on_device",
+   "ms": 2472
+  },
+  {
+   "id": "P23",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "I am applying for this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "corrected": "I am applying for this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "source": "on_device",
+   "ms": 2729
+  },
+  {
+   "id": "P24",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "corrected": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "source": "on_device",
+   "ms": 2632
+  },
+  {
+   "id": "P25",
+   "prompt": "v1",
+   "run": 3,
+   "raw": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "corrected": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "source": "on_device",
+   "ms": 2268
+  },
+  {
+   "id": "P01",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Last year I joined a volunteer program in my city. I taught children how to read and I am learning many things about patience. This experience made me want to study education, because I believe every child deserves a good teacher.\"}",
+   "corrected": "Last year I joined a volunteer program in my city. I taught children how to read and I am learning many things about patience. This experience made me want to study education, because I believe every child deserves a good teacher.",
+   "source": "on_device",
+   "ms": 2730
+  },
+  {
+   "id": "P02",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.\"}",
+   "corrected": "My father is a fisherman, and he always tells me that education can change our future. When I was in high school, I walked two hours to reach school every day. Now I want to study public health so I can help people in my village.",
+   "source": "on_device",
+   "ms": 2796
+  },
+  {
+   "id": "P03",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"I graduated from university in 2024 with a degree in civil engineering. Since then, I have learned that many bridges in rural areas are not designed for heavy rain.\"}",
+   "corrected": "I graduated from university in 2024 with a degree in civil engineering. Since then, I have learned that many bridges in rural areas are not designed for heavy rain.",
+   "source": "on_device",
+   "ms": 2368
+  },
+  {
+   "id": "P04",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.\"}",
+   "corrected": "During my final year, I led a team of five students to build a water filter for a primary school. The project taught me how to listen to users before designing a solution. I want to deepen this skill through a master's degree in environmental engineering.",
+   "source": "on_device",
+   "ms": 2658
+  },
+  {
+   "id": "P05",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.\"}",
+   "corrected": "The internet in my hometown is very slow, so many students cannot join online classes. In 2025, I start a small library with donated laptops and offline learning materials. Every weekend, around thirty children come to study there.",
+   "source": "on_device",
+   "ms": 2614
+  },
+  {
+   "id": "P06",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"I am interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.\"}",
+   "corrected": "I am interested in renewable energy since I was a child. My grandfather used a small water wheel to make electricity for our house, and I was always amazed by it. I hope to learn how to design a micro-hydro system for remote villages.",
+   "source": "on_device",
+   "ms": 2745
+  },
+  {
+   "id": "P07",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"After graduating, I worked at a non-profit organisation that supports women farmers. I organised training programmes on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.\"}",
+   "corrected": "After graduating, I worked at a non-profit organisation that supports women farmers. I organised training programmes on soil health and helped forty families sell their harvest online. This experience showed me that good policy must be tested in the field.",
+   "source": "on_device",
+   "ms": 2738
+  },
+  {
+   "id": "P08",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.\"}",
+   "corrected": "My biggest challenge was when my mother got sick during my second year. I had to work part-time in a cafe while studying, and my grades dropped for one semester. However, I learned to manage my time and I graduated with a GPA of 3.7.",
+   "source": "on_device",
+   "ms": 2914
+  },
+  {
+   "id": "P09",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my study, I will return to Indonesia and become an urban planner.\"}",
+   "corrected": "I want to study abroad because the program offers courses that are not available in my country. Specifically, I am interested in urban transport planning. After I finish my study, I will return to Indonesia and become an urban planner.",
+   "source": "on_device",
+   "ms": 2647
+  },
+  {
+   "id": "P10",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.\"}",
+   "corrected": "Teaching English to children in my neighbourhood was the first time I felt useful to my community. I prepared simple games and songs, and the children enjoyed them very much. Their parents asked me to continue the class every Saturday.",
+   "source": "on_device",
+   "ms": 2510
+  },
+  {
+   "id": "P11",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.\"}",
+   "corrected": "Many people in my province still believe that girls do not need higher education. My older sister was forced to leave school after junior high school. Her story is the reason I work hard to continue my education.",
+   "source": "on_device",
+   "ms": 2349
+  },
+  {
+   "id": "P12",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.\"}",
+   "corrected": "Last summer, I volunteered at a community health centre where I recorded patient data for a vaccination programme. I noticed that many records were incomplete because the forms were written in technical language. This problem inspired my research proposal on simple health forms.",
+   "source": "on_device",
+   "ms": 2648
+  },
+  {
+   "id": "P13",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.\"}",
+   "corrected": "In 2023, I wrote my undergraduate thesis on the effect of mangrove loss on coastal flooding. I collected data from three villages and interviewed twenty households. The results show that villages with more mangroves had less damage.",
+   "source": "on_device",
+   "ms": 2520
+  },
+  {
+   "id": "P14",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.\"}",
+   "corrected": "I believe a leader is someone who listens before speaking. As the head of the student association, I held an open forum every month so members could share their ideas. Because of this forum, we increased member participation by forty percent.",
+   "source": "on_device",
+   "ms": 2517
+  },
+  {
+   "id": "P15",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.\"}",
+   "corrected": "My dream is to become a researcher in marine biology. Indonesia has more than seventeen thousand islands, but we still have few marine scientists. I want to contribute to protecting coral reefs in eastern Indonesia.",
+   "source": "on_device",
+   "ms": 2392
+  },
+  {
+   "id": "P16",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today I want to learn how digital tools can make small ports more efficient.\"}",
+   "corrected": "Growing up near a busy port, I watched ships arrive every morning and wondered how goods moved around the world. That curiosity led me to study logistics. Today I want to learn how digital tools can make small ports more efficient.",
+   "source": "on_device",
+   "ms": 2466
+  },
+  {
+   "id": "P17",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever and we must travel four hours to the nearest clinic. That day, I decided to become a doctor.\"}",
+   "corrected": "When I was twelve years old, my family moved to a small town without a hospital. My brother got a high fever and we must travel four hours to the nearest clinic. That day, I decided to become a doctor.",
+   "source": "on_device",
+   "ms": 2412
+  },
+  {
+   "id": "P18",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"I have worked as a data analyst for three years. My job is to help the local government to understand the poverty data, but many staffs do not trust the numbers. I want to learn how to communicate data more clearly.\"}",
+   "corrected": "I have worked as a data analyst for three years. My job is to help the local government to understand the poverty data, but many staffs do not trust the numbers. I want to learn how to communicate data more clearly.",
+   "source": "on_device",
+   "ms": 2374
+  },
+  {
+   "id": "P19",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends a simple message to farmers before heavy rain.\"}",
+   "corrected": "My research interest is in the field of food security. In my village, farmers often lose their rice harvest because of floods. I want to develop an early warning system that sends a simple message to farmers before heavy rain.",
+   "source": "on_device",
+   "ms": 2473
+  },
+  {
+   "id": "P20",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.\"}",
+   "corrected": "Being the first person in my family to go to university was not easy. I did not have a laptop, so I wrote my assignments at an internet cafe. These difficulties taught me to be independent and resourceful.",
+   "source": "on_device",
+   "ms": 2335
+  },
+  {
+   "id": "P21",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"My long-term goal is to build a training centre for young farmers in my region. The centre will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.\"}",
+   "corrected": "My long-term goal is to build a training centre for young farmers in my region. The centre will teach practical skills, such as soil testing and simple bookkeeping. A master's degree in agricultural economics will give me the knowledge to plan it well.",
+   "source": "on_device",
+   "ms": 2637
+  },
+  {
+   "id": "P22",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"During the pandemic, I helped my mother to sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.\"}",
+   "corrected": "During the pandemic, I helped my mother to sell cakes online. We started with ten orders a week and grew to two hundred orders in six months. I learned that a small business needs clear records to survive.",
+   "source": "on_device",
+   "ms": 2444
+  },
+  {
+   "id": "P23",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.\"}",
+   "corrected": "I am applying to this scholarship because it supports students who want to work in public service. After my studies, I plan to join the Ministry of Education as a policy analyst. I will focus on teacher training in remote areas.",
+   "source": "on_device",
+   "ms": 2434
+  },
+  {
+   "id": "P24",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.\"}",
+   "corrected": "Volunteering in a disaster relief team after the earthquake changed my view of leadership. I learned that a good plan is useless if the members do not trust each other. Now, I always build trust before I give instructions.",
+   "source": "on_device",
+   "ms": 2651
+  },
+  {
+   "id": "P25",
+   "prompt": "v2",
+   "run": 3,
+   "raw": "{\"corrected\": \"My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.\"}",
+   "corrected": "My English is not perfect, but I practice writing every day by keeping a journal. I also joined an online writing club where members review each other's essays. Through this club, I have improved my writing a lot.",
+   "source": "on_device",
+   "ms": 2613
+  }
+ ]
+}

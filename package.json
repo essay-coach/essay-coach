@@ -1,0 +1,17 @@
+{
+  "name": "bha26-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Private feedback on scholarship personal statements, built with Firebase AI Logic hybrid inference.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "check-secrets": "python scripts/check_secrets.py",
+    "serve": "firebase emulators:start --only hosting",
+    "deploy": "firebase deploy --only hosting"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

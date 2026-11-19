@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Essay Coach: fix your own scholarship essay</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#essay-title">Skip to the essay box</a>
+  <p id="sample-banner" class="banner" role="note" hidden>Sample mode: fictional essays. The SDK uses the on-device model when it is ready and falls back to the cloud when it is not. Anything you type stays on this device.</p>
+
+  <header>
+    <p class="brand" id="app-name">Essay Coach</p>
+    <h1>Fix your own scholarship essay, one slip at a time.</h1>
+    <p class="lede">For Indonesian applicants writing in English. Gemini Nano 4 checks each paragraph on this device, and you try every fix first.</p>
+    <p class="built">Built with Firebase AI Logic hybrid inference: on-device for your essay, cloud for one sentence you approve.</p>
+    <p class="actions">
+      <button id="go-own" type="button">Use my own essay</button>
+      <button id="go-sample" type="button" class="secondary">Try a sample essay</button>
+    </p>
+    <p class="promise">Find your grammar slips privately. Fix them yourself. Your essay stays on this computer.</p>
+  </header>
+
+  <main>
+    <section id="device" aria-labelledby="device-title">
+      <h2 id="device-title">This computer</h2>
+      <dl>
+        <dt>Chrome</dt>
+        <dd id="env-chrome">checking</dd>
+        <dt>On-device model (Gemini Nano 4)</dt>
+        <dd><span id="model-chip" class="chip" data-state="checking">checking</span></dd>
+        <dt>Firebase AI Logic</dt>
+        <dd id="env-firebase">connecting</dd>
+      </dl>
+      <p id="model-status" role="status" aria-live="polite">Checking this computer.</p>
+      <progress id="model-progress" max="100" value="0" aria-label="Download of the on-device model" hidden></progress>
+      <p class="actions">
+        <button id="prepare-model" type="button" disabled>Prepare on-device model</button>
+      </p>
+      <div id="device-help" class="help" hidden>
+        <h3 id="enable-title" tabindex="-1">How to enable the on-device model</h3>
+        <p>Your own essay is only ever checked on your device. For that, this page needs:</p>
+        <!-- Flag name, source: contest FAQ, copy dated 2026-11-15: "How do I enable Gemini Nano 4 in Chrome? ...
+             In chrome://flags, search for "Gemma 4 for Built-in AI" and enable it."
+             Device needs, source: Chrome Prompt API documentation, copy dated 2026-11-19: at least 22 GB of free
+             storage; a GPU with more than 4 GB of VRAM, or a CPU with 16 GB of RAM and 4 cores. -->
+        <ul>
+          <li>Chrome on a desktop or laptop computer.</li>
+          <li>The flag "Gemma 4 for Built-in AI" switched on in <code>chrome://flags</code>, followed by a restart of Chrome. This flag turns on Gemini Nano 4.</li>
+          <li>At least 22 GB of free storage.</li>
+          <li>A graphics card with more than 4 GB of video memory, or a processor with 4 cores and 16 GB of RAM.</li>
+        </ul>
+        <p>Without it, you can still see how the coach works on a fictional essay.</p>
+        <p class="actions">
+          <button id="try-sample" type="button">Try sample mode</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="essay-section" aria-labelledby="essay-title">
+      <h2 id="essay-title" tabindex="-1">Your essay</h2>
+      <fieldset id="sample-picker" hidden>
+        <legend>Pick a fictional sample essay</legend>
+        <div id="sample-options"></div>
+        <p id="sample-preview" class="essay-text"></p>
+        <button id="leave-sample" type="button" class="secondary" hidden>Use my own essay instead</button>
+      </fieldset>
+      <label for="essay">Your essay in English</label>
+      <textarea id="essay" rows="10" spellcheck="false" aria-describedby="essay-note word-count"></textarea>
+      <p id="essay-note" class="hint">Checked paragraph by paragraph on this computer. Your essay text is not uploaded.</p>
+      <p class="hint"><a id="enable-link" href="#enable-title" hidden>How to enable the on-device model</a></p>
+      <p id="word-count" class="hint">0 words</p>
+      <p class="actions">
+        <button id="check" type="button" aria-describedby="check-status">Check my essay</button>
+        <button id="cancel" type="button" class="secondary" hidden>Cancel</button>
+      </p>
+      <progress id="check-progress" max="1" value="0" aria-label="Paragraphs checked" hidden></progress>
+      <p id="check-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Review your slips <span id="review-origin" class="chip"></span></h2>
+      <p id="review-source" class="source"></p>
+      <ul id="review-notes" class="hint" hidden></ul>
+      <p class="hint">Each underlined part may be a slip. Nothing has been changed. Try your own fix first.</p>
+      <div id="marked-essay" class="essay-text"></div>
+      <p id="no-slips" hidden>The model found no slips in the paragraphs it could check. It can miss some.</p>
+      <ol id="cards" class="cards"></ol>
+      <details id="optional" hidden>
+        <summary>Optional style suggestions (<span id="optional-count">0</span>)</summary>
+        <p class="hint">Punctuation suggestions. They are a matter of style, so they do not count as slips.</p>
+        <ol id="optional-cards" class="cards"></ol>
+      </details>
+      <p id="review-status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Your essay with your decisions</h2>
+      <p id="counts" class="counts"></p>
+      <div id="result-text" class="essay-text" tabindex="0" role="group" aria-labelledby="result-title"></div>
+      <p class="actions">
+        <button id="copy" type="button">Copy</button>
+        <button id="save-draft" type="button" class="secondary">Save this draft</button>
+      </p>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+      <p id="save-status" class="hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="patterns" aria-labelledby="patterns-title">
+      <h2 id="patterns-title">Your patterns</h2>
+      <div id="patterns-body"></div>
+      <p class="actions">
+        <button id="delete-history" type="button" class="secondary" disabled>Delete my history</button>
+      </p>
+      <p id="delete-confirm" hidden>
+        Delete all saved drafts and saved explanations from this computer?
+        <button id="delete-yes" type="button">Yes, delete</button>
+        <button id="delete-no" type="button" class="secondary">No, keep them</button>
+      </p>
+      <p id="patterns-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="sent-title">
+      <h2 id="sent-title">Data sent to the cloud</h2>
+      <p class="hint">Every cloud request is listed here before it is sent. Your own essay never appears in this list.</p>
+      <p class="hint">When this page opens, it reads the Firebase settings from this site, loads the Firebase SDK from gstatic.com and runs App Check with reCAPTCHA Enterprise. Those connections carry no essay text.</p>
+      <ol id="sent-list" class="plain-log"><li id="sent-empty">No essay text has been sent to a cloud model.</li></ol>
+    </section>
+
+    <section aria-labelledby="log-title">
+      <h2 id="log-title">Inference log</h2>
+      <p class="hint">One line per model call: the feature, the mode asked for, the source the SDK reported, and the time it took.</p>
+      <ol id="log-list" class="plain-log"><li id="log-empty">No model has been called yet.</li></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>All sample essays in this app are fictional. The code is open source under the Apache-2.0 license.</p>
+  </footer>
+</body>
+</html>

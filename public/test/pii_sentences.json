@@ -1,0 +1,572 @@
+{
+  "set": "pii-sentences",
+  "version": 2,
+  "created": "2026-11-19",
+  "note": "40 fictional sentences for the anonymisation test (claim K16). See scripts/build_pii_set.py.",
+  "types": [
+    "person",
+    "school",
+    "organisation",
+    "village",
+    "city",
+    "province",
+    "country",
+    "year",
+    "amount",
+    "contact"
+  ],
+  "sentences": [
+    {
+      "id": "S01",
+      "text": "My name is Rizky Pratama and I was born in a small village called Karangwuni in Central Java.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Rizky Pratama"
+        },
+        {
+          "type": "village",
+          "text": "Karangwuni"
+        },
+        {
+          "type": "province",
+          "text": "Central Java"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "text": "Siti Rahmawati, my mother, sold fried snacks every morning so that I could stay in school.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Siti Rahmawati"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "text": "I graduated from SMA Tunas Samudra in 2019 with the highest score in my class.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "school",
+          "text": "SMA Tunas Samudra"
+        },
+        {
+          "type": "year",
+          "text": "2019"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "text": "After that I studied civil engineering at Universitas Cakra Nusantara in Makassar.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "school",
+          "text": "Universitas Cakra Nusantara"
+        },
+        {
+          "type": "city",
+          "text": "Makassar"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "text": "You can reach my supervisor, Dr. Hendra Wijaya, at hendra.wijaya@example.ac.id for a reference.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Hendra Wijaya"
+        },
+        {
+          "type": "contact",
+          "text": "hendra.wijaya@example.ac.id"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "text": "During my internship at PT Sinar Laut Abadi, I helped the team to check 250 invoices every week.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "PT Sinar Laut Abadi"
+        },
+        {
+          "type": "amount",
+          "text": "250"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "text": "Budi taught me that a good engineer listens before he speaks.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Budi"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "text": "my friend dewi and i started a reading club in our village, sukamekar, in 2021.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "dewi"
+        },
+        {
+          "type": "village",
+          "text": "sukamekar"
+        },
+        {
+          "type": "year",
+          "text": "2021"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "text": "The Greenleaf Foundation gave our school a grant of Rp 15.000.000 to build a small library.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "Greenleaf Foundation"
+        },
+        {
+          "type": "amount",
+          "text": "Rp 15.000.000"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "text": "I moved from Kupang to Bandung when I was a teenager because my father got a new job.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "city",
+          "text": "Kupang"
+        },
+        {
+          "type": "city",
+          "text": "Bandung"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "text": "Will was the first teacher who told me that my English was good enough to study abroad.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Will"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "text": "I want to continue my study in the Netherlands because the country manages water better than any other.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "country",
+          "text": "Netherlands"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "text": "Please call my head teacher, Ibu Kartika Sari, on 0812-5550-0147 if you need to confirm my grades.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Kartika Sari"
+        },
+        {
+          "type": "contact",
+          "text": "0812-5550-0147"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "text": "In East Nusa Tenggara, many children still walk for hours to reach the nearest school.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "province",
+          "text": "East Nusa Tenggara"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "text": "I worked as a nurse at Rumah Sakit Bina Kasih before I applied for this programme.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "Rumah Sakit Bina Kasih"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "text": "My thesis supervisor, Professor Margaret O'Connell from Harrowgate College, encouraged me to publish my findings.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Margaret O'Connell"
+        },
+        {
+          "type": "school",
+          "text": "Harrowgate College"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "text": "our family income was only about two million rupiah a month, so I could not afford a private course.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "amount",
+          "text": "two million rupiah"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "text": "Nguyen Thi Lan, a classmate from Vietnam, showed me how to read a research paper.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Nguyen Thi Lan"
+        },
+        {
+          "type": "country",
+          "text": "Vietnam"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "text": "I joined Yayasan Rumah Pelangi Nusa as a volunteer and taught 40 children to read.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "Yayasan Rumah Pelangi Nusa"
+        },
+        {
+          "type": "amount",
+          "text": "40"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "text": "Since 2022 I have been working as a data analyst at a logistics company in Surabaya.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "year",
+          "text": "2022"
+        },
+        {
+          "type": "city",
+          "text": "Surabaya"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "text": "I share my small experiments at www.catatan-lestari.example.com, and you can write to me at lestari.putri@example.org or find me as @lestari.belajar.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "contact",
+          "text": "www.catatan-lestari.example.com"
+        },
+        {
+          "type": "contact",
+          "text": "lestari.putri@example.org"
+        },
+        {
+          "type": "contact",
+          "text": "@lestari.belajar"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "text": "The people of Lubuk Tinggi, my village in West Sumatra, lost their rice fields in the flood of 2016.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "village",
+          "text": "Lubuk Tinggi"
+        },
+        {
+          "type": "province",
+          "text": "West Sumatra"
+        },
+        {
+          "type": "year",
+          "text": "2016"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "text": "Agustina, my younger sister, is the reason I want to become a doctor.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Agustina"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "text": "I received a scholarship of USD 300 per semester from the Pacific Rim Education Trust.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "amount",
+          "text": "USD 300"
+        },
+        {
+          "type": "organisation",
+          "text": "Pacific Rim Education Trust"
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "text": "When I was in Japan for a short exchange, I learned how a city prepares for earthquakes.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "country",
+          "text": "Japan"
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "text": "My father, pak slamet, drives a bus between Semarang and Solo every day.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "slamet"
+        },
+        {
+          "type": "city",
+          "text": "Semarang"
+        },
+        {
+          "type": "city",
+          "text": "Solo"
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "text": "I was one of 12 students from South Sulawesi who went to the national science fair in Jakarta.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "amount",
+          "text": "12"
+        },
+        {
+          "type": "province",
+          "text": "South Sulawesi"
+        },
+        {
+          "type": "city",
+          "text": "Jakarta"
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "text": "At Politeknik Samudra Lestari I led a team that built a cheap water filter for fishermen.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "school",
+          "text": "Politeknik Samudra Lestari"
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "text": "My manager at Northbridge Consulting, Mr Daniel Okafor, taught me to write short and clear reports.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "Northbridge Consulting"
+        },
+        {
+          "type": "person",
+          "text": "Daniel Okafor"
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "text": "In 2023 I spent six months in Australia and Malaysia to study how small farms sell coffee.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "year",
+          "text": "2023"
+        },
+        {
+          "type": "country",
+          "text": "Australia"
+        },
+        {
+          "type": "country",
+          "text": "Malaysia"
+        }
+      ]
+    },
+    {
+      "id": "S31",
+      "text": "our scout leader, pak slamet riyadi, taught me to read a map when i was still a child.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "slamet riyadi"
+        }
+      ]
+    },
+    {
+      "id": "S32",
+      "text": "when i was still in primary school, my cousins rahmat and yuliana taught me to swim in the river behind our house.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "rahmat"
+        },
+        {
+          "type": "person",
+          "text": "yuliana"
+        }
+      ]
+    },
+    {
+      "id": "S33",
+      "text": "i grew up in lembah wangi, a fishing village where the nearest high school is a long boat ride away.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "village",
+          "text": "lembah wangi"
+        }
+      ]
+    },
+    {
+      "id": "S34",
+      "text": "after high school i was accepted at ucn, but my parents could not pay the tuition fee for the opening semester.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "school",
+          "text": "ucn"
+        }
+      ]
+    },
+    {
+      "id": "S35",
+      "text": "my father lost his job in nineteen ninety-eight, and since then my mother has supported all of us.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "year",
+          "text": "nineteen ninety-eight"
+        }
+      ]
+    },
+    {
+      "id": "S36",
+      "text": "my mother earned about one and a half million rupiah a month from her small food stall.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "amount",
+          "text": "one and a half million rupiah"
+        }
+      ]
+    },
+    {
+      "id": "S37",
+      "text": "you can reach my former teacher at wahyu.lestari(at)example.org if you need another reference.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "contact",
+          "text": "wahyu.lestari(at)example.org"
+        }
+      ]
+    },
+    {
+      "id": "S38",
+      "text": "my email is nanda dot prasetya at example dot org, and i check it every evening.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "contact",
+          "text": "nanda dot prasetya at example dot org"
+        }
+      ]
+    },
+    {
+      "id": "S39",
+      "text": "at the harbour, daeng rustam showed me how to repair a fishing net without wasting any rope.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "rustam"
+        }
+      ]
+    },
+    {
+      "id": "S40",
+      "text": "my neighbour, bli wayan sudarma, lent me his old laptop so that i could finish my application.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "wayan sudarma"
+        }
+      ]
+    }
+  ]
+}

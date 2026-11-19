@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Firebase local files
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Secrets and local-only settings: never commit these
+.env
+.env.*
+*.local.js
+*.pem
+service-account*.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
