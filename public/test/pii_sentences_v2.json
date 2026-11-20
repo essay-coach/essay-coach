@@ -1,0 +1,448 @@
+{
+  "set": "pii-sentences-v2",
+  "version": 1,
+  "created": "2026-11-20",
+  "note": "Second set: 30 fictional sentences for the anonymisation test, written by an AI agent that had not read the anonymisation code. The file hash was recorded before the masking rules were changed on 20 November 2026.",
+  "types": [
+    "person",
+    "school",
+    "organisation",
+    "village",
+    "city",
+    "province",
+    "country",
+    "year",
+    "amount",
+    "contact"
+  ],
+  "sentences": [
+    {
+      "id": "T01",
+      "text": "Grace, my older sister, stopped going to school so that our parents could pay for my bus ticket to the city.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Grace"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "text": "Every morning the teacher opened the school library early so that we could read before the first lesson.",
+      "nameAtStart": false,
+      "entities": []
+    },
+    {
+      "id": "T03",
+      "text": "My father earned about two and a quarter million rupiah a month as a security guard at PT Mitra Tenun Kirana.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "amount",
+          "text": "two and a quarter million rupiah"
+        },
+        {
+          "type": "organisation",
+          "text": "PT Mitra Tenun Kirana"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "text": "when i was in junior high in north maluku, my friend yohana and i walked from watu kembar to school before sunrise.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "province",
+          "text": "north maluku"
+        },
+        {
+          "type": "person",
+          "text": "yohana"
+        },
+        {
+          "type": "village",
+          "text": "watu kembar"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "text": "Hope was the only classmate who believed that a girl from the village of Batu Lepang could win a place at a medical school.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Hope"
+        },
+        {
+          "type": "village",
+          "text": "Batu Lepang"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "text": "Fitriani Hasibuan, my chemistry teacher at SMA Lontar Emas, wrote my first recommendation letter in 2018.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Fitriani Hasibuan"
+        },
+        {
+          "type": "school",
+          "text": "SMA Lontar Emas"
+        },
+        {
+          "type": "year",
+          "text": "2018"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "text": "Because the only company in our town closed, many parents in my village had to look for work in the city.",
+      "nameAtStart": false,
+      "entities": []
+    },
+    {
+      "id": "T08",
+      "text": "I joined Forpela, the youth forum of our district in Lampung, and we planted mangroves along the beach every month.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "Forpela"
+        },
+        {
+          "type": "province",
+          "text": "Lampung"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "text": "Koperasi Wanita Sekar Tanjung lent my mother half a million rupiah, and she used it to buy her first sewing machine.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "organisation",
+          "text": "Koperasi Wanita Sekar Tanjung"
+        },
+        {
+          "type": "amount",
+          "text": "half a million rupiah"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "text": "Mark taught the evening English class at Yayasan Layang Senja, and he never asked any of us for money.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Mark"
+        },
+        {
+          "type": "organisation",
+          "text": "Yayasan Layang Senja"
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "text": "my grandmother, nenek rukmini, raised me in ranu jati after my parents left for batam in two thousand and nine.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "rukmini"
+        },
+        {
+          "type": "village",
+          "text": "ranu jati"
+        },
+        {
+          "type": "city",
+          "text": "batam"
+        },
+        {
+          "type": "year",
+          "text": "two thousand and nine"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "text": "Teachers in my school often paid for chalk and paper with their own money.",
+      "nameAtStart": false,
+      "entities": []
+    },
+    {
+      "id": "T13",
+      "text": "A tourist in Mataram once paid me twelve and a half dollars for a day of translating, more than my uncle earned in a week.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "city",
+          "text": "Mataram"
+        },
+        {
+          "type": "amount",
+          "text": "twelve and a half dollars"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "text": "May lent me her biology textbook before she flew home to New Zealand, because she knew my family could not buy one.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "May"
+        },
+        {
+          "type": "country",
+          "text": "New Zealand"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "text": "Everyone in the dormitory of Universitas Lembayung Raya called her Mbak Nining, and she taught all of us to cook cheap meals.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "school",
+          "text": "Universitas Lembayung Raya"
+        },
+        {
+          "type": "person",
+          "text": "Nining"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "text": "Patience is what a teacher needs most in a village school that has more students than chairs.",
+      "nameAtStart": false,
+      "entities": []
+    },
+    {
+      "id": "T17",
+      "text": "The tuition fee at Unlaras rose to Rp 2,5 juta per semester, so I began to tutor younger students at night.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "school",
+          "text": "Unlaras"
+        },
+        {
+          "type": "amount",
+          "text": "Rp 2,5 juta"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "text": "I first learned to speak in public because pak baharudin, our village head, asked me to read the news at the mosque.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "baharudin"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "text": "Art, the volunteer who ran our computer room in Pontianak, showed me how to write my first line of code.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Art"
+        },
+        {
+          "type": "city",
+          "text": "Pontianak"
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "text": "My referee, Professor Maren Oldekamp of Wrenfield University in Canada, replies to every message sent to m.oldekamp@example.org within a week.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Maren Oldekamp"
+        },
+        {
+          "type": "school",
+          "text": "Wrenfield University"
+        },
+        {
+          "type": "country",
+          "text": "Canada"
+        },
+        {
+          "type": "contact",
+          "text": "m.oldekamp@example.org"
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "text": "When the rainy season comes, the road between my village and the nearest city turns into deep mud.",
+      "nameAtStart": false,
+      "entities": []
+    },
+    {
+      "id": "T22",
+      "text": "By the end of the harvest in 2021 we had collected one point eight million rupiah for the new village well.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "year",
+          "text": "2021"
+        },
+        {
+          "type": "amount",
+          "text": "one point eight million rupiah"
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "text": "Lucky is the name my parents gave me in 2003, although our family had very little luck that year.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Lucky"
+        },
+        {
+          "type": "year",
+          "text": "2003"
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "text": "Since 2020 I have kept the sales records of KTRB, the young farmers group in my village.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "year",
+          "text": "2020"
+        },
+        {
+          "type": "organisation",
+          "text": "KTRB"
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "text": "everyone in the boarding house in jayapura called my roommate ucup, and he was the one who taught me to save money.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "city",
+          "text": "jayapura"
+        },
+        {
+          "type": "person",
+          "text": "ucup"
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "text": "From 2016 to 2019 I studied nursing at Politeknik Arunika Borneo in West Kalimantan, and I hope to continue in Germany.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "year",
+          "text": "2016"
+        },
+        {
+          "type": "year",
+          "text": "2019"
+        },
+        {
+          "type": "school",
+          "text": "Politeknik Arunika Borneo"
+        },
+        {
+          "type": "province",
+          "text": "West Kalimantan"
+        },
+        {
+          "type": "country",
+          "text": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "text": "My English teacher told the whole class that growing up in a small village does not mean having a small future.",
+      "nameAtStart": false,
+      "entities": []
+    },
+    {
+      "id": "T28",
+      "text": "my uncle in teluk seruni sold a cow for nine and three-quarter million rupiah so that i could enrol on time.",
+      "nameAtStart": false,
+      "entities": [
+        {
+          "type": "village",
+          "text": "teluk seruni"
+        },
+        {
+          "type": "amount",
+          "text": "nine and three-quarter million rupiah"
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "text": "Dean, my lab partner from Medan, stayed after class to help me repeat the experiment that had failed.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Dean"
+        },
+        {
+          "type": "city",
+          "text": "Medan"
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "text": "Ni Luh Ayu Parwati, the midwife who inspired me, still answers my questions on +62 857-5550-0193 or through her page @bidan.keliling after her night shift.",
+      "nameAtStart": true,
+      "entities": [
+        {
+          "type": "person",
+          "text": "Ni Luh Ayu Parwati"
+        },
+        {
+          "type": "contact",
+          "text": "+62 857-5550-0193"
+        },
+        {
+          "type": "contact",
+          "text": "@bidan.keliling"
+        }
+      ]
+    }
+  ]
+}
