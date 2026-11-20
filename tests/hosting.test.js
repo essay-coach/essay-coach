@@ -1,7 +1,7 @@
 // Checks on the hosting config and on the fixed text of the page (round 2, lane Y1a).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { installFakeDom } from './helpers/fake-dom.js';
 import { renderMarkedEssay } from '../public/js/view.js';
 import { CATEGORY_LABELS } from '../public/js/categorize.js';
@@ -40,6 +40,48 @@ test('review R2-16: the pages have no inline script and no inline event handler'
   }
 });
 
+test('test page: both anonymisation buttons, the version line, and every file the page loads is published', () => {
+  const html = readFileSync('public/test/index.html', 'utf8');
+  assert.match(html, /<button id="run-pii">Run anonymisation test<\/button>/);
+  assert.match(html, /<button id="run-pii-v2">Run anonymisation test, new set \(Nov 20\)<\/button>/);
+  assert.match(html, /<p>App version: <b id="app-version">not loaded yet<\/b>\. Every result file records this version, the name of\s+the set file it ran and the SHA-256 of that file\.<\/p>/);
+  // 30 sentences: the count in the hash note of the new set (Nov 20) and in the subject of commit c2cbe4f.
+  assert.match(html, /The second button runs the same test on a new set of 30 fictional sentences, added on Nov 20\. Its result\s+file has <code>v2<\/code> in its name\./);
+  assert.doesNotMatch(html, /\b(?:delve|leverage|robust|seamless|pivotal|showcase|foster|empower|unlock)/i);
+  // Checked by name only. The new set (pii_sentences_v2.json) is a blind set and is not opened here.
+  for (const file of ['index.html', 'test-page.js', 'runner.js', 'paragraphs.json', 'heldout.json', 'pii_sentences.json', 'pii_sentences_v2.json']) {
+    assert.ok(existsSync(`public/test/${file}`), file);
+  }
+  assert.ok(existsSync('public/js/version.js'));
+  const page = readFileSync('public/test/test-page.js', 'utf8');
+  assert.match(page, /import \{ APP_VERSION \} from '\.\.\/js\/version\.js';/);
+  for (const file of ['paragraphs.json', 'heldout.json', 'pii_sentences.json', 'pii_sentences_v2.json']) assert.ok(page.includes(`'${file}'`), file);
+});
+
+test('test page: the try-first judge test has one button, says what it runs, and its files are published', () => {
+  const html = readFileSync('public/test/index.html', 'utf8');
+  assert.match(html, /<h2>Try-first judge test<\/h2>/);
+  assert.match(html, /<button id="run-judge">Run try-first judge test \(Nov 20\)<\/button>/);
+  assert.equal(html.match(/<button id="run-judge/g).length, 1);
+  // 24 typed fixes, 8 sentences and 3 runs: the numbers of public/test/attempt_set.json (tests/attempt-set.test.js).
+  assert.match(html, /Internal test with 24 typed fixes for 8 fictional sentences\./);
+  assert.match(html, /goes to that judge three times \(72 calls, <code>ONLY_ON_DEVICE<\/code>\), with the same prompt as the app\./);
+  assert.match(html, /This test has no cloud path, so the sentences should not leave this computer\./);
+  // No time is promised: the judge has not been timed on a device yet.
+  assert.match(html, /How long it takes has not been measured yet\./);
+  assert.doesNotMatch(html, /\b(?:delve|leverage|robust|seamless|pivotal|showcase|foster|empower|unlock)/i);
+  // The button sits before the status line, like the other buttons.
+  assert.ok(html.indexOf('id="run-judge"') < html.indexOf('id="status"'));
+  for (const file of ['judge-runner.js', 'attempt_set.json']) assert.ok(existsSync(`public/test/${file}`), file);
+  const page = readFileSync('public/test/test-page.js', 'utf8');
+  assert.match(page, /\} from '\.\/judge-runner\.js';/);
+  assert.match(page, /const BUTTONS = \[[^\]]*'run-judge'\];/);
+  assert.match(readFileSync('public/test/judge-runner.js', 'utf8'), /export const JUDGE_SET_FILE = 'attempt_set\.json';/);
+  // The scoring script and the result file name it reads about.
+  assert.ok(existsSync('scripts/score_attempts.py'));
+  assert.match(page, /`hasil_uji_penilai_\$\{/);
+});
+
 test('index.html: what the page says about connections, the model and sample mode', () => {
   const html = readFileSync('public/index.html', 'utf8');
   const controller = readFileSync('public/js/controller.js', 'utf8');
@@ -54,8 +96,10 @@ test('index.html: what the page says about connections, the model and sample mod
   assert.match(html, /more than 4 GB of video memory, or a processor with 4 cores and 16 GB of RAM\./);
   assert.match(html, /contest FAQ, copy dated 2026-11-15/);
   assert.match(html, /Chrome Prompt API documentation, copy dated 2026-11-19/);
-  // J4: the banner of sample mode.
-  assert.match(html, /Sample mode: fictional essays\. The SDK uses the on-device model when it is ready and falls back to the cloud when it is not\. Anything you type stays on this device\./);
+  // J4: the banner of sample mode. Finding Q06 (Nov 20): it speaks only of the fix the writer types. A
+  // sample sentence that the writer edits in the consent dialog is sent, so "anything you type" was too wide.
+  assert.match(html, /<p id="sample-banner" class="banner" role="note" hidden>Sample mode: fictional essays\. The SDK uses the on-device model when it is ready and falls back to the cloud when it is not\. A fix you type is checked on this device only\.<\/p>/);
+  assert.doesNotMatch(html, /Anything you type/);
   // R2-23 and R2-24.
   assert.match(html, /<button id="check" type="button" aria-describedby="check-status">/);
   assert.match(html, /<button id="go-own" type="button">Use my own essay<\/button>/);

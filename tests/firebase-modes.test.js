@@ -53,6 +53,29 @@ test('own essay: the models that see the essay are on-device only, whatever the 
   }
 });
 
+test('U2: the judge of a typed fix is on-device only, whatever is passed, and has no cloud settings', run, async () => {
+  const { VERDICTS } = await import('../public/js/attempt.js');
+  // The page uses this one model for the writer's own essay and for sample mode. Nothing passed to the
+  // maker can turn it into a cloud model: not a mode, not cloud settings, not the status of the device.
+  const extras = [
+    [], [undefined], [null], [{}], ['sample'], [{ mode: 'only_in_cloud' }], [{ mode: 'prefer_on_device' }],
+    [{ mode: 'prefer_in_cloud', inCloudParams: { model: SETTINGS.cloudModel } }],
+    [{ sample: true, deviceStatus: 'unavailable' }], [{ deviceStatus: 'available' }, { mode: 'only_in_cloud' }],
+  ];
+  for (const extra of extras) {
+    const { ai, params } = fb.createAttemptCheckModel(AI, ...extra);
+    assert.equal(ai, AI);
+    assert.equal(params.mode, 'only_on_device', JSON.stringify(extra));
+    assert.equal(params.mode, fb.InferenceMode.ONLY_ON_DEVICE);
+    assert.deepEqual(Object.keys(params).sort(), ['mode', 'onDeviceParams'], JSON.stringify(extra));
+    assert.equal(params.onDeviceParams.createOptions, fb.ON_DEVICE_CREATE);
+    // The answer is limited to the three verdicts.
+    assert.deepEqual(params.onDeviceParams.promptOptions, { responseConstraint: { type: 'string', enum: VERDICTS } });
+  }
+  // firebase.js has no second maker for typed words.
+  assert.deepEqual(Object.keys(fb).filter((name) => /attempt|judge|verdict/i.test(name)), ['createAttemptCheckModel']);
+});
+
 test('sample mode: status "available" gives PREFER_ON_DEVICE, with the on-device settings of the own essay', run, () => {
   assert.deepEqual(fb.sampleModeFor('available'), { name: 'PREFER_ON_DEVICE', label: 'on-device first, cloud as fallback', preferOnDevice: true });
   for (const json of [true, false]) {

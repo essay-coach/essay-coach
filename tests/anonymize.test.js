@@ -149,10 +149,14 @@ const SET_SHA256 = 'c96ad53469b93c56d07a69044286cb53b1c5dc1afb1fba79a8636af05cfb
 // Code layer alone. First run on Nov 19, 2026 (S01 to S30, rules untouched): 53 of 57 details.
 // The numbers below are from after the code review of the same day, which changed the rules with those
 // misses in view and added S31. The second review of that day added nine harder sentences (S32 to S40) and
-// the rule for disguised emails. The numbers guard against regressions; they are not a blind result.
+// the rule for disguised emails. Until then the count was 57 of 68. On Nov 20 two rules were added for the
+// two details that both layers had left readable in the test of Nov 19: the first name in S11 and the
+// amount in S36. Those rules were written with S11 and S36 in view, so the count of 59 proves nothing about
+// them; they have to be checked on the second set (pii_sentences_v2.json), which was not opened while the
+// rules were written. The numbers guard against regressions; they are not a blind result.
 // [details no longer readable, details labelled] per type.
 const CODE_LAYER_RECALL = {
-  person: [10, 17],
+  person: [11, 17],
   school: [4, 5],
   organisation: [6, 6],
   village: [2, 4],
@@ -160,7 +164,7 @@ const CODE_LAYER_RECALL = {
   province: [4, 4],
   country: [5, 5],
   year: [6, 6],
-  amount: [6, 7],
+  amount: [7, 7],
   contact: [7, 7],
 };
 
@@ -192,14 +196,14 @@ test('K16: the code layer alone leaves no digit and no contact in the 40 test se
   for (const [type, [masked, all]] of Object.entries(recall)) t.diagnostic(`  ${type}: ${masked} of ${all}`);
   t.diagnostic(`  still readable: ${missed.join('; ')}`);
   assert.deepEqual(recall, CODE_LAYER_RECALL);
-  assert.deepEqual(totals, [57, 68]);
-  // What the fixed rules still miss: lowercase names without a title or cue word, a first name that is also
-  // an English word, the second word of a lowercase name after a title, a lowercase village without a cue
-  // word, a campus abbreviation and a title that are not on the lists, and an amount with a fraction.
+  assert.deepEqual(totals, [59, 68]);
+  // What the fixed rules still miss in this set: lowercase names without a title or cue word, the second
+  // word of a lowercase name after a title, a lowercase village without a cue word, and a campus
+  // abbreviation and a title that are not on the lists.
   assert.deepEqual(missed, [
-    'S08 dewi (person)', 'S08 sukamekar (village)', 'S11 Will (person)', 'S31 slamet riyadi (person)',
+    'S08 dewi (person)', 'S08 sukamekar (village)', 'S31 slamet riyadi (person)',
     'S32 rahmat (person)', 'S32 yuliana (person)', 'S33 lembah wangi (village)', 'S34 ucn (school)',
-    'S36 one and a half million rupiah (amount)', 'S39 rustam (person)', 'S40 wayan sudarma (person)',
+    'S39 rustam (person)', 'S40 wayan sudarma (person)',
   ]);
 });
 
@@ -250,4 +254,110 @@ test('review R3-02 and R3-04: titles in any letter case, cue words and campus ab
 test('review R3-05: a month name stays only where it reads as a month', () => {
   assert.equal(mask('My sister May and my friend April came.'), 'My sister [NAME] and my friend [NAME] came.');
   assert.equal(mask('In May I joined the club.'), 'In May I joined the club.');
+});
+
+// ---- Fixes of Nov 20, 2026: the two details that stayed readable in the test of Nov 19 -----------------
+// The sentences below were written for these tests. None of them comes from a test set.
+
+// Each pair is [sentence, expected output]. The final check must flag the sentence and pass the output,
+// because that check decides whether a sentence may be sent.
+function assertMasked(pairs) {
+  for (const [sentence, expected] of pairs) {
+    assert.equal(mask(sentence), expected);
+    assert.equal(finalCheck(sentence).ok, false, `the final check flags: ${sentence}`);
+    assert.equal(finalCheck(expected).ok, true, `the final check passes: ${expected}`);
+  }
+}
+
+function assertUntouched(sentences) {
+  for (const sentence of sentences) {
+    assert.equal(mask(sentence), sentence);
+    assert.equal(finalCheck(sentence).ok, true, sentence);
+  }
+}
+
+test('a starter that is also a first name is masked when the next words show a person', () => {
+  assertMasked([
+    ['Will was a volunteer at the reading club.', '[NAME] was a volunteer at the reading club.'],
+    ['Will, my host brother, cooked for us every night.', '[NAME], my host brother, cooked for us every night.'],
+    ["Will's advice changed my plan.", "[NAME]'s advice changed my plan."],
+    ['Will and I shared one small desk.', '[NAME] and I shared one small desk.'],
+    ['Will and Budi carried the boxes.', '[NAME] and [NAME] carried the boxes.'],
+    ['Will often said that mistakes are normal.', '[NAME] often said that mistakes are normal.'],
+    ['Will encouraged me to apply again.', '[NAME] encouraged me to apply again.'],
+    ["Will didn't laugh at my accent.", "[NAME] didn't laugh at my accent."],
+    ['Will knows every street in the old town.', '[NAME] knows every street in the old town.'],
+    ['I was nervous. Will smiled.', 'I was nervous. [NAME] smiled.'],
+    ['"Will was right," my mother said.', '"[NAME] was right," my mother said.'],
+    ['Can was a quiet student from another class.', '[NAME] was a quiet student from another class.'],
+    ['An taught me how to cook rice.', '[NAME] taught me how to cook rice.'],
+    ['Do helped us carry the books.', '[NAME] helped us carry the books.'],
+  ]);
+  // A slip in the verb next to the name can still be explained: the name is masked, the slip is not.
+  const slip = anonymizeSlip(slipIn('Will teached me to swim.', 'teached', 'taught'));
+  assert.deepEqual([slip.blocked, slip.sentence], [false, '[NAME] <<teached>> me to swim.']);
+});
+
+test('the same starters stay as ordinary words, and so does any other starter in front of a verb', () => {
+  assertUntouched([
+    // A helping verb with its subject after it, and "An" with its noun.
+    'Will you read my essay before the deadline?',
+    'Will students in my village have a library one day?',
+    'Can education change a whole family?',
+    'Do tell me what you think.',
+    'An old teacher told me to keep writing.',
+    // Close to a trigger: the plain verb form, a describing word that ends in "ed", "and" with a noun.
+    'Will never forget that day.',
+    'Will improved roads change my village?',
+    'Can retired teachers still help at school?',
+    'Do educated women earn more in my town?',
+    'Will and courage kept me going.',
+    'An often told story in my village is about a tiger.',
+    // Starters that are not on NAME_STARTERS, in front of the same verbs or a comma.
+    'Education was the only way out for my family.',
+    'Teachers told me that I should apply.',
+    'Everyone said that the test was hard.',
+    'Life taught me to be patient.',
+    'One was a teacher and the other was a farmer.',
+    'However, my parents had other plans.',
+    'So, my mother asked me to stay.',
+  ]);
+});
+
+test('an amount with a fraction is masked as one amount, with its currency word', () => {
+  assertMasked([
+    ['My father earned two and a quarter million rupiah a month.', 'My father earned [NUMBER] a month.'],
+    ['We paid half a million rupiah for the bus.', 'We paid [NUMBER] for the bus.'],
+    ['The loan was a million and a half.', 'The loan was a [NUMBER].'],
+    ['I sent three quarters of my salary to my family.', 'I sent [NUMBER] of my salary to my family.'],
+    ['The fee was three quarters of a million rupiah.', 'The fee was [NUMBER].'],
+    ['I saved one and a half thousand dollars in a year.', 'I saved [NUMBER] in a year.'],
+    ['She waited one and a half years for the letter.', 'She waited [NUMBER] years for the letter.'],
+    ['My rent was two and half million rupiah.', 'My rent was [NUMBER].'],
+    ['It cost one-and-a-half million rupiah.', 'It cost [NUMBER].'],
+    ['One third of the village has no clean water.', '[NUMBER] of the village has no clean water.'],
+    ['Half a million rupiah was all we had.', '[NUMBER] was all we had.'],
+    ['He borrowed 2 and a half million rupiah.', 'He borrowed [NUMBER].'],
+    ['The price is one point five million rupiah.', 'The price is [NUMBER].'],
+    ['gaji ayah saya satu setengah juta rupiah.', 'gaji ayah saya [NUMBER].'],
+  ]);
+});
+
+test('ordinary phrases with a fraction or a number word are not changed by the fraction rule', () => {
+  assertUntouched([
+    'Half of my classmates left school early.',
+    'A quarter of the class came late.',
+    'In the first half of March I studied at home.',
+    'The third quarter of the school year was the hardest.',
+    'We waited half an hour for the bus.',
+    'I worked there for a year and a half.',
+    'I tried a second and a third time.',
+    'It was the one and only chance I had.',
+    'My point of view changed that day.',
+  ]);
+  // The number word was masked before; the words next to it stay.
+  assert.equal(mask('At one point three of us shared one book.'), 'At one point [NUMBER] of us shared one book.');
+  assert.equal(mask('I graduated in 2020 and half of my friends moved away.'), 'I graduated in [YEAR] and half of my friends moved away.');
+  assert.equal(mask('I was twelve and a third of my class was older.'), 'I was [NUMBER] and a third of my class was older.');
+  assert.equal(mask('I was twelve and half my friends had left school.'), 'I was [NUMBER] and half my friends had left school.');
 });

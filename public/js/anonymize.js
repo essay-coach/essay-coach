@@ -6,11 +6,24 @@
 //      details that the rules missed, and the code masks every returned string it finds.
 //   3. Final check (finalCheck): the rules run once more on the result. Anything they still find is
 //      masked, and a sentence that still fails is never offered for sending.
-// Known limits of the code layer alone: most names written in lowercase (only a word after a title or after
-// a cue such as "desa" or "named" is caught, and only the first word of a two-word name), and a single
-// first name at the start of a sentence that is also a common English word ("Will"), a campus abbreviation
-// that is not on the short list below, a title that is not on the list ("daeng"), and an amount written
-// with a fraction ("one and a half million").
+// Known limits of the code layer alone (state of Nov 20, 2026):
+//   - Most names written in lowercase. Only a word after a title or after a cue such as "desa" or "named"
+//     is caught, and only the first word of a two-word name.
+//   - A campus abbreviation that is not on the short list below, and a title that is not on the list ("daeng").
+//   - A first name at the start of a sentence that is also a sentence starter. Four are handled ("Will",
+//     "Can", "Do", "An", see NAME_STARTERS), and only when the next words show a person: "Will was ...",
+//     "Will, my teacher, ...", "Will's ...", "Will and I ...", "Will helped me ...". Still readable: the
+//     name before a verb that is not on the lists or is in the wrong form ("Will lives nearby", "Will works
+//     here", "Will teach me last year"), before a past form followed by a noun ("Will made coffee", "Will
+//     visited Jakarta"), and any other starter used as a name ("So", "Even").
+//   - A fraction that is not joined to a number. "one and a half million", "half a million", "three quarters
+//     of" and "one point five million" are masked as one amount, but "half of my pay" and "a quarter of the
+//     class" stay, and so does a fraction sign ("½ million" becomes "½ [NUMBER]").
+// In the other direction the rules mask too much on purpose: a capitalised first word that is not on
+// STARTERS ("Poverty taught me ..." becomes "[NAME] taught me ..."), every number word also when it is not
+// money ("six months", and with a fraction "one and a half years" becomes "[NUMBER] years"), "three
+// quarters" also where it means three school terms, and "and half" after a number in a sentence such as
+// "I was twelve and half asleep".
 
 export const TAGS = ['NAME', 'INSTITUTION', 'PLACE', 'NUMBER', 'YEAR', 'CONTACT'];
 export const MAX_SENTENCE_CHARS = 400;
@@ -53,6 +66,17 @@ const NUMBER_WORDS = set(`zero two three four five six seven eight nine ten elev
 // Common in ordinary sentences ("one of my goals", "first, ..."): masked only inside a longer number or a date.
 const SOFT_NUMBERS = set('one first second third');
 const CURRENCY_WORDS = set('rupiah rupiahs dollar dollars euro euros pound pounds ringgit yen baht peso pesos');
+// Fraction words. They are masked only as part of an amount: after a counting number ("three quarters",
+// "one and a half") or in front of a large unit ("half a million"). Alone they stay ("half of my class").
+const FRACTIONS = set(`half quarter quarters third thirds fourths fifths sixths sevenths eighths ninths tenths
+  setengah seperempat sepertiga perempat`);
+const ONE_FRACTIONS = set('half quarter third');
+// After a fraction these words start the thing it is a share of ("half of my class", "half the village").
+const SHARE_LEADS = set('of the my our his her their your its this that these those');
+const MAGNITUDES = set('hundred thousand million billion trillion dozen ratus ribu juta miliar triliun');
+// Number words that give an order, not a count. No amount with a fraction starts with one of them, so
+// "the first half" and "the third quarter" stay.
+const ORDINAL_RE = /^(?:first|second|third|ke[a-z]+)$|th$/;
 
 // Sentence starters that are never a name. At the start of a sentence they stay even when a
 // capitalised word follows ("In Bandung ..." becomes "In [PLACE] ...").
@@ -77,6 +101,33 @@ const STARTERS = new Set([...SAFE_LEADS, ...set(`An Will However Therefore Moreo
   Obviously Certainly Actually Generally Usually Specifically Especially Particularly Ultimately Again
   Further Lastly Whereas Yes Well Half Above Below Upon Along
   Yesterday Tomorrow Tonight Lately Already Write Reach Contact`)]);
+
+// Starters that are also first names. As ordinary words they are never the subject of a verb: a helping
+// verb has its subject after it ("Will you ...", "Can we ...", "Do people ...") and "An" has a noun after
+// it. So at the start of a sentence they are masked when what follows shows a person: 's, a comma,
+// "and I", or a verb in a form that needs a subject in front of it (see personFollows in codeSpans).
+const NAME_STARTERS = set('Will Can Do An');
+const NAME_PARTNERS = set('me my our his her their');
+const MID_ADVERBS = set('always never often once also still later then even usually sometimes soon first finally just already eventually');
+// Verb forms that have their subject in front of them. The plain form is left out on purpose, because
+// "Will help ..." and "Do tell ..." are ordinary. So are forms that are also common nouns ("lives", "works").
+const SUBJECT_VERBS = set(`is was has had does did isn't wasn't hasn't hadn't doesn't didn't
+  would could should can wouldn't couldn't shouldn't can't cannot won't
+  went came took gave knew became began spoke wrote ran grew drove chose fell wore sang drew threw flew
+  forgot forgave ate drank rode shook stole got swam told taught said heard brought bought caught met sat
+  stood slept meant lent won
+  says tells teaches gives takes makes knows thinks believes comes goes speaks writes helps understands
+  remembers encourages inspires reminds`);
+// Past forms that can also describe a noun ("Can lost time ...", "Do educated women ..."; the second kind
+// is any word that ends in "ed"). They count as a verb only when the next word cannot be that noun
+// (VERB_FOLLOWERS) or when the sentence ends there.
+const PAST_OR_ADJECTIVE = set('made found lost paid sent spent built held kept left sold led felt saw thought understood broke woke');
+// Words that end in "ed" and are not a past form.
+const ED_BASE = set('need feed speed succeed proceed exceed bleed breed heed seed weed reed deed greed creed indeed embed shed shred sled');
+const VERB_FOLLOWERS = set(`me us him her them you it my our his their your its the a an this that these those
+  to in at on with for from about into as by until after before when while because if whether what why how
+  who where there here away back up down out off over again too together abroad alone hard well next
+  beside near behind across around through every each all both some many`);
 
 const TITLES = set('Mr Mrs Ms Miss Dr Prof Professor Pak Bu Ibu Bapak Mas Mbak Kak Sir Madam Haji Hajjah Ustaz Ustadz Kyai');
 // Lowercase titles that are followed by a name even when the name is typed in lowercase ("pak slamet").
@@ -315,6 +366,50 @@ function codeSpans(text) {
     add(token.start, token.end, 'NUMBER');
     for (const k of near) numberWord[k] = 'hard';
   }
+  // Amounts with a fraction: "one and a half million", "three quarters of", "half a million", "a million
+  // and a half", "one-third", "one point five million". The words in between ("and", "a", "of", "point")
+  // become part of the number, so the loop below masks the whole amount with its currency word. This runs
+  // after the dates, so a fraction next to a month ("the first half of March") is not read as a date.
+  const counts = tokens.map((_, k) => numberWord[k] !== null && !ORDINAL_RE.test(lower(k).split('-').pop()));
+  const harden = (from, to) => {
+    for (let k = from; k <= to; k += 1) numberWord[k] = 'hard';
+  };
+  // Where the number starts when digits come first ("2 and a half"): word index -> position in the text.
+  const digitLead = new Map();
+  for (let i = 0; i < tokens.length; i += 1) {
+    const word = lower(i);
+    const parts = word.split('-');
+    if (parts.length > 1 && parts.includes('one') && parts.some((part) => FRACTIONS.has(part))) numberWord[i] = 'hard';
+    // "one point five", "satu koma lima". "At one point three of us ..." is not a number.
+    if ((word === 'point' || word === 'koma') && spaced(i) && counts[i - 1] && spaced(i + 1) && counts[i + 1]
+      && !(word === 'point' && lower(i - 1) === 'one' && lower(i - 2) === 'at')) harden(i - 1, i + 1);
+    if (!FRACTIONS.has(word)) continue;
+    // In front of a large unit: "half a million", "a quarter of a million", "setengah juta".
+    let unit = i + 1;
+    if (lower(unit) === 'of' && spaced(unit)) unit += 1;
+    if ((lower(unit) === 'a' || lower(unit) === 'an') && spaced(unit)) unit += 1;
+    const large = spaced(unit) && MAGNITUDES.has(lower(unit));
+    if (large) harden(i, unit);
+    // Straight after a counting number: "three quarters", "two fifths", "one third", "satu setengah".
+    // "half", "quarter" and "third" only after "one", so "of the twelve half were girls" stays as it was.
+    if (spaced(i) && counts[i - 1] && (lower(i - 1) === 'one' || !ONE_FRACTIONS.has(word))) harden(i - 1, i);
+    // After "and": "one and a half", "a million and a half", "two and half", "2 and a half". Not when the
+    // fraction is a share of what comes next, because "in 2020 and half of my class ..." and "I was twelve
+    // and half my friends ..." are two things.
+    const article = spaced(i) && (lower(i - 1) === 'a' || lower(i - 1) === 'an') ? 1 : 0;
+    const and = i - article - 1;
+    if (and < 0 || lower(and) !== 'and' || !spaced(and + 1) || (SHARE_LEADS.has(lower(i + 1)) && spaced(i + 1) && !large)) continue;
+    if (spaced(and) && counts[and - 1]) {
+      harden(and - 1, i);
+    } else {
+      // Digits in front, but not a year.
+      const digits = text.slice(0, tokens[and].start).match(/(?<!\S)\d{1,3}(?:[.,]\d+)?\s+$/);
+      if (digits) {
+        harden(and, i);
+        digitLead.set(and, tokens[and].start - digits[0].length);
+      }
+    }
+  }
   for (let i = 0; i < tokens.length; i += 1) {
     if (numberWord[i] === null) continue;
     let last = i;
@@ -328,10 +423,29 @@ function codeSpans(text) {
     }
     if (hard) {
       const end = CURRENCY_WORDS.has(lower(last + 1)) && spaced(last + 1) ? last + 1 : last;
-      add(tokens[i].start, tokens[end].end, 'NUMBER');
+      add(digitLead.get(i) ?? tokens[i].start, tokens[end].end, 'NUMBER');
     }
     i = last;
   }
+
+  // True when what follows the first word of a sentence shows that the word is a person (see NAME_STARTERS).
+  const personFollows = (i) => {
+    // "Will's advice", "Will, my teacher, ..."
+    if (/^(?:['’]s(?![A-Za-z])|,)/.test(text.slice(tokens[i].end))) return true;
+    let k = i + 1;
+    if (!spaced(k) || tokens[k].cap) return false;
+    // "Will and I", "Will and my sister", "Will and Budi". "Will and courage" is the ordinary noun.
+    if (tokens[k].word === 'and' || tokens[k].word === 'or') {
+      return spaced(k + 1) && (tokens[k + 1].cap || NAME_PARTNERS.has(tokens[k + 1].word));
+    }
+    // One adverb may stand in between: "Will often said ...". Not after "An" ("An often told story").
+    if (tokens[i].word !== 'An' && (MID_ADVERBS.has(tokens[k].word) || /ly$/.test(tokens[k].word))
+      && spaced(k + 1) && !tokens[k + 1].cap) k += 1;
+    const verb = tokens[k].word.replace('’', "'");
+    if (SUBJECT_VERBS.has(verb)) return true;
+    if (!PAST_OR_ADJECTIVE.has(verb) && !(/^[a-z]{2,}ed$/.test(verb) && !ED_BASE.has(verb))) return false;
+    return /^\s*(?:[.!?]|$)/.test(text.slice(tokens[k].end)) || (spaced(k + 1) && VERB_FOLLOWERS.has(tokens[k + 1].word));
+  };
 
   const used = new Array(tokens.length).fill(false);
   for (let i = 0; i < tokens.length; i += 1) {
@@ -371,8 +485,11 @@ function codeSpans(text) {
     const to = tokens[run[run.length - 1]].end;
     const place = PLACE_TEST.test(text.slice(from, to))
       || run.some((member) => PLACE_ABBR.has(tokens[member].word) || PLACE_WORDS.has(tokens[member].word));
-    // One capitalised word at the start of a sentence stays only when it is a common starter.
-    if (startsSentence && run.length === 1 && !place && STARTERS.has(tokens[run[0]].word)) continue;
+    // One capitalised word at the start of a sentence stays only when it is a common starter, and a
+    // starter that is also a first name stays only when nothing after it shows a person.
+    const first = tokens[run[0]].word;
+    if (startsSentence && run.length === 1 && !place && STARTERS.has(first)
+      && !(NAME_STARTERS.has(first) && personFollows(run[0]))) continue;
     // "Yesterday Budi met me": the time word stays, because the tense explanation needs it. Only words that
     // cannot be a name are skipped this way.
     const lead = startsSentence && run.length > 1 && TIME_LEADS.has(tokens[run[0]].word) ? 1 : 0;

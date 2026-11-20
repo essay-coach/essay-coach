@@ -1,6 +1,8 @@
 // Fixed on-device correction test (internal test, Nov 21, 2026) and the retest of Nov 24, 2026.
 // Runs test paragraphs with the correction prompts, several times, and saves the raw outputs as JSON.
 // Scoring happens later from the answer key (scripts/score_test.py), so this file only collects data.
+// It also holds the loop of the anonymisation test and the helpers that stamp a result file with the
+// set file, its hash and the app version (see the end of the file).
 // This file has no imports, so scripts/build_console_snippet.py can turn it into a DevTools Console snippet
 // for the fallback path that does not need Firebase. tests/retest.test.js checks that the prompt texts
 // below are the same as in js/config.js.
@@ -148,6 +150,65 @@ export async function runRetest(heldout, main, corrector, { runs = 3, onProgress
     test: 'on-device-correction-retest',
     prompts: Object.fromEntries(plan.map((part) => [part.dataset, part.prompts.map((prompt) => prompt.version)])),
     results,
+  };
+}
+
+// Anonymisation test (claim K16): every sentence goes through the rule-based layer and the on-device
+// layer of js/anonymize.js. This file has no imports, so the caller passes those functions in:
+// findEntities(text, onSource) resolves to the strings the on-device model found, maskSentence(text,
+// strings) returns {text, spans}, leakedEntities(output, entities) returns the labelled details still readable.
+// The result lists {id, output, masked, leaked, layer, source, found, ms} per sentence; scripts/score_pii.py
+// scores it. masked = the parts of the sentence that were replaced by a tag, in the order of the tags.
+export async function runAnonymisationTest(sentences, {
+  findEntities, maskSentence, leakedEntities, onProgress = () => {},
+}) {
+  const startedAt = new Date().toISOString();
+  const rows = [];
+  for (const sentence of sentences) {
+    const started = performance.now();
+    const row = { id: sentence.id, output: '', masked: [], leaked: [], layer: 'code+device', source: null, found: [] };
+    try {
+      row.found = await findEntities(sentence.text, (source) => { row.source = source; });
+    } catch (error) {
+      // The row is then scored with the rule-based layer alone, and says so.
+      row.layer = 'code-only';
+      row.error = String(error?.message ?? error);
+    }
+    const result = maskSentence(sentence.text, row.found);
+    row.output = result.text;
+    row.masked = (result.spans ?? []).map((span) => sentence.text.slice(span.start, span.end));
+    row.leaked = leakedEntities(row.output, sentence.entities).map((entity) => entity.text);
+    row.ms = Math.round(performance.now() - started);
+    rows.push(row);
+    onProgress(rows.length, sentences.length, row);
+  }
+  return {
+    test: 'anonymisation', path: 'firebase-sdk-only-on-device', startedAt, finishedAt: new Date().toISOString(), rows,
+  };
+}
+
+// SHA-256 of an ArrayBuffer or a typed array, as 64 lowercase hex characters.
+export async function sha256Hex(bytes) {
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+// Downloads one set file that sits next to the test page. Returns { file, sha256, data }: the file name,
+// the SHA-256 of the bytes that arrived, and the parsed JSON. The hash goes into the result file, so the
+// scoring script can tell whether the page ran the same set as the answer key it scores against.
+export async function fetchSet(file) {
+  const response = await fetch(`./${file}`);
+  if (!response.ok) throw new Error(`Could not load ${file} (HTTP ${response.status}).`);
+  const raw = await response.arrayBuffer();
+  return { file, sha256: await sha256Hex(raw), data: JSON.parse(new TextDecoder().decode(raw)) };
+}
+
+// Puts the set file, its hash and the app version at the top of a result object, right after `test` and
+// `path`. The retest reads two set files, so there setFile and setSha256 are objects: { heldout, main }.
+export function withSetInfo(data, { setFile, setSha256, appVersion }) {
+  const { test, path, ...rest } = data;
+  return {
+    test, path, setFile, setSha256, appVersion, ...rest,
   };
 }
 

@@ -20,9 +20,11 @@ export const CONSENT_TITLE = 'Send this one sentence to the cloud?';
 export const CONSENT_NOTICE = "Only what you see here is sent, to Google's Gemini API through Firebase AI Logic. "
   + 'This project uses the free tier: Google may use what is sent to improve its products, and human reviewers may read it. '
   + 'Do not send personal details.';
-// Checked in the Firebase console on Nov 19, 2026: AI monitoring is switched on for this project (claim K28).
-// Change this sentence in the same commit as any change to that setting.
-export const MONITORING_NOTICE = 'Firebase AI monitoring is switched on for this project, so sampled requests and answers are also stored in the project logs, where the team can read them.';
+// Read in the Firebase console on Nov 20, 2026: AI monitoring is switched on for this project and its
+// sampling rate is 100%, so every request is stored (claim K28). While monitoring is on, the text must say
+// that the team can read what is sent (writing rule K32).
+// Change this sentence in the same commit as any change to that setting or to the sampling rate.
+export const MONITORING_NOTICE = 'Firebase AI monitoring is switched on for this project, so every request and its answer are also stored in the project logs, where the team can read them.';
 export const CACHED_LABEL = 'From your saved explanations';
 // Shown above every explanation that came from the cloud model.
 export const AI_LABEL = 'AI explanation, may be wrong';

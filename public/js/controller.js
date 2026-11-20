@@ -474,6 +474,18 @@ export async function startApp(fb, options = {}) {
     if (!elsewhere) focusEl.focus();
   }
 
+  // Why a typed wording cannot be judged on this device right now (a key of attempt.js UNCHECKED_REASONS),
+  // or null when it can. The judge needs what "Check my essay" needs: the model made through Firebase AI
+  // Logic and an on-device model that is ready. A model that is only downloadable is not asked, so
+  // typing a fix never starts a download.
+  function judgeBlocked() {
+    if (state.models.attemptCheck && state.deviceReady) return null;
+    if (state.device === 'unavailable') return 'unavailable';
+    return state.firebaseFailed ? 'not-connected' : 'not-ready';
+  }
+
+  // The only place where typed words go to a model: the attempt check model, which firebase.js makes
+  // with ONLY_ON_DEVICE and without cloud settings. Own essay and sample mode share this one path.
   async function askDevice(slip, typed) {
     const started = now();
     try {
@@ -482,7 +494,6 @@ export async function startApp(fb, options = {}) {
       return parseVerdict(result.response.text());
     } catch (error) {
       logInference({ feature: 'attempt check', mode: 'ONLY_ON_DEVICE', ms: elapsed(started), ok: false, note: error.message });
-      slip.exactOnly = true;
       return 'unchecked';
     }
   }
@@ -494,14 +505,15 @@ export async function startApp(fb, options = {}) {
       say('review-status', 'Type your fix first.');
       return;
     }
-    slip.exactOnly = false;
+    let why = null; // why the wording was not judged, when it was not
     if (verdict === 'ask') {
-      // A wording that differs from the model's fix is judged on the device. In sample mode nothing
-      // typed leaves the device and no on-device model is there, so only the exact fix can be recognised.
-      // Any other wording is shown next to the suggested fix and is not called right or wrong.
-      if (state.review.sample || !state.models.attemptCheck || !state.deviceReady) {
+      // A wording that differs from the model's fix is judged by the on-device model, for the writer's
+      // own essay and for a sample essay alike. Typed words are never sent to the cloud, in either mode.
+      // When the on-device model is not ready, only the exact fix can be recognised: any other wording
+      // is shown next to the suggested fix, is not called right or wrong, and the card says why.
+      why = judgeBlocked();
+      if (why) {
         verdict = 'unchecked';
-        slip.exactOnly = true;
       } else {
         const { review } = state;
         slip.busy = true;
@@ -523,9 +535,10 @@ export async function startApp(fb, options = {}) {
         // A new check replaced this review while the device was busy: the old slip must not be painted
         // onto a card of the new review.
         if (state.review !== review) return;
+        if (verdict === 'unchecked') why = 'failed';
       }
     }
-    slip.attempt = submitAttempt(slip.attempt, verdict === 'exact' && slip.corrected ? slip.corrected : typed, verdict);
+    slip.attempt = submitAttempt(slip.attempt, verdict === 'exact' && slip.corrected ? slip.corrected : typed, verdict, why);
     changed(slip);
   }
 

@@ -101,6 +101,9 @@ async function typeFix(card, text) {
   card.tag('input')[0].value = text;
   await card.tag('form')[0].fire('submit');
 }
+// Every prompt the stand-in models received, as one text. `except` leaves one list of calls out.
+const allPrompts = (fb, except = null) => ['device', 'check', 'cloud', 'entity', 'explain']
+  .filter((name) => name !== except).flatMap((name) => fb.calls[name]).join('\n');
 
 test('every element id the scripts use is in index.html', () => {
   const html = readFileSync('public/index.html', 'utf8');
@@ -270,26 +273,33 @@ test('no on-device model: clear reason, own essay switched off, sample mode with
   assert.doesNotMatch($('review-notes').textContent, /No model was called/);
   assert.deepEqual(fb.calls.sampleOptions.map((options) => options.deviceStatus), ['unavailable']);
 
-  // Attempts in sample mode: exact match only, no model call.
+  // Attempts without an on-device model: exact match only, and no model call for what was typed.
   const cards = cardsOf($);
   assert.equal(cards.length, 5);
   // The exact fix with a capital letter and a full stop is still the exact fix.
   await typeFix(cards[1], 'Taught.');
   assert.match(cards[1].textContent, /You fixed it/);
   assert.match($('result-text').textContent, /I taught children/);
-  // "Change my decision" reopens a fix the writer made. Another wording cannot be judged here, so the
-  // suggested fix is shown next to it and nothing is called wrong.
+  // "Change my decision" reopens a fix the writer made. Another wording cannot be judged on this computer,
+  // so the suggested fix is shown next to it, nothing is called wrong, and the card says why.
   await cards[1].button('Change my decision').click();
   await typeFix(cards[1], 'tutored');
-  assert.match(cards[1].textContent, /Compare with the suggested fix.*not marked right or wrong.*only the exact suggested fix/);
+  assert.match(cards[1].textContent, /Compare with the suggested fix\. The on-device model is not available on this computer, so only an exact match can be recognised\. Your wording is not marked right or wrong\. What you typed is not sent anywhere\./);
   assert.doesNotMatch(cards[1].textContent, /Not yet/);
+  // The status line for screen readers says the same.
+  assert.match($('review-status').textContent, /^Slip 2\. Compare with the suggested fix\. The on-device model is not available.*What you typed is not sent anywhere\.$/);
   assert.doesNotMatch($('result-text').textContent, /I taught children/);
   await cards[1].button('Accept').click();
   assert.match(cards[1].textContent, /Accepted/);
   assert.match($('result-text').textContent, /I taught children/);
+  // No model of any kind was called for the typed words: the only call is the sample correction from before.
   assert.equal(fb.calls.check.length, 0);
   assert.equal(fb.calls.device.length, 0);
   assert.equal(fb.calls.cloud.length, 1);
+  assert.doesNotMatch(allPrompts(fb), /tutored/);
+  assert.equal($('sent-list').children.length, 1);
+  assert.doesNotMatch($('sent-list').textContent, /tutored/);
+  assert.doesNotMatch($('log-list').textContent, /attempt check/);
   await $('save-draft').click();
   // Review R2-12: a saved sample check is marked and shown apart from the writer's own patterns.
   const saved = await store.list();
@@ -675,4 +685,126 @@ test('J18: unchanged paragraphs keep their result, and a paragraph over the limi
   $('essay').value = ESSAY;
   await $('check').click();
   assert.equal(fb.calls.device.length, 5);
+});
+
+// ---- 20 Nov: attempt-first (U2) in sample mode ---------------------------------------------------------
+
+test('U2 in sample mode: another wording is judged by the on-device model, and nothing typed is sent', async () => {
+  const fb = fakeFirebase({
+    cloud: 'ok',
+    sampleSource: 'on_device',
+    verdict: (prompt) => {
+      if (prompt.includes('New sentence: I tutored children')) return 'correct';
+      return prompt.includes('New sentence: Last year I have join a volunteer') ? 'close' : 'wrong';
+    },
+  });
+  // The page makes the judge once, from the ai object alone: it cannot pass a mode.
+  const made = [];
+  const makeJudge = fb.createAttemptCheckModel;
+  fb.createAttemptCheckModel = (...args) => {
+    made.push(args);
+    return makeJudge(...args);
+  };
+  const { $ } = await sampleRun({ availability: 'available', fb });
+  assert.equal($('review-origin').textContent, 'Fictional sample');
+  assert.equal(made.length, 1);
+  assert.equal(made[0].length, 1);
+  const cards = cardsOf($);
+  assert.equal(cards.length, 5);
+
+  // Slip 2: other words than the suggested fix. The on-device model gets one sentence and calls it correct.
+  await typeFix(cards[1], 'tutored');
+  assert.equal(fb.calls.check.length, 1);
+  assert.ok(fb.calls.check[0].includes('Original sentence: I teached children how to read'));
+  assert.ok(fb.calls.check[0].includes('New sentence: I tutored children how to read'));
+  assert.doesNotMatch(fb.calls.check[0], /volunteer program/);
+  assert.match(cards[1].textContent, /You fixed it.*own wording/);
+  assert.doesNotMatch(cards[1].textContent, /only an exact match|could not be checked/);
+  assert.ok($('result-text').textContent.includes('I tutored children how to read'));
+
+  // Slip 1: close, then wrong. The suggested fix stays hidden until the second miss, as in an own essay.
+  await typeFix(cards[0], 'have join');
+  assert.match(cards[0].textContent, /Close\. Compare.*Hint: /);
+  assert.equal(cards[0].button('Accept'), undefined);
+  await typeFix(cards[0], 'joining');
+  assert.match(cards[0].textContent, /Not yet, see the fix/);
+  assert.notEqual(cards[0].button('Accept'), undefined);
+  assert.equal(fb.calls.check.length, 3);
+
+  // Each check is logged with the mode of the judge. The page's own log shows one entry per call.
+  assert.match($('log-list').textContent, /attempt check · mode ONLY_ON_DEVICE · source on_device/);
+  assert.equal($('log-list').children.length, 4);
+
+  // Nothing typed went anywhere else: the sample model was called once, before any typing, and the
+  // "Data sent to the cloud" panel still lists that one fictional paragraph.
+  assert.equal(fb.calls.cloud.length, 1);
+  assert.equal(fb.calls.device.length, 0);
+  assert.doesNotMatch(allPrompts(fb, 'check'), /tutored|have join\b|joining/);
+  assert.equal($('sent-list').children.length, 1);
+  assert.doesNotMatch($('sent-list').textContent, /tutored|have join\b|joining/);
+});
+
+test('U2 without a ready on-device model: no model is called for typed words, and the card says why', async () => {
+  // A model that could be downloaded but is not on this computer yet. Typing a fix must not start a download.
+  const { $, fb } = await sampleRun({ availability: 'downloadable', cloud: 'ok', verdict: () => 'correct' });
+  const cards = cardsOf($);
+  await typeFix(cards[1], 'tutored');
+  assert.match(cards[1].textContent, /Compare with the suggested fix\. The on-device model is not ready on this computer, so only an exact match can be recognised\. Your wording is not marked right or wrong\. What you typed is not sent anywhere\./);
+  assert.doesNotMatch(cards[1].textContent, /You fixed it|Not yet/);
+  assert.notEqual(cards[1].button('Accept'), undefined);
+  assert.equal(fb.calls.check.length, 0);
+  assert.equal(fb.calls.cloud.length, 1);
+  assert.doesNotMatch(allPrompts(fb), /tutored/);
+  assert.equal($('sent-list').children.length, 1);
+  assert.doesNotMatch($('sent-list').textContent, /tutored/);
+  assert.doesNotMatch($('log-list').textContent, /attempt check/);
+  assert.equal($('model-chip').textContent, 'downloadable');
+  // The exact fix is still recognised by plain code.
+  await typeFix(cards[2], 'makes');
+  assert.match(cards[2].textContent, /You fixed it/);
+  assert.equal(fb.calls.check.length, 0);
+
+  // Firebase AI Logic did not start: there is no model object at all, and the card names that reason.
+  const offline = setup({ fb: { loadError: new Error('offline') } });
+  await startApp(offline.fb, { store: offline.store });
+  await offline.$('go-sample').click();
+  await offline.$('check').click();
+  const card = cardsOf(offline.$)[1];
+  await typeFix(card, 'tutored');
+  assert.match(card.textContent, /Compare with the suggested fix\. Firebase AI Logic is not connected, so this page cannot call the on-device model and only an exact match can be recognised\. Your wording is not marked right or wrong\. What you typed is not sent anywhere\./);
+  assert.equal(offline.$('sent-list').children.length, 0);
+  assert.equal(offline.$('log-list').children.length, 0);
+});
+
+test('U2: an on-device check that fails is named as a failed check, in sample mode too', async () => {
+  const fb = fakeFirebase({ cloud: 'ok', sampleSource: 'on_device' });
+  fb.createAttemptCheckModel = () => ({
+    async generateContent(prompt) {
+      fb.calls.check.push(prompt);
+      throw new Error('session lost');
+    },
+  });
+  const { $ } = await sampleRun({ availability: 'available', fb });
+  const cards = cardsOf($);
+  await typeFix(cards[1], 'tutored');
+  assert.match(cards[1].textContent, /Compare with the suggested fix\. The on-device model could not check your wording this time\. Your wording is not marked right or wrong\. What you typed is not sent anywhere\./);
+  // The model is there, so the card does not say that it is missing.
+  assert.doesNotMatch(cards[1].textContent, /not available on this computer|not ready|only an exact match|Not yet/);
+  assert.match($('log-list').textContent, /attempt check · mode ONLY_ON_DEVICE · source not reported · \d+ ms · failed · session lost/);
+  assert.equal($('check').disabled, false);
+  // The next slip is sent to the on-device model again: one failed call does not switch the judge off.
+  await typeFix(cards[2], 'made');
+  assert.equal(fb.calls.check.length, 2);
+  assert.equal(fb.calls.cloud.length, 1);
+  assert.equal($('sent-list').children.length, 1);
+  assert.doesNotMatch(allPrompts(fb, 'check'), /tutored/);
+});
+
+test('U2: typed words reach a model in one place only, the on-device attempt check', () => {
+  const source = readFileSync('public/js/controller.js', 'utf8');
+  assert.deepEqual(source.match(/\S*generateContent\(attemptCheckPrompt\([^)]*\)\)/g), ['state.models.attemptCheck.generateContent(attemptCheckPrompt(slip, typed))']);
+  assert.equal(source.match(/attemptCheckPrompt\(/g).length, 1);
+  assert.equal(source.match(/createAttemptCheckModel\(/g).length, 1);
+  // Sample mode is not a reason to skip the judge any more.
+  assert.doesNotMatch(source, /state\.review\.sample \|\|/);
 });

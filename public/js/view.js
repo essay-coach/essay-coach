@@ -81,11 +81,11 @@ function fixNode(slip) {
     'Suggested fix: ', h('del', {}, slip.original), ' becomes ', h('ins', {}, slip.corrected), '.');
 }
 
-function feedbackNode(feedback, slip) {
-  const extra = slip.exactOnly && ['open', 'revealed'].includes(slip.attempt.state)
-    ? ' Here only the exact suggested fix can be recognised.' : '';
+// feedback: from attempt.js feedbackFor(). When a wording was not judged, its detail already says why
+// and that the typed words were not sent.
+function feedbackNode(feedback) {
   return h('p', { class: 'feedback', 'data-tone': feedback.tone },
-    h('strong', {}, `${feedback.title}. `), feedback.detail + extra);
+    h('strong', {}, `${feedback.title}. `), feedback.detail);
 }
 
 // Fills one card (<li>) for a slip. Returns the element that should get keyboard focus after a change.
@@ -119,7 +119,7 @@ export function fillCard(li, slip, options) {
     });
     input.setAttribute('autocapitalize', 'off');
     if (feedback) {
-      nodes.push(feedbackNode(feedback, slip));
+      nodes.push(feedbackNode(feedback));
       nodes.push(h('p', { class: 'hint-box' }, h('strong', {}, 'Hint: '), hintFor(slip.category, 'en')));
     }
     nodes.push(h('form', {
@@ -139,7 +139,7 @@ export function fillCard(li, slip, options) {
     focusEl = input;
   } else if (attempt.state === 'revealed') {
     const accept = h('button', { type: 'button', 'aria-describedby': headId, onclick: () => options.onDecide(slip, 'accept') }, 'Accept');
-    if (feedback) nodes.push(feedbackNode(feedback, slip));
+    if (feedback) nodes.push(feedbackNode(feedback));
     nodes.push(fixNode(slip));
     if (attempt.userText) nodes.push(h('p', { class: 'suggestion' }, 'Your version: ', h('q', {}, attempt.userText)));
     nodes.push(h('p', { class: 'actions' },
@@ -150,7 +150,7 @@ export function fillCard(li, slip, options) {
       explain));
     focusEl = accept;
   } else {
-    if (feedback) nodes.push(feedbackNode(feedback, slip));
+    if (feedback) nodes.push(feedbackNode(feedback));
     if (attempt.state === 'self_fixed') {
       nodes.push(h('p', { class: 'suggestion' }, 'Your fix: ', h('ins', {}, attempt.userText)));
     } else {

@@ -17,6 +17,8 @@
   <p class="note">Internal test with 25 fictional paragraphs. Nothing you type is used. With the Firebase path, the
     correction runs with <code>ONLY_ON_DEVICE</code>, so the paragraphs should not leave this computer.
     Keep DevTools &gt; Network open if you want to check that.</p>
+  <p>App version: <b id="app-version">not loaded yet</b>. Every result file records this version, the name of
+    the set file it ran and the SHA-256 of that file.</p>
   <ol>
     <li>Close other heavy apps, then press <b>Run with Firebase SDK</b>. It takes about 8 minutes.</li>
     <li>If that fails, press <b>Run with Prompt API (fallback)</b>.</li>
@@ -30,8 +32,18 @@
   <h2>Anonymisation test</h2>
   <p class="note">Internal test with 40 fictional sentences. Each sentence is masked by fixed rules and by the
     on-device model (<code>ONLY_ON_DEVICE</code>), so the sentences should not leave this computer. It takes a few
-    minutes and downloads one file with the masked sentences and the details that are still readable.</p>
+    minutes and downloads one file with the masked sentences and the details that are still readable.
+    The second button runs the same test on a new set of 30 fictional sentences, added on Nov 20. Its result
+    file has <code>v2</code> in its name.</p>
   <button id="run-pii">Run anonymisation test</button>
+  <button id="run-pii-v2">Run anonymisation test, new set (Nov 20)</button>
+  <h2>Try-first judge test</h2>
+  <p class="note">Internal test with 24 typed fixes for 8 fictional sentences. In the app, a fix you type that is
+    not the same as the suggested fix is judged by the on-device model: correct, close or wrong. Here each typed
+    fix goes to that judge three times (72 calls, <code>ONLY_ON_DEVICE</code>), with the same prompt as the app.
+    This test has no cloud path, so the sentences should not leave this computer. It downloads one file with
+    the answer of every call. How long it takes has not been measured yet.</p>
+  <button id="run-judge">Run try-first judge test (Nov 20)</button>
   <p id="status">Ready.</p>
   <progress id="bar" value="0" max="1"></progress>
   <div id="log"></div>

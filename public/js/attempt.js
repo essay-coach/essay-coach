@@ -49,13 +49,28 @@ export function localVerdict(userText, slip) {
   return 'ask';
 }
 
+// Why a wording was not judged, in words for the card. The page picks the reason, in own-essay mode and
+// in sample mode alike: 'unavailable' (this computer has no on-device model it can use), 'not-ready' (the
+// model is not downloaded or not warmed up yet), 'not-connected' (Firebase AI Logic did not start) or
+// 'failed' (the on-device call stopped with an error). No reason sends the typed words anywhere.
+export const UNCHECKED_REASONS = {
+  unavailable: 'The on-device model is not available on this computer, so only an exact match can be recognised.',
+  'not-ready': 'The on-device model is not ready on this computer, so only an exact match can be recognised.',
+  'not-connected': 'Firebase AI Logic is not connected, so this page cannot call the on-device model and only an exact match can be recognised.',
+  failed: 'The on-device model could not check your wording this time.',
+};
+
 // verdict: 'exact' (same as the model's fix), 'correct', 'close' or 'wrong' (the on-device model's
-// answer), or 'unchanged'. Returns the next attempt state. A miss counts; after MAX_MISSES the fix is shown.
-export function submitAttempt(attempt, userText, verdict) {
+// answer), 'unchanged', or 'unchecked' with why (a key of UNCHECKED_REASONS). Returns the next attempt
+// state. A miss counts; after MAX_MISSES the fix is shown.
+export function submitAttempt(attempt, userText, verdict, why = null) {
   const typed = normalizeFix(userText);
   if (attempt.state !== 'open' || typed === '' || verdict === 'empty') return attempt;
-  // 'unchecked': no model could judge this wording, so the fix is shown without calling it right or wrong.
-  if (verdict === 'unchecked') return { ...attempt, state: 'revealed', userText: typed, lastVerdict: 'unchecked' };
+  // 'unchecked': the on-device model did not judge this wording, so the fix is shown without calling it
+  // right or wrong.
+  if (verdict === 'unchecked') {
+    return { ...attempt, state: 'revealed', userText: typed, lastVerdict: 'unchecked', uncheckedWhy: why };
+  }
   if (verdict === 'exact' || verdict === 'correct') {
     return { ...attempt, state: 'self_fixed', userText: typed, ownWording: verdict === 'correct', lastVerdict: verdict };
   }
@@ -134,7 +149,13 @@ export function feedbackFor(attempt) {
       return { tone: 'neutral', title: 'Kept', detail: 'Your original words stay in the essay.' };
     case 'revealed':
       if (attempt.lastVerdict === 'unchecked') {
-        return { tone: 'neutral', title: 'Compare with the suggested fix', detail: 'Your wording could not be checked, so it is not marked right or wrong.' };
+        const reason = Object.hasOwn(UNCHECKED_REASONS, attempt.uncheckedWhy ?? '')
+          ? UNCHECKED_REASONS[attempt.uncheckedWhy] : 'Your wording could not be checked on this device.';
+        return {
+          tone: 'neutral',
+          title: 'Compare with the suggested fix',
+          detail: `${reason} Your wording is not marked right or wrong. What you typed is not sent anywhere.`,
+        };
       }
       if (attempt.attempts >= MAX_MISSES) {
         return attempt.lastVerdict === 'close'
