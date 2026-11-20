@@ -1,6 +1,6 @@
 # Essay Coach (working title)
 
-A private coach for scholarship essays and personal statements, made for Indonesian applicants and built with **Firebase AI Logic hybrid inference** in Chrome.
+An on-device coach for scholarship essays and personal statements, made for Indonesian applicants and built with **Firebase AI Logic hybrid inference** in Chrome.
 
 Not affiliated with or endorsed by any scholarship programme. Check your programme's own rules.
 
@@ -121,7 +121,7 @@ These are internal-test numbers, not a study with real applicants.
 
 - Your essay is processed only by the on-device model. The cloud receives at most one masked sentence per explanation, after you preview and approve it. The dialog opens with the focus on "Don't send". In the preview you can remove words or replace them with a tag; text cannot be added.
 - This project runs on the free Spark plan, so Gemini API calls are "Unpaid Services": Google may use what is sent to improve its products, and human reviewers may read it (Gemini API Additional Terms and Firebase AI Logic data governance, both accessed 19 Nov 2026). The consent dialog says this before anything is sent.
-- Firebase AI monitoring is switched on for this project with a sampling rate of 100% (read in the Firebase console on 20 Nov 2026), so every request and its answer are also stored in the project logs, where the team can read them. The consent dialog says this too.
+- Firebase AI monitoring is switched on for this project with a sampling rate of 100% (read in the Firebase console on 20 Nov 2026), so every request and its answer are also stored in the project logs, where the team can read them. The consent dialog says this too: "The app team can also read what you send. Firebase AI monitoring is on for this project and stores requests and answers in the project logs."
 - Every try of a cloud request is listed in the "Data sent to the cloud" panel.
 - Explanations you received are saved on this computer only; "Delete my history" removes them.
 - The pattern profile stores categories, decisions and counts, not essay text.

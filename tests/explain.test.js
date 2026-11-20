@@ -329,7 +329,8 @@ test('consent dialog: focus on "Don\'t send", editable sentence, Send disabled w
     assert.equal(CONSENT_NOTICE, "Only what you see here is sent, to Google's Gemini API through Firebase AI Logic. This project uses the free tier: Google may use what is sent to improve its products, and human reviewers may read it. Do not send personal details.");
     // Finding Q02 (Nov 20): the project stores every request (sampling rate 100%, claim K28), so the notice
     // does not say "sampled", and it says that the team can read what is sent (writing rule K32).
-    assert.equal(MONITORING_NOTICE, 'Firebase AI monitoring is switched on for this project, so every request and its answer are also stored in the project logs, where the team can read them.');
+    // The team chose this wording on Nov 20, with that point first.
+    assert.equal(MONITORING_NOTICE, 'The app team can also read what you send. Firebase AI monitoring is on for this project and stores requests and answers in the project logs.');
     assert.doesNotMatch(`${CONSENT_NOTICE} ${MONITORING_NOTICE}`, /sampl/i);
     assert.equal(first.dialog.all((el) => el.id === 'consent-notice')[0]?.textContent, `${CONSENT_NOTICE} ${MONITORING_NOTICE}`);
     for (const part of [CONSENT_TITLE, CONSENT_NOTICE, MONITORING_NOTICE, 'Error type: Verb tense', 'Suggested fix: have worked',

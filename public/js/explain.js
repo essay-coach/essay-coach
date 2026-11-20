@@ -24,7 +24,8 @@ export const CONSENT_NOTICE = "Only what you see here is sent, to Google's Gemin
 // sampling rate is 100%, so every request is stored (claim K28). While monitoring is on, the text must say
 // that the team can read what is sent (writing rule K32).
 // Change this sentence in the same commit as any change to that setting or to the sampling rate.
-export const MONITORING_NOTICE = 'Firebase AI monitoring is switched on for this project, so every request and its answer are also stored in the project logs, where the team can read them.';
+// Wording chosen by the team on Nov 20, 2026: the point the writer needs comes first.
+export const MONITORING_NOTICE = 'The app team can also read what you send. Firebase AI monitoring is on for this project and stores requests and answers in the project logs.';
 export const CACHED_LABEL = 'From your saved explanations';
 // Shown above every explanation that came from the cloud model.
 export const AI_LABEL = 'AI explanation, may be wrong';
