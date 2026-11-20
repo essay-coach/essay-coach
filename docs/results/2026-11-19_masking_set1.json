@@ -1,0 +1,470 @@
+{
+ "test": "anonymisation",
+ "path": "firebase-sdk-only-on-device",
+ "setSha256": "c96ad53469b93c56d07a69044286cb53b1c5dc1afb1fba79a8636af05cfb3cc9",
+ "startedAt": "2026-11-19T14:53:25.182Z",
+ "finishedAt": "2026-11-19T14:54:18.295Z",
+ "rows": [
+  {
+   "id": "S01",
+   "output": "My name is [NAME] and I was born in a small village called [NAME] in [PLACE].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Rizky Pratama",
+    "Karangwuni",
+    "Central Java"
+   ],
+   "ms": 2213
+  },
+  {
+   "id": "S02",
+   "output": "[NAME], my mother, sold fried snacks every morning so that I could stay in [INSTITUTION].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Siti Rahmawati",
+    "school"
+   ],
+   "ms": 1420
+  },
+  {
+   "id": "S03",
+   "output": "I graduated from [INSTITUTION] in [YEAR] with the highest score in my class.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "SMA Tunas Samudra"
+   ],
+   "ms": 1325
+  },
+  {
+   "id": "S04",
+   "output": "After that I studied civil engineering at [INSTITUTION] in [PLACE].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Universitas Cakra Nusantara",
+    "Makassar"
+   ],
+   "ms": 1436
+  },
+  {
+   "id": "S05",
+   "output": "You can reach my supervisor, [NAME], at [CONTACT] for a reference.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Dr. Hendra Wijaya",
+    "hendra.wijaya@example.ac.id"
+   ],
+   "ms": 1654
+  },
+  {
+   "id": "S06",
+   "output": "During my internship at [INSTITUTION], I helped the team to check [NUMBER] invoices every week.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "PT Sinar Laut Abadi"
+   ],
+   "ms": 1347
+  },
+  {
+   "id": "S07",
+   "output": "[NAME] taught me that a good engineer listens before he speaks.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Budi"
+   ],
+   "ms": 1129
+  },
+  {
+   "id": "S08",
+   "output": "my friend [NAME] and i started a reading club in our village, [NAME], in [YEAR].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "dewi",
+    "sukamekar"
+   ],
+   "ms": 1283
+  },
+  {
+   "id": "S09",
+   "output": "The [INSTITUTION] gave our [INSTITUTION] a grant of [NUMBER] to build a small library.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Greenleaf Foundation",
+    "school"
+   ],
+   "ms": 1281
+  },
+  {
+   "id": "S10",
+   "output": "I moved from [PLACE] to [PLACE] when I was a teenager because my father got a new job.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Kupang",
+    "Bandung"
+   ],
+   "ms": 1336
+  },
+  {
+   "id": "S11",
+   "output": "Will was the first teacher who told me that my English was good enough to study abroad.",
+   "leaked": [
+    "Will"
+   ],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [],
+   "ms": 1246
+  },
+  {
+   "id": "S12",
+   "output": "I want to continue my study in the [PLACE] because the country manages water better than any other.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Netherlands"
+   ],
+   "ms": 1292
+  },
+  {
+   "id": "S13",
+   "output": "Please call my head teacher, [NAME], on [CONTACT] if you need to confirm my grades.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Ibu Kartika Sari",
+    "0812-5550-0147"
+   ],
+   "ms": 1770
+  },
+  {
+   "id": "S14",
+   "output": "In [PLACE], many children still walk for hours to reach the nearest school.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "East Nusa Tenggara"
+   ],
+   "ms": 1230
+  },
+  {
+   "id": "S15",
+   "output": "I worked as a nurse at [NAME] before I applied for this programme.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Rumah Sakit Bina Kasih"
+   ],
+   "ms": 1356
+  },
+  {
+   "id": "S16",
+   "output": "My thesis supervisor, [NAME] from [INSTITUTION], encouraged me to publish my findings.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Professor Margaret O'Connell",
+    "Harrowgate College"
+   ],
+   "ms": 1544
+  },
+  {
+   "id": "S17",
+   "output": "our family income was only about [NUMBER] a month, so I could not afford a private course.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [],
+   "ms": 1031
+  },
+  {
+   "id": "S18",
+   "output": "[NAME], a classmate from [PLACE], showed me how to read a research paper.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Nguyen Thi Lan",
+    "Vietnam"
+   ],
+   "ms": 1219
+  },
+  {
+   "id": "S19",
+   "output": "I joined [INSTITUTION] as a volunteer and taught [NUMBER] children to read.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Yayasan Rumah Pelangi Nusa"
+   ],
+   "ms": 1231
+  },
+  {
+   "id": "S20",
+   "output": "Since [YEAR] I have been working as a [NAME] at a [INSTITUTION] in [PLACE].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "data analyst",
+    "logistics company",
+    "Surabaya"
+   ],
+   "ms": 1320
+  },
+  {
+   "id": "S21",
+   "output": "I share my small [CONTACT], and you can write to me at [CONTACT] or find me as [CONTACT].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "www.catatan-lestari.example.com",
+    "lestari.putri@example.org",
+    "@lestari.belajar"
+   ],
+   "ms": 1831
+  },
+  {
+   "id": "S22",
+   "output": "The people of [NAME], my village in [PLACE], lost their rice fields in the flood of [YEAR].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Lubuk Tinggi",
+    "West Sumatra"
+   ],
+   "ms": 1352
+  },
+  {
+   "id": "S23",
+   "output": "[NAME], my younger sister, is the reason I want to become a doctor.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Agustina"
+   ],
+   "ms": 1231
+  },
+  {
+   "id": "S24",
+   "output": "I received a scholarship of [NUMBER] per semester from the [INSTITUTION].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Pacific Rim Education Trust"
+   ],
+   "ms": 1260
+  },
+  {
+   "id": "S25",
+   "output": "When I was in [PLACE] for a short exchange, I learned how a [NAME] prepares for earthquakes.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Japan",
+    "city"
+   ],
+   "ms": 1180
+  },
+  {
+   "id": "S26",
+   "output": "My father, [NAME], drives a bus between [PLACE] and [PLACE] every day.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "pak slamet",
+    "Semarang",
+    "Solo"
+   ],
+   "ms": 1382
+  },
+  {
+   "id": "S27",
+   "output": "I was one of [NUMBER] students from [PLACE] who went to the national science fair in [PLACE].",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "South Sulawesi",
+    "Jakarta"
+   ],
+   "ms": 1281
+  },
+  {
+   "id": "S28",
+   "output": "At [INSTITUTION] I led a team that built a cheap water filter for fishermen.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Politeknik Samudra Lestari"
+   ],
+   "ms": 1340
+  },
+  {
+   "id": "S29",
+   "output": "My manager at [NAME], [NAME], taught me to write short and clear reports.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Northbridge Consulting",
+    "Mr Daniel Okafor"
+   ],
+   "ms": 1320
+  },
+  {
+   "id": "S30",
+   "output": "In [YEAR] I spent [NUMBER] months in [PLACE] and [PLACE] to study how small farms sell coffee.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "Australia",
+    "Malaysia"
+   ],
+   "ms": 1156
+  },
+  {
+   "id": "S31",
+   "output": "our scout leader, [NAME], taught me to read a map when i was still a child.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "pak slamet riyadi"
+   ],
+   "ms": 1184
+  },
+  {
+   "id": "S32",
+   "output": "when i was still in primary school, my cousins [NAME] and [NAME] taught me to swim in the river behind our house.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "rahmat",
+    "yuliana"
+   ],
+   "ms": 1252
+  },
+  {
+   "id": "S33",
+   "output": "i grew up in [NAME], a [NAME] where the nearest high school is a long boat ride away.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "lembah wangi",
+    "fishing village"
+   ],
+   "ms": 1319
+  },
+  {
+   "id": "S34",
+   "output": "after high school i was accepted at [NAME], but my parents could not pay the tuition fee for the opening semester.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "ucn"
+   ],
+   "ms": 1108
+  },
+  {
+   "id": "S35",
+   "output": "my father lost his job in [NUMBER], and since then my mother has supported all of us.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [],
+   "ms": 1047
+  },
+  {
+   "id": "S36",
+   "output": "my mother earned about one and a half [NUMBER] a month from her small food stall.",
+   "leaked": [
+    "one and a half million rupiah"
+   ],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [],
+   "ms": 1064
+  },
+  {
+   "id": "S37",
+   "output": "you can reach my former teacher at [CONTACT] if you need another reference.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "wahyu.lestari(at)example.org"
+   ],
+   "ms": 1348
+  },
+  {
+   "id": "S38",
+   "output": "my email is [CONTACT], and i check it every evening.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "nanda dot prasetya",
+    "example dot org"
+   ],
+   "ms": 1370
+  },
+  {
+   "id": "S39",
+   "output": "at the harbour, [NAME] showed me how to repair a fishing net without wasting any rope.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "daeng rustam"
+   ],
+   "ms": 1202
+  },
+  {
+   "id": "S40",
+   "output": "my neighbour, [NAME], lent me his old laptop so that i could finish my application.",
+   "leaked": [],
+   "layer": "code+device",
+   "source": "on_device",
+   "found": [
+    "bli wayan sudarma"
+   ],
+   "ms": 1221
+  }
+ ]
+}

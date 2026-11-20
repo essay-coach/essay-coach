@@ -9,7 +9,7 @@ Not affiliated with or endorsed by any scholarship programme. Check your program
 
 ## Value proposition
 
-Gemini Nano 4 checks the grammar of your essay inside Chrome, so the essay never leaves your computer, and you try each fix yourself before you see the suggestion. When you ask why something is wrong, one masked sentence that you have reviewed goes to the cloud, and Gemini explains the slip by comparing English with Indonesian grammar.
+Gemini Nano 4 checks the grammar of your essay inside Chrome, so your full essay never leaves your computer, and you try each fix yourself before you see the suggestion. When you ask why something is wrong, one masked sentence that you have reviewed goes to the cloud, and Gemini explains the slip by comparing English with Indonesian grammar.
 
 The contest FAQ calls the on-device model Gemini Nano 4. The Chrome flag that turns it on is called "Gemma 4 for Built-in AI".
 
@@ -24,24 +24,28 @@ Indonesian applicants who write a scholarship essay in English.
 
 These numbers describe the setting. They do not say how many people will use this app.
 
-## What works today (19 November 2026)
+## What works today (20 November 2026)
 
-In the code, with 181 automated tests that use stand-in models:
+In the code, with 249 automated tests that use stand-in models:
 
 - Paragraph check on the device, the slip list from a word diff, and the output guard.
-- Attempt-first fixing: the suggested fix stays hidden until you type your own.
+- Attempt-first fixing: the suggested fix stays hidden until you type your own. A typed fix that is not an exact match is judged on the device, in your own essay and in sample mode.
 - Masking of one sentence, the consent dialog, and the cloud explanation in Indonesian and English.
 - A pattern profile across drafts, kept on this computer without essay text.
 - Sample mode with bundled fictional essays, a "Data sent to the cloud" panel, and App Check with reCAPTCHA Enterprise.
 
-Run on a device so far: the paragraph check on the test page (see "What we measured").
+Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we measured"):
 
-Not run on a device or in a browser yet:
+- The paragraph check on the test page, with prompt versions 1, 2 and 3.
+- The retest on 10 new paragraphs.
+- The two masking layers on the first masking set.
 
-- The cloud explanation call, the consent dialog and the new app screen.
-- The on-device masking layer.
+No recorded device test yet:
+
+- The cloud explanation call, the consent dialog and the app screen.
 - `PREFER_ON_DEVICE` in sample mode.
-- The retest on 10 new paragraphs, planned for 24 November.
+- The on-device check of a typed fix.
+- The second masking set and the try-first judge set, both added on 20 November.
 - The Content Security Policy, which is sent in report-only mode for now.
 
 ## How we used Firebase AI Logic
@@ -51,10 +55,10 @@ The inference mode is chosen by data sensitivity. Every AI call goes through the
 | Feature | Inference mode | What leaves the device |
 |---|---|---|
 | Correction of your own essay, with minimal edits (Gemini Nano 4) | `ONLY_ON_DEVICE` | Nothing |
-| Judging the fix you typed, when it is not an exact match | `ONLY_ON_DEVICE` | Nothing |
+| Judging the fix you typed, when it is not an exact match, in your own essay and in sample mode. Without a ready on-device model only an exact match is recognised, and the card says so | `ONLY_ON_DEVICE` | Nothing |
 | Second masking layer for one sentence | `ONLY_ON_DEVICE` | Nothing |
 | Explanation of one slip (Gemini in the cloud) | `ONLY_IN_CLOUD` | One masked sentence, the error category, the team's hint for that category and, once you have seen it, the suggested fix. Only after you see them and tap "Send this sentence" |
-| Sample mode, bundled fictional essays | `PREFER_ON_DEVICE` with the SDK's cloud fallback when the on-device model is ready, `ONLY_IN_CLOUD` when it is not | Fictional sample text only. Anything you type stays on the device |
+| Sample mode, bundled fictional essays | `PREFER_ON_DEVICE` with the SDK's cloud fallback when the on-device model is ready, `ONLY_IN_CLOUD` when it is not | Fictional sample text, and a sample sentence you approve for an explanation, as you edited it. A fix you type is checked on the device only |
 
 Plain code, no AI: the slip list (word diff), the output guard, the first masking layer, the checks on each cloud answer, and the pattern profile.
 
@@ -64,25 +68,35 @@ Plain code, no AI: the slip list (word diff), the output guard, the first maskin
 
 **Output guard.** It drops a change that deletes or rewrites content, moves a phrase of three or more words, changes a number written in digits or a negation, or only switches British and American spelling. It removes labels and notes the model adds, and rejects an answer that changes more than 40% of the words.
 
-**Masking.** Rules in code replace the details they detect with tags such as `[NAME]`: capitalised names, institutions and places, numbers and dates in digits or in words, years and contact details. Then the on-device model reads the sentence for names the rules missed. Lowercase names and details the rules do not know depend on that second layer and on your own review. The app masks the details it detects; you review and edit before sending. The full essay is never sent. In sample mode without the on-device model, only the rule-based layer runs, and the preview says so. Text with more than one sentence is blocked.
+**Masking.** Rules in code replace the details they detect with tags such as `[NAME]`: capitalised names, institutions and places, numbers and dates in digits or in words, amounts with a fraction written in words, years and contact details. A sentence starter that is also a first name (Will, Can, Do, An) is masked when the next words show a person. Then the on-device model reads the sentence for names the rules missed. Lowercase names and details the rules do not know depend on that second layer and on your own review. The app masks the details it detects; you review and edit before sending. The full essay is never sent. In sample mode without the on-device model, only the rule-based layer runs, and the preview says so. Text with more than one sentence is blocked.
 
 **Explanation.** One cloud call returns the explanation and the contrast in Indonesian and English, plus one example pair. A button switches the language without a new request. Code checks every answer and shows the team's bundled hint instead when the answer repeats six words in a row of your sentence or gives a fix you have not seen. Each answer is labelled "AI explanation, may be wrong".
 
 ## What we measured
 
-Internal test, 25 team-written paragraphs. The paragraphs are fictional, and the answer key has 52 errors (`public/test/paragraphs.json`, SHA-256 `c276518c...89f9`). One macOS laptop ran each paragraph 3 times per prompt through the Firebase AI Logic SDK with `ONLY_ON_DEVICE`: 150 on-device runs, median 2.4 s per paragraph.
+**Correction, internal test, 25 team-written paragraphs.** The paragraphs are fictional, and the answer key has 52 errors (`public/test/paragraphs.json`, SHA-256 `c276518c...89f9`). One macOS laptop ran each paragraph 3 times per prompt through the Firebase AI Logic SDK with `ONLY_ON_DEVICE`, in two sessions on 19 November 2026: versions 1 and 2 in the afternoon (150 on-device runs), version 3 in the evening (75 on-device runs). The median was 2.4 s per paragraph in both sessions.
 
 | Prompt | Error instances found (52 errors, 3 runs) | False edits, raw | False edits after the guard | Guard result on 75 answers |
 |---|---|---|---|---|
 | Version 1 | 150 of 156 | 36 | 19 | 68 unchanged, 7 trimmed, 0 rejected |
-| Version 2 (chosen, minimal edits) | 137 of 156 | 1 | 0 | 74 unchanged, 1 trimmed, 0 rejected |
+| Version 2 (minimal edits) | 137 of 156 | 1 | 0 | 74 unchanged, 1 trimmed, 0 rejected |
+| Version 3 (in the app: version 2 plus a tense rule) | 145 of 156 | 0 | 0 | 75 unchanged, 0 trimmed, 0 rejected |
 
-- Version 2 gave the same output in all 3 runs for 20 of 25 paragraphs. Its raw rate was 0.03 false edits per 100 words.
-- Version 2 most often missed verb tense that depends on a time word.
-- The guard removed false edits and lost no error that the model had found. Its rules were written after this run, with these outputs in view, so this is not a blind test of the guard.
-- Scores come from `scripts/score_test.py` and `scripts/apply_guard.mjs`. The result files of the Nov 19 run are in `docs/results/` (raw and guarded).
-- Retest set: 10 new paragraphs with 20 errors (`public/test/heldout.json`, SHA-256 `35596ae7...25d7`). It has not been run yet.
-- Masking set: 40 fictional sentences with 68 labelled details (`public/test/pii_sentences.json`, SHA-256 `c96ad534...3cc9`). The code layer alone masks 57 of 68 (83.8%) and leaves no digit and no @ sign; 11 details stay readable. This is not a blind score, because the same AI session wrote the rules and the sentences. The on-device layer has not been measured yet.
+- The version 3 row is not a blind result: its tense rule was written after we had seen these 25 paragraphs.
+- Same output in all 3 runs: version 2 for 20 of 25 paragraphs, version 3 for 16 of 25. The raw rate of version 2 was 0.03 false edits per 100 words.
+- Verb tense that depends on a time word was missed most often. With version 3, three of the five errors still missed are tense errors.
+- The guard removed false edits of versions 1 and 2 and lost no error that the model had found. Its rules were written after that run, with those outputs in view, so this is not a blind test of the guard. In the evening session it changed none of the 135 answers.
+
+**Retest, internal test, 10 team-written held-out paragraphs, 20 errors, 3 runs, one laptop.** The answer key (`public/test/heldout.json`, SHA-256 `35596ae7...25d7`) was recorded before the model ran. Version 3 found 57 of 60 error instances and version 2 found 51 of 60, both without a false edit. Seven verbs that were already correct next to a time word stayed unchanged in all 3 runs (21 checks). The gap comes from two tense errors whose time word is named in the version 3 prompt, so it is not evidence for every time word.
+
+**Masking, internal test, 40 team-written sentences.** The set has 68 labelled details (`public/test/pii_sentences.json`, SHA-256 `c96ad534...3cc9`). On 19 November 2026, with the code of that day, the two layers together masked 66 of 68 details on the device. One first name and part of one amount written in words stayed readable. The code layer alone masked 57 of 68. This is not a blind score, because the rules were written with the same sentences in view. Ordinary words were masked as well in 6 of the 40 sentences.
+
+**Not run on a device yet.**
+
+- Second masking set: 30 new sentences with 56 labelled details (`public/test/pii_sentences_v2.json`, SHA-256 `0b838e4e...0ca6`), committed before the masking rules were changed on 20 November. Two of its amount details use the same wording as test sentences written for the new amount rule, so those two do not count as blind.
+- Try-first judge set: 24 typed fixes for 8 fictional sentences, 8 per label (`public/test/attempt_set.json`, SHA-256 `cc6c9ace...5acd`). The labels of two items are open to debate and are read apart from the rest.
+
+Scores come from `scripts/score_test.py`, `scripts/apply_guard.mjs`, `scripts/score_pii.py` and `scripts/score_attempts.py`. The result files of 19 November are in `docs/results/`: the afternoon run and the evening retest (raw and guarded), and the masking run.
 
 These are internal-test numbers, not a study with real applicants.
 
@@ -92,6 +106,10 @@ These are internal-test numbers, not a study with real applicants.
 - A paragraph over 300 words is skipped with a note. This is an app limit, not a measured model limit.
 - Some spelling variants are dropped by the guard ("draught" to "draft"), while practise/practice and licence/license changes are shown.
 - The retest set has no word-order paragraph.
+- Slips are counted per changed word. "every children deserve" becomes "every child deserves" and shows as two slips.
+- Masking also hides some ordinary words: "city" or "school" in the first masking test, and "Will", "Can" or "Do" at the start of a sentence when the next words look like a person ("Will, not talent, decides ..." becomes "[NAME], not talent, decides ..."). The explanation can be less exact then. You can edit the sentence before you send it.
+- A first name at the start of a sentence can stay readable to the code layer, for example before a verb that does not agree with it ("Will are my best friend"). Only the on-device layer and your own review can catch it then.
+- A fix typed before the on-device model is ready is not judged, and that slip cannot be tried again.
 
 ## Before you test
 
@@ -103,7 +121,7 @@ These are internal-test numbers, not a study with real applicants.
 
 - Your essay is processed only by the on-device model. The cloud receives at most one masked sentence per explanation, after you preview and approve it. The dialog opens with the focus on "Don't send". In the preview you can remove words or replace them with a tag; text cannot be added.
 - This project runs on the free Spark plan, so Gemini API calls are "Unpaid Services": Google may use what is sent to improve its products, and human reviewers may read it (Gemini API Additional Terms and Firebase AI Logic data governance, both accessed 19 Nov 2026). The consent dialog says this before anything is sent.
-- Firebase AI monitoring is switched on for this project (checked on 19 Nov 2026), so sampled requests and answers are also stored in the project logs, where the team can read them. The consent dialog says this too.
+- Firebase AI monitoring is switched on for this project with a sampling rate of 100% (read in the Firebase console on 20 Nov 2026), so every request and its answer are also stored in the project logs, where the team can read them. The consent dialog says this too.
 - Every try of a cloud request is listed in the "Data sent to the cloud" panel.
 - Explanations you received are saved on this computer only; "Delete my history" removes them.
 - The pattern profile stores categories, decisions and counts, not essay text.
@@ -125,7 +143,7 @@ These are internal-test numbers, not a study with real applicants.
 
 1. Install the Firebase CLI and sign in: `firebase login`.
 2. The project is set in `.firebaserc`. Start the Hosting emulator with `npm run serve`, then open the address it prints. The app reads the Firebase web config from the reserved Hosting URL `/__/firebase/init.json`, so no config is stored in this repository.
-3. Run the tests with `npm test` (Node 22 or later, no dependencies to install). `tests/firebase-modes.test.js` needs Node 22.15 or newer and is skipped on older versions. Check the answer key with `python scripts/test_key.py`.
+3. Run the tests with `npm test` (Node 22 or later, no npm dependencies to install). `tests/firebase-modes.test.js` needs Node 22.15 or newer and is skipped on older versions. `tests/score-pii.test.js` and `tests/score-attempts.test.js` call Python 3 and are skipped without it. Check the answer key with `python scripts/test_key.py`.
 4. Enable the secret scanner once per clone: `git config core.hooksPath .githooks`.
 
 ## Third-party code and AI use
