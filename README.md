@@ -94,7 +94,7 @@ Plain code, no AI: the slip list (word diff), the output guard, the first maskin
 **Not run on a device yet.**
 
 - Second masking set: 30 new sentences with 56 labelled details (`public/test/pii_sentences_v2.json`, SHA-256 `0b838e4e...0ca6`), committed before the masking rules were changed on 20 November. Two of its amount details use the same wording as test sentences written for the new amount rule, so those two do not count as blind.
-- Try-first judge set: 24 typed fixes for 8 fictional sentences, 8 per label (`public/test/attempt_set.json`, SHA-256 `cc6c9ace...5acd`). The labels of two items are open to debate and are read apart from the rest.
+- Try-first judge set: 24 typed fixes for 8 fictional sentences, 8 per label (`public/test/attempt_set.json`, SHA-256 `cc6c9ace...5acd`). The labels of two items are open to debate. How those two are read is decided before the set is run.
 
 Scores come from `scripts/score_test.py`, `scripts/apply_guard.mjs`, `scripts/score_pii.py` and `scripts/score_attempts.py`. The result files of 19 November are in `docs/results/`: the afternoon run and the evening retest (raw and guarded), and the masking run.
 
