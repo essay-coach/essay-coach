@@ -2,7 +2,7 @@
 // The fictional paragraphs were written by the team for testing. They are not anyone's real essay.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tokenize, opcodes, editList, describeEdit } from '../public/js/diff.js';
+import { tokenize, opcodes, editList, describeEdit, wordsKept } from '../public/js/diff.js';
 
 const P1_ORIGINAL = 'Last year I have joined a volunteer program in my city. I teached children how to read and I am '
   + 'learning many things about patience. This experience make me want to study education, because I believe '
@@ -67,4 +67,14 @@ test('markdown emphasis from the model is not an edit', async () => {
   const { editList } = await import('../public/js/diff.js');
   const original = 'This experience make me happy.';
   assert.equal(editList(original, 'This experience **makes** me happy.').length, 1);
+});
+
+test('wordsKept counts the words of the writer that are still there, not punctuation', () => {
+  const kept = wordsKept(P1_ORIGINAL, P1_MODEL);
+  // 42 words in the original. Not kept: "have" (removed), "teached", "make", "children", "deserve".
+  assert.equal(kept.total, 42);
+  assert.equal(kept.kept, 37);
+  assert.equal(wordsKept('I like it.', 'I like it').share, 1, 'punctuation does not count');
+  assert.deepEqual(wordsKept('', 'Anything here.'), { kept: 0, total: 0, share: 1 });
+  assert.equal(wordsKept('One two three four.', 'Totally different text now.').kept, 0);
 });

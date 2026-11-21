@@ -109,6 +109,23 @@
       <p id="save-status" class="hint" role="status" aria-live="polite"></p>
     </section>
 
+    <details id="compare">
+      <summary>Bring back your own words</summary>
+      <p class="hint">Did a tool rewrite a paragraph that you wrote yourself? Paste both versions. This compares the two texts on this computer. It does not check AI detectors and it writes nothing for you: every word below comes from one of your two texts. Nothing is sent or saved.</p>
+      <label for="compare-own">Your own paragraph</label>
+      <textarea id="compare-own" rows="5" spellcheck="false"></textarea>
+      <label for="compare-tool">The same paragraph after a tool rewrote it</label>
+      <textarea id="compare-tool" rows="5" spellcheck="false"></textarea>
+      <p class="actions"><button id="compare-run" type="button">Show what changed</button></p>
+      <p id="compare-status" role="status" aria-live="polite"></p>
+      <div id="compare-result" hidden>
+        <p id="compare-share" class="counts"></p>
+        <ol id="compare-parts" class="cards"></ol>
+        <div id="compare-text" class="essay-text" tabindex="0" role="group" aria-label="Your paragraph with your choices"></div>
+        <p class="actions"><button id="compare-copy" type="button" class="secondary">Copy</button></p>
+      </div>
+    </details>
+
     <section id="patterns" aria-labelledby="patterns-title">
       <h2 id="patterns-title">Your patterns</h2>
       <div id="patterns-body"></div>

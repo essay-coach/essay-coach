@@ -169,7 +169,8 @@ export function fillCard(li, slip, options) {
   return focusEl;
 }
 
-export function renderCounts(el, counts) {
+// words: the result of diff.js wordsKept(), or null. The share is rounded down, so 100% means every word.
+export function renderCounts(el, counts, words = null) {
   const parts = [
     `Fixed by you: ${counts.fixedByYou}`,
     `Accepted: ${counts.accepted}`,
@@ -177,6 +178,9 @@ export function renderCounts(el, counts) {
     `Optional accepted: ${counts.optionalAccepted} of ${counts.optionalTotal}`,
     `Still open: ${counts.open}`,
   ];
+  if (words && words.total > 0) {
+    parts.push(`Your own words kept: ${Math.floor(words.share * 100)}% (${words.kept} of ${words.total})`);
+  }
   el.replaceChildren(...parts.map((text) => h('span', { class: 'count' }, text)));
 }
 

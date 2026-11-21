@@ -2,6 +2,10 @@
 // Firebase module and hands it to the controller. If the SDK cannot load (offline, blocked CDN),
 // the page still starts and explains what is missing.
 import { startApp } from './controller.js';
+import { startCompare } from './compare.js';
+
+// Plain code without the SDK, so it works even when Firebase cannot load.
+startCompare();
 
 const fb = await import('./firebase.js').catch((error) => ({ loadError: error }));
 

@@ -6,6 +6,7 @@ import { APP_NAME, ACTIVE_PROMPT, activePrompt } from './config.js';
 import { guardCorrection } from './guard.js';
 import { splitParagraphs, countWords } from './paragraphs.js';
 import { buildSlips, essayWithDecisions } from './slips.js';
+import { wordsKept } from './diff.js';
 import {
   localVerdict, submitAttempt, showFix, decide, reopen, decisionOf, attemptCheckPrompt, parseVerdict,
   countDecisions, feedbackFor,
@@ -434,7 +435,7 @@ export async function startApp(fb, options = {}) {
   function refreshOutputs() {
     renderMarkedEssay($('marked-essay'), state.review, { onSlipLink });
     say('result-text', currentEssay());
-    renderCounts($('counts'), countDecisions(state.review.slips));
+    renderCounts($('counts'), countDecisions(state.review.slips), wordsKept(state.review.text, currentEssay()));
   }
 
   // A link in the marked essay. An optional suggestion sits in a closed <details>, which has to open

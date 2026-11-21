@@ -113,7 +113,7 @@ export function editList(original, corrected) {
   return edits;
 }
 
-function joinTokens(tokens) {
+export function joinTokens(tokens) {
   return tokens
     .filter((t) => t !== '')
     .join(' ')
@@ -128,4 +128,15 @@ export function describeEdit(edit) {
     original: joinTokens([edit.before, ...split(edit.from), edit.after]),
     corrected: joinTokens([edit.before, ...split(edit.to), edit.after]),
   };
+}
+
+// "Your own words kept" (team decision, Nov 21, 2026): how many words of the writer's text are still in
+// the final text, in the same order. Words only, punctuation is not counted. Plain code, no AI.
+export function wordsKept(original, final) {
+  const words = (text) => tokenize(text).filter((token) => !PUNCTUATION_RE.test(token));
+  const a = words(original);
+  const b = words(final);
+  let kept = 0;
+  for (const op of opcodes(a, b)) if (op.tag === 'equal') kept += op.i2 - op.i1;
+  return { kept, total: a.length, share: a.length === 0 ? 1 : kept / a.length };
 }

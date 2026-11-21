@@ -108,7 +108,7 @@ const allPrompts = (fb, except = null) => ['device', 'check', 'cloud', 'entity',
 test('every element id the scripts use is in index.html', () => {
   const html = readFileSync('public/index.html', 'utf8');
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
-  for (const file of ['controller.js', 'panels.js', 'app.js']) {
+  for (const file of ['controller.js', 'panels.js', 'app.js', 'compare.js']) {
     const source = readFileSync(`public/js/${file}`, 'utf8');
     for (const match of source.matchAll(/(?:\$|say|getElementById)\('([a-z-]+)'/g)) {
       assert.ok(ids.has(match[1]), `${file} uses #${match[1]}, which is not in index.html`);

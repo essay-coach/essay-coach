@@ -24,14 +24,25 @@ Indonesian applicants who write a scholarship essay in English.
 
 These numbers describe the setting. They do not say how many people will use this app.
 
+## Paraphrasing, translation and AI detectors
+
+Many applicants write a rough draft themselves and then ask an AI tool to paraphrase it so it sounds polished. Others speak English well but write it with difficulty, so they translate their Indonesian draft with a machine translator and then ask an AI tool to make it sound professional. In both cases the essay stops sounding like the person who will sit the interview.
+
+- The Australia Awards 2026 AI guide allows checking spelling and grammar, but not rewriting, paraphrasing or polishing your writing to sound more professional. It says that written and spoken communication may be assessed in interviews, that writing which does not match how you speak may raise concerns about authenticity, and that AI detection tools are used for indicative checks only.
+- AI detectors can also flag text that a person wrote. In one study, seven GPT detectors of March 2023 flagged on average 61% of 91 human-written TOEFL essays as AI-generated, while essays by US eighth graders were classified almost perfectly (Liang et al., 2023, *Patterns*). Turnitin was not among the detectors tested.
+
+Essay Coach therefore does not paraphrase, translate or polish. It proposes the smallest grammar fix, and you type it yourself first. It makes no promise about Turnitin or any other detector. Two plain-code features show how much of the essay is still yours: "Your own words kept" after a check, and "Bring back your own words" for a paragraph that a tool has already rewritten.
+
 ## What works today (20 November 2026)
 
-In the code, with 252 automated tests that use stand-in models:
+In the code, with 260 automated tests that use stand-in models:
 
 - Paragraph check on the device, the slip list from a word diff, and the output guard.
 - Attempt-first fixing: the suggested fix stays hidden until you type your own. A typed fix that is not an exact match is judged on the device, in your own essay and in sample mode.
 - Masking of one sentence, the consent dialog, and the cloud explanation in Indonesian and English.
 - A pattern profile across drafts, kept on this computer without essay text.
+- "Your own words kept": after a check, the share of your words that are still in the essay with your decisions. Plain code, no AI.
+- "Bring back your own words": paste a paragraph you wrote and the same paragraph after a tool rewrote it, then choose, part by part, whose words to keep. Plain code on this computer, nothing is sent or saved.
 - Sample mode with bundled fictional essays, a "Data sent to the cloud" panel, and App Check with reCAPTCHA Enterprise.
 
 Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we measured"):
@@ -118,6 +129,9 @@ These are internal-test numbers, not a study with real applicants.
 - A fix typed before the on-device model is ready is not judged, and that slip cannot be tried again.
 - The try-first judge is strict: in the tests above it turned down 5 to 8 of 24 right wordings and still accepted a few faulty ones. Its verdict is a hint. After two tries the suggested fix is shown, and you choose.
 
+- Word-choice errors that a machine translator makes (a correct word with the wrong meaning in context) have no category of their own. The paragraph check looks for the ten grammar categories listed in the code.
+- The try-first judge reads one sentence only. A time word in the sentence before is not seen: in sample mode it accepted "teach" for "teached" although the paragraph starts with "Last year" ("taught").
+
 ## Before you test
 
 - Your own essay needs desktop Chrome with the **Gemma 4 for Built-in AI** flag enabled in `chrome://flags` (contest FAQ), then a restart of Chrome.
@@ -143,6 +157,8 @@ These are internal-test numbers, not a study with real applicants.
 **Why explain in Indonesian?** In one classroom study, feedback in the learner's first language was taken up more (Aldosari, 2026: 0.81 against 0.68 of feedback adopted; teacher feedback, Saudi learners). We have not tested this for AI explanations yet.
 
 **Why a guard layer?** Corrections from a language model can differ between sessions on the same text (Lin & Crosthwaite, 2024), and in our own test the guard removed 18 false edits across the two prompts.
+
+**Will this help my essay pass Turnitin or another AI detector?** We make no such claim and have not tested any detector. Detectors can flag human writing too (Liang et al., 2023), and the Australia Awards guide uses them as an indicative check only. What the app does is keep your own wording: it never paraphrases, and it shows how many of your words are kept.
 
 **Why not Chrome's Proofreader API?** The contest is about Firebase AI Logic, so every AI call in this app goes through its SDK.
 
