@@ -16,11 +16,18 @@
 //     name before a verb that is not on the lists or is in the wrong form ("Will lives nearby", "Will works
 //     here", "Will teach me last year"), before a past form followed by a noun ("Will made coffee", "Will
 //     visited Jakarta"), and any other starter used as a name ("So", "Even").
+//     Also still readable: the name before a verb that does not agree with it ("Will are my best friend",
+//     "Will have two jobs", "Will don't like spicy food"), before a modal ("Will might join", "Will must
+//     have known", "Will will visit"), before "and the" ("Will and the other tutors"), before a dash or a
+//     bracket ("Will - my roommate - lent me ...", "Will (my roommate) lent me ..."), and "An" before an
+//     adverb ("An always helped me").
 //   - A fraction that is not joined to a number. "one and a half million", "half a million", "three quarters
 //     of" and "one point five million" are masked as one amount, but "half of my pay" and "a quarter of the
 //     class" stay, and so does a fraction sign ("½ million" becomes "½ [NUMBER]").
 // In the other direction the rules mask too much on purpose: a capitalised first word that is not on
-// STARTERS ("Poverty taught me ..." becomes "[NAME] taught me ..."), every number word also when it is not
+// STARTERS ("Poverty taught me ..." becomes "[NAME] taught me ..."), a starter that is also a first name
+// where it is an ordinary noun and the subject ("Will, not talent, decides ...", "Do's and don'ts were
+// written ...", "Can, bottle and paper waste is sorted ..."), every number word also when it is not
 // money ("six months", and with a fraction "one and a half years" becomes "[NUMBER] years"), "three
 // quarters" also where it means three school terms, and "and half" after a number in a sentence such as
 // "I was twelve and half asleep".
@@ -102,10 +109,12 @@ const STARTERS = new Set([...SAFE_LEADS, ...set(`An Will However Therefore Moreo
   Further Lastly Whereas Yes Well Half Above Below Upon Along
   Yesterday Tomorrow Tonight Lately Already Write Reach Contact`)]);
 
-// Starters that are also first names. As ordinary words they are never the subject of a verb: a helping
-// verb has its subject after it ("Will you ...", "Can we ...", "Do people ...") and "An" has a noun after
-// it. So at the start of a sentence they are masked when what follows shows a person: 's, a comma,
-// "and I", or a verb in a form that needs a subject in front of it (see personFollows in codeSpans).
+// Starters that are also first names. As a helping verb or an article they have their subject or noun
+// after them ("Will you ...", "Can we ...", "Do people ...", "An hour ..."). So at the start of a sentence
+// they are masked when what follows shows a person: 's, a comma, "and I", or a verb in a form that needs a
+// subject in front of it (see personFollows in codeSpans). The nouns "will" and "can" are masked by the
+// same rule when they are the subject ("Will is what kept me studying." becomes "[NAME] is what ...").
+// Accepted as a limit by the team on Nov 21, 2026 (findings Q03 and Q04, option a).
 const NAME_STARTERS = set('Will Can Do An');
 const NAME_PARTNERS = set('me my our his her their');
 const MID_ADVERBS = set('always never often once also still later then even usually sometimes soon first finally just already eventually');

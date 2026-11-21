@@ -114,7 +114,7 @@ These are internal-test numbers, not a study with real applicants.
 - The retest set has no word-order paragraph.
 - Slips are counted per changed word. "every children deserve" becomes "every child deserves" and shows as two slips.
 - Masking also hides some ordinary words: "city" or "school" in the first masking test, and "Will", "Can" or "Do" at the start of a sentence when the next words look like a person ("Will, not talent, decides ..." becomes "[NAME], not talent, decides ..."). The explanation can be less exact then. You can edit the sentence before you send it.
-- A first name at the start of a sentence can stay readable to the code layer, for example before a verb that does not agree with it ("Will are my best friend"). Only the on-device layer and your own review can catch it then.
+- A first name at the start of a sentence can stay readable to the code layer, for example before a verb that does not agree with it ("Will are my best friend"), before a modal ("Will might join") or before a dash or a bracket ("Will (my roommate) lent me ..."). Only the on-device layer and your own review can catch it then.
 - A fix typed before the on-device model is ready is not judged, and that slip cannot be tried again.
 - The try-first judge is strict: in the tests above it turned down 5 to 8 of 24 right wordings and still accepted a few faulty ones. Its verdict is a hint. After two tries the suggested fix is shown, and you choose.
 
