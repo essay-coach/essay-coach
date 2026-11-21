@@ -18,7 +18,9 @@ function loadOriginals(name) {
   }
 }
 
-const ORIGINALS = { main: loadOriginals('paragraphs.json'), heldout: loadOriginals('heldout.json') };
+const ORIGINALS = {
+  main: loadOriginals('paragraphs.json'), heldout: loadOriginals('heldout.json'), mt: loadOriginals('mt_paragraphs.json'),
+};
 const files = process.argv.slice(2);
 if (files.length === 0) {
   console.error('Usage: node scripts/apply_guard.mjs <result.json> [<result2.json> ...]');
