@@ -26,7 +26,7 @@ These numbers describe the setting. They do not say how many people will use thi
 
 ## What works today (20 November 2026)
 
-In the code, with 249 automated tests that use stand-in models:
+In the code, with 252 automated tests that use stand-in models:
 
 - Paragraph check on the device, the slip list from a word diff, and the output guard.
 - Attempt-first fixing: the suggested fix stays hidden until you type your own. A typed fix that is not an exact match is judged on the device, in your own essay and in sample mode.
@@ -39,13 +39,12 @@ Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we me
 - The paragraph check on the test page, with prompt versions 1, 2 and 3.
 - The retest on 10 new paragraphs.
 - The two masking layers on the first masking set.
+- The second masking set and both try-first judge sets, on 21 November on a Windows laptop (Chrome 158).
 
 No recorded device test yet:
 
 - The cloud explanation call, the consent dialog and the app screen.
 - `PREFER_ON_DEVICE` in sample mode.
-- The on-device check of a typed fix.
-- The second masking set and the try-first judge set, both added on 20 November.
 - The Content Security Policy, which is sent in report-only mode for now.
 
 ## How we used Firebase AI Logic
@@ -91,10 +90,17 @@ Plain code, no AI: the slip list (word diff), the output guard, the first maskin
 
 **Masking, internal test, 40 team-written sentences.** The set has 68 labelled details (`public/test/pii_sentences.json`, SHA-256 `c96ad534...3cc9`). On 19 November 2026, with the code of that day, the two layers together masked 66 of 68 details on the device. One first name and part of one amount written in words stayed readable. The code layer alone masked 57 of 68. This is not a blind score, because the rules were written with the same sentences in view. Ordinary words were masked as well in 6 of the 40 sentences.
 
-**Not run on a device yet.**
+**Second masking set, internal test, 30 team-written sentences, one Windows laptop.** The set (`public/test/pii_sentences_v2.json`, SHA-256 `0b838e4e...0ca6`) was committed before the masking rules were changed on 20 November. On 21 November the two layers masked 55 of 56 labelled details: 53 of the 54 blind details and both amount details whose wording matches test sentences written for the new amount rule. One first name stayed readable. Ordinary words were masked too, 35 spans in 21 of 30 sentences ("parents", "teacher" became [NAME]).
 
-- Second masking set: 30 new sentences with 56 labelled details (`public/test/pii_sentences_v2.json`, SHA-256 `0b838e4e...0ca6`), committed before the masking rules were changed on 20 November. Two of its amount details use the same wording as test sentences written for the new amount rule, so those two do not count as blind.
-- Try-first judge set: 24 typed fixes for 8 fictional sentences, 8 per label (`public/test/attempt_set.json`, SHA-256 `cc6c9ace...5acd`). The labels of two items are open to debate. How those two are read is decided before the set is run.
+**Try-first judge, internal test, 24 typed fixes x 3 runs, one Windows laptop.** The judge changed on 21 November after the first measurement. Before: the model chose one of three words. After: it sees the suggested fix as a reference sentence and answers three true/false checks, and plain code turns them into the verdict; a contraction written out ("do not" for "don't") is read by plain code as unchanged.
+
+| Set | Judge | Wrong fixes called right | Faulty fixes accepted | Right fixes accepted | Same verdict in 3 runs | Median time |
+|---|---|---|---|---|---|---|
+| `attempt_set.json` (`cc6c9ace...5acd`) | before | 11 of 24 | 16 of 48 | 24 of 24 | 18 of 24 | 2.4 s |
+| `attempt_set.json` | after | 2 of 24 | 5 of 48 | 19 of 24 | 14 of 24 | 5.9 s |
+| `attempt_set_v2.json` (`a085b2d5...6a5c`) | after | 4 of 24 | 6 of 48 | 16 of 24 | 7 of 24 | 6.2 s |
+
+The first set is not blind for the new judge, because the change was made after its results were read. The second set was committed before the change, but by the same writer who had read those results.
 
 Scores come from `scripts/score_test.py`, `scripts/apply_guard.mjs`, `scripts/score_pii.py` and `scripts/score_attempts.py`. The result files of 19 November are in `docs/results/`: the afternoon run and the evening retest (raw and guarded), and the masking run.
 
@@ -110,6 +116,7 @@ These are internal-test numbers, not a study with real applicants.
 - Masking also hides some ordinary words: "city" or "school" in the first masking test, and "Will", "Can" or "Do" at the start of a sentence when the next words look like a person ("Will, not talent, decides ..." becomes "[NAME], not talent, decides ..."). The explanation can be less exact then. You can edit the sentence before you send it.
 - A first name at the start of a sentence can stay readable to the code layer, for example before a verb that does not agree with it ("Will are my best friend"). Only the on-device layer and your own review can catch it then.
 - A fix typed before the on-device model is ready is not judged, and that slip cannot be tried again.
+- The try-first judge is strict: in the tests above it turned down 5 to 8 of 24 right wordings and still accepted a few faulty ones. Its verdict is a hint. After two tries the suggested fix is shown, and you choose.
 
 ## Before you test
 
