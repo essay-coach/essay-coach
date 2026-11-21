@@ -32,6 +32,7 @@ const served = {
   './pii_sentences_v2.json': STAND_IN_NEW_SET_RAW,
   './paragraphs.json': readFileSync('public/test/paragraphs.json'),
   './heldout.json': readFileSync('public/test/heldout.json'),
+  './mt_paragraphs.json': readFileSync('public/test/mt_paragraphs.json'),
 };
 const fetched = [];
 globalThis.fetch = async (url) => {
@@ -78,7 +79,7 @@ const downloads = [];
 page.deps.firebase = async () => fakeFirebase;
 page.deps.download = (data, name) => downloads.push({ data, name });
 
-const BUTTON_IDS = ['run-sdk', 'run-direct', 'run-retest', 'run-pii', 'run-pii-v2'];
+const BUTTON_IDS = ['run-sdk', 'run-direct', 'run-retest', 'run-mt', 'run-pii', 'run-pii-v2'];
 const STAMP = String.raw`\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$`;
 
 async function press(id) {
@@ -240,4 +241,18 @@ test('the retest records both set files, keyed like its prompts: heldout and mai
   assert.equal(data.appVersion, APP_VERSION);
   assert.deepEqual(Object.keys(data.setFile), Object.keys(data.prompts));
   assert.equal(data.results.length, 135);
+});
+
+test('the machine-translation test runs its own set with prompt v3 only and marks every row mt', async () => {
+  const [download, ...more] = await press('run-mt');
+  assert.deepEqual(more, []);
+  assert.deepEqual(fetched, ['./mt_paragraphs.json']);
+  assert.match(download.name, new RegExp(`^hasil_uji_mt_firebase-sdk-only-on-device_${STAMP}`));
+  const { data } = download;
+  assert.equal(data.setFile, 'mt_paragraphs.json');
+  assert.equal(data.setSha256, sha256(served['./mt_paragraphs.json']));
+  assert.equal(data.appVersion, APP_VERSION);
+  assert.deepEqual(data.prompts, ['v3']);
+  assert.equal(data.results.length, 30);
+  assert.ok(data.results.every((row) => row.dataset === 'mt' && row.prompt === 'v3'));
 });

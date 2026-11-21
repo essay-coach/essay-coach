@@ -1,6 +1,7 @@
 // Test page controller. The Firebase path uses the same model setup as the app (js/firebase.js).
 import {
   runCorrectionTest, runRetest, runAnonymisationTest, directPromptApiCorrector, downloadJson, fetchSet, withSetInfo,
+  TEST_PROMPTS,
 } from './runner.js';
 import {
   JUDGE_SET_FILE, makeJudge, runJudgeTest, summarizeJudgeRows,
@@ -15,7 +16,10 @@ export const deps = {
 };
 
 const $ = (id) => document.getElementById(id);
-const BUTTONS = ['run-sdk', 'run-direct', 'run-retest', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
+const BUTTONS = ['run-sdk', 'run-direct', 'run-retest', 'run-mt', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
+// Machine-translation test (Nov 22): 10 Indonesian paragraphs translated by a team member with a machine
+// translator, prompt v3 only, 3 runs (30 calls). Rows carry dataset 'mt'.
+export const MT_SET_FILE = 'mt_paragraphs.json';
 // The judge test buttons and the set file each one runs.
 const JUDGE_SETS = { 'run-judge': JUDGE_SET_FILE, 'run-judge-v2': 'attempt_set_v2.json' };
 
@@ -50,10 +54,10 @@ async function firebaseCorrector() {
 // retest = true: the held-out set with prompts v2 and v3, then the main set with prompt v3 (135 calls).
 // The result file names the set file, its SHA-256 and the app version. The retest reads two set files,
 // so there setFile and setSha256 are objects: { heldout, main }.
-async function start(makeCorrector, { retest = false } = {}) {
+async function start(makeCorrector, { retest = false, mt = false } = {}) {
   for (const id of BUTTONS) $(id).disabled = true;
   try {
-    const main = await fetchSet('paragraphs.json');
+    const main = await fetchSet(mt ? MT_SET_FILE : 'paragraphs.json');
     const heldout = retest ? await fetchSet('heldout.json') : null;
     const corrector = await makeCorrector();
     $('status').textContent = `Running (${corrector.path})…`;
@@ -63,16 +67,18 @@ async function start(makeCorrector, { retest = false } = {}) {
       const outcome = row.error ? `error: ${row.error}` : `${row.ms} ms, ${row.source}`;
       log(`${row.dataset ? `${row.dataset} ` : ''}${row.id} ${row.prompt} run ${row.run}: ${outcome}`);
     };
-    const data = retest
-      ? await runRetest(heldout.data.paragraphs, main.data.paragraphs, corrector, { onProgress })
-      : await runCorrectionTest(main.data.paragraphs, corrector, { onProgress });
+    let data;
+    if (retest) data = await runRetest(heldout.data.paragraphs, main.data.paragraphs, corrector, { onProgress });
+    else if (mt) {
+      data = await runCorrectionTest(main.data.paragraphs, corrector, { onProgress, prompts: [TEST_PROMPTS.v3], dataset: 'mt' });
+    } else data = await runCorrectionTest(main.data.paragraphs, corrector, { onProgress });
     const set = retest
       ? { setFile: { heldout: heldout.file, main: main.file }, setSha256: { heldout: heldout.sha256, main: main.sha256 } }
       : { setFile: main.file, setSha256: main.sha256 };
     const stamp = data.finishedAt.replace(/[:.]/g, '-');
     deps.download(
       withSetInfo(data, { ...set, appVersion: APP_VERSION }),
-      `hasil_uji_${retest ? 'retest_' : ''}${corrector.path}_${stamp}.json`,
+      `hasil_uji_${retest ? 'retest_' : ''}${mt ? 'mt_' : ''}${corrector.path}_${stamp}.json`,
     );
     $('status').textContent = 'Done. The result file was downloaded.';
   } catch (error) {
@@ -174,3 +180,4 @@ for (const id of Object.keys(PII_SETS)) $(id).addEventListener('click', () => st
 $('run-sdk').addEventListener('click', () => start(firebaseCorrector));
 $('run-direct').addEventListener('click', () => start(directPromptApiCorrector));
 $('run-retest').addEventListener('click', () => start(firebaseCorrector, { retest: true }));
+$('run-mt').addEventListener('click', () => start(firebaseCorrector, { mt: true }));

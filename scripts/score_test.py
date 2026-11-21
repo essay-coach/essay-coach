@@ -38,7 +38,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_test_set import tokens, word_edits, normalize_edits  # noqa: E402
 
 TEST_DIR = Path(__file__).resolve().parent.parent / 'public' / 'test'
-KEY_FILES = {'main': 'paragraphs.json', 'heldout': 'heldout.json'}
+# 'mt' (added Nov 21, 2026): the machine-translation set, scored with the same counting rules.
+KEY_FILES = {'main': 'paragraphs.json', 'heldout': 'heldout.json', 'mt': 'mt_paragraphs.json'}
 
 
 def _load_key(name):
@@ -145,7 +146,7 @@ def trap_edits(pid, corrected, dataset='main'):
 
 def _new_stats():
     return {'found': 0, 'errors': 0, 'false': 0, 'words': 0, 'failed': 0, 'ms': [], 'clean_false': 0, 'spelling': 0,
-            'tense_cue': [0, 0], 'tense_other': [0, 0], 'traps': [0, 0]}
+            'tense_cue': [0, 0], 'tense_other': [0, 0], 'traps': [0, 0], 'by_category': defaultdict(lambda: [0, 0])}
 
 
 def main(paths, field='corrected'):
@@ -168,6 +169,8 @@ def main(paths, field='corrected'):
             s['found'] += sum(flags)
             s['errors'] += len(flags)
             for err, hit in zip(p['errors'], flags):
+                s['by_category'][err['category']][0] += hit
+                s['by_category'][err['category']][1] += 1
                 if err['category'] == 'verb tense' and 'cue_in_prompt' in err:
                     group_stats = s['tense_cue' if err['cue_in_prompt'] else 'tense_other']
                     group_stats[0] += hit
@@ -198,6 +201,9 @@ def main(paths, field='corrected'):
                 print(f'  tense errors found, time word named in the prompt: {s["tense_cue"][0]}/{s["tense_cue"][1]}, '
                       f'other time words: {s["tense_other"][0]}/{s["tense_other"][1]}, '
                       f'trap edits: {s["traps"][0]} of {s["traps"][1]} trap checks')
+            if dataset == 'mt':
+                print('  errors found per category: ' + ', '.join(
+                    f'{name} {hit}/{total}' for name, (hit, total) in sorted(s['by_category'].items())))
         print('inference source:', dict(sources))
 
 
