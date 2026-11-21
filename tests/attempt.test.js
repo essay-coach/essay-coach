@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   MAX_MISSES, VERDICTS, UNCHECKED_REASONS, normalizeFix, isExactFix, newAttempt, localVerdict, submitAttempt, showFix,
   decide, reopen, decisionOf, sentenceWithFix, attemptCheckPrompt, parseVerdict, feedbackFor, choicesFor, countDecisions,
+  JUDGE_CHECKS, JUDGE_SCHEMA,
 } from '../public/js/attempt.js';
 
 const slip = {
@@ -77,9 +78,40 @@ test('optional suggestions and slips with nothing to retype skip the attempt ste
 test('the check prompt holds one sentence, with the writer\'s wording in place', () => {
   assert.equal(sentenceWithFix(slip, ' has made '), 'This work has made me happy.');
   const prompt = attemptCheckPrompt(slip, 'made');
-  assert.ok(prompt.includes('Original sentence: This work make me happy.'));
-  assert.ok(prompt.includes('New sentence: This work made me happy.'));
-  for (const verdict of VERDICTS) assert.ok(prompt.includes(`"${verdict}"`));
+  assert.ok(prompt.includes('Original sentence, with one grammar error: This work make me happy.'));
+  assert.ok(prompt.includes('Reference sentence, with the error fixed: This work makes me happy.'));
+  assert.ok(prompt.includes("Learner's sentence: This work made me happy."));
+  for (const check of JUDGE_CHECKS) assert.ok(prompt.includes(`"${check}"`));
+});
+
+test('the verdict comes from the three checks: correct needs a grammatical sentence with the same meaning', () => {
+  const answer = (grammatical, sameMeaning, sameChange) => JSON.stringify({ grammatical, sameMeaning, sameChange });
+  assert.equal(parseVerdict(answer(true, true, true)), 'correct');
+  assert.equal(parseVerdict(answer(true, true, false)), 'correct'); // other words, for example "used to sell"
+  assert.equal(parseVerdict(answer(false, true, true)), 'close');
+  assert.equal(parseVerdict(answer(true, false, true)), 'close');
+  assert.equal(parseVerdict(answer(false, false, false)), 'wrong');
+  assert.equal(parseVerdict(answer(true, false, false)), 'wrong');
+  // Anything that is not the three booleans is "wrong".
+  assert.equal(parseVerdict('{"grammatical":true,"sameMeaning":true}'), 'wrong');
+  assert.equal(parseVerdict('{"grammatical":"true","sameMeaning":true,"sameChange":true}'), 'wrong');
+  assert.equal(parseVerdict('{"grammatical":true,'), 'wrong');
+  assert.deepEqual(JUDGE_SCHEMA, {
+    type: 'object',
+    properties: { grammatical: { type: 'boolean' }, sameMeaning: { type: 'boolean' }, sameChange: { type: 'boolean' } },
+    required: ['grammatical', 'sameMeaning', 'sameChange'],
+    additionalProperties: false,
+  });
+});
+
+test('a contraction written out is the original words, so plain code calls it unchanged', () => {
+  const dont = { original: "don't", corrected: "doesn't" };
+  assert.equal(localVerdict('do not', dont), 'unchanged');
+  assert.equal(localVerdict('Do not', dont), 'unchanged');
+  assert.equal(localVerdict('does not', dont), 'ask');
+  assert.equal(localVerdict('cannot', { original: "can't", corrected: 'could not' }), 'unchanged');
+  assert.equal(localVerdict("I'm", { original: 'I am', corrected: 'I was' }), 'unchanged');
+  assert.equal(localVerdict('did not', dont), 'ask');
 });
 
 test('parseVerdict reads the constrained answer and treats anything else as wrong', () => {
@@ -168,12 +200,15 @@ test('a wording that was not judged: the feedback names the reason and says that
 
 test('the check prompt is the measured one, word for word', () => {
   assert.equal(attemptCheckPrompt(slip, 'made'), [
-    'A learner of English rewrote one sentence to fix a grammar error.',
-    'Original sentence: This work make me happy.',
-    'New sentence: This work made me happy.',
-    'Answer "correct" if the new sentence is grammatically correct and keeps the meaning of the original.',
-    'Answer "close" if it is nearly right but still has a small grammar error.',
-    'Answer "wrong" if the error is still there or the meaning changed.',
+    'You check one fix typed by a learner of English. Be strict.',
+    'Original sentence, with one grammar error: This work make me happy.',
+    'Reference sentence, with the error fixed: This work makes me happy.',
+    "Learner's sentence: This work made me happy.",
+    "Answer three checks about the learner's sentence with true or false.",
+    '"grammatical": the learner\'s sentence has no grammar or spelling error at all. Check each verb tense against time words such as "yesterday", "last year", "when I was a child" or "since then", check that the verb agrees with its subject, and check articles and singular or plural nouns.',
+    '"sameMeaning": the learner\'s sentence means the same as the reference sentence.',
+    '"sameChange": the learner changed the wrong words in the same direction as the reference (the same tense, number, article, preposition or word form), even if the spelling is not perfect.',
+    'If you are not sure, answer false.',
   ].join('\n'));
   assert.deepEqual(VERDICTS, ['correct', 'close', 'wrong']);
 });

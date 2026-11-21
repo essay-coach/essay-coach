@@ -54,7 +54,7 @@ test('own essay: the models that see the essay are on-device only, whatever the 
 });
 
 test('U2: the judge of a typed fix is on-device only, whatever is passed, and has no cloud settings', run, async () => {
-  const { VERDICTS } = await import('../public/js/attempt.js');
+  const { JUDGE_SCHEMA } = await import('../public/js/attempt.js');
   // The page uses this one model for the writer's own essay and for sample mode. Nothing passed to the
   // maker can turn it into a cloud model: not a mode, not cloud settings, not the status of the device.
   const extras = [
@@ -69,8 +69,8 @@ test('U2: the judge of a typed fix is on-device only, whatever is passed, and ha
     assert.equal(params.mode, fb.InferenceMode.ONLY_ON_DEVICE);
     assert.deepEqual(Object.keys(params).sort(), ['mode', 'onDeviceParams'], JSON.stringify(extra));
     assert.equal(params.onDeviceParams.createOptions, fb.ON_DEVICE_CREATE);
-    // The answer is limited to the three verdicts.
-    assert.deepEqual(params.onDeviceParams.promptOptions, { responseConstraint: { type: 'string', enum: VERDICTS } });
+    // The answer is limited to the three true/false checks.
+    assert.deepEqual(params.onDeviceParams.promptOptions, { responseConstraint: JUDGE_SCHEMA });
   }
   // firebase.js has no second maker for typed words.
   assert.deepEqual(Object.keys(fb).filter((name) => /attempt|judge|verdict/i.test(name)), ['createAttemptCheckModel']);

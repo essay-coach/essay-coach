@@ -7,7 +7,7 @@ import {
   getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, Schema,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
 import { SETTINGS, EXPLAIN_SYSTEM_INSTRUCTION } from './config.js';
-import { VERDICTS } from './attempt.js';
+import { JUDGE_SCHEMA } from './attempt.js';
 
 export { InferenceMode };
 
@@ -71,13 +71,13 @@ export function createCorrectionModel(ai, options = {}) {
 }
 
 // Attempt check (U2): is the writer's own version of one sentence correct? The sentence comes from the
-// essay, so this runs on the device only. The answer is one of VERDICTS.
+// essay, so this runs on the device only. The answer is three true/false checks (JUDGE_SCHEMA).
 export function createAttemptCheckModel(ai) {
   return getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_ON_DEVICE,
     onDeviceParams: {
       createOptions: ON_DEVICE_CREATE,
-      promptOptions: { responseConstraint: { type: 'string', enum: VERDICTS } },
+      promptOptions: { responseConstraint: JUDGE_SCHEMA },
     },
   });
 }

@@ -32,7 +32,8 @@ export function makeJudge(model) {
     const slip = slipFromItem(item);
     // In the app, plain code answers an exact match and an unchanged text, and the model is not asked.
     const local = localVerdict(item.attempt, slip);
-    if (local !== 'ask') throw new Error(`Plain code answers "${local}" for this typed fix, so the model is not asked.`);
+    // Plain code answers it the way the app does: an exact match is right, an unchanged text is wrong.
+    if (local !== 'ask') return { verdict: local === 'exact' ? 'correct' : 'wrong', raw: null, inferenceSource: 'code' };
     const result = await model.generateContent(attemptCheckPrompt(slip, item.attempt));
     const raw = result.response.text();
     return { verdict: parseVerdict(raw), raw, inferenceSource: result.response.inferenceSource ?? null };

@@ -15,7 +15,9 @@ export const deps = {
 };
 
 const $ = (id) => document.getElementById(id);
-const BUTTONS = ['run-sdk', 'run-direct', 'run-retest', 'run-pii', 'run-pii-v2', 'run-judge'];
+const BUTTONS = ['run-sdk', 'run-direct', 'run-retest', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
+// The judge test buttons and the set file each one runs.
+const JUDGE_SETS = { 'run-judge': JUDGE_SET_FILE, 'run-judge-v2': 'attempt_set_v2.json' };
 
 // Anonymisation test: the set file each button runs, and how the name of its result file starts.
 // 'run-pii' is the first set (40 sentences, Nov 19). 'run-pii-v2' is the new set of Nov 20.
@@ -125,11 +127,11 @@ async function startAnonymisationTest(buttonId) {
 // without cloud settings. This test has no cloud path and no fallback button.
 // The download lists {id, run, expected, verdict, raw, inferenceSource, ms} per call;
 // scripts/score_attempts.py scores it.
-async function startJudgeTest() {
+async function startJudgeTest(buttonId = 'run-judge') {
   for (const id of BUTTONS) $(id).disabled = true;
   try {
     const { initFirebase, createAttemptCheckModel } = await deps.firebase();
-    const set = await fetchSet(JUDGE_SET_FILE);
+    const set = await fetchSet(JUDGE_SETS[buttonId]);
     const { ai } = await initFirebase();
     const model = createAttemptCheckModel(ai);
     log('Preparing the on-device model…');
@@ -167,7 +169,7 @@ async function startJudgeTest() {
 }
 
 $('app-version').textContent = APP_VERSION;
-$('run-judge').addEventListener('click', startJudgeTest);
+for (const id of Object.keys(JUDGE_SETS)) $(id).addEventListener('click', () => startJudgeTest(id));
 for (const id of Object.keys(PII_SETS)) $(id).addEventListener('click', () => startAnonymisationTest(id));
 $('run-sdk').addEventListener('click', () => start(firebaseCorrector));
 $('run-direct').addEventListener('click', () => start(directPromptApiCorrector));

@@ -58,11 +58,12 @@ test('test page: both anonymisation buttons, the version line, and every file th
   for (const file of ['paragraphs.json', 'heldout.json', 'pii_sentences.json', 'pii_sentences_v2.json']) assert.ok(page.includes(`'${file}'`), file);
 });
 
-test('test page: the try-first judge test has one button, says what it runs, and its files are published', () => {
+test('test page: the try-first judge test has one button per set, says what it runs, and its files are published', () => {
   const html = readFileSync('public/test/index.html', 'utf8');
   assert.match(html, /<h2>Try-first judge test<\/h2>/);
   assert.match(html, /<button id="run-judge">Run try-first judge test \(Nov 20\)<\/button>/);
-  assert.equal(html.match(/<button id="run-judge/g).length, 1);
+  assert.match(html, /<button id="run-judge-v2">Run try-first judge test, new set \(Nov 21\)<\/button>/);
+  assert.equal(html.match(/<button id="run-judge/g).length, 2);
   // 24 typed fixes, 8 sentences and 3 runs: the numbers of public/test/attempt_set.json (tests/attempt-set.test.js).
   assert.match(html, /Internal test with 24 typed fixes for 8 fictional sentences\./);
   assert.match(html, /goes to that judge three times \(72 calls, <code>ONLY_ON_DEVICE<\/code>\), with the same prompt as the app\./);
@@ -72,10 +73,10 @@ test('test page: the try-first judge test has one button, says what it runs, and
   assert.doesNotMatch(html, /\b(?:delve|leverage|robust|seamless|pivotal|showcase|foster|empower|unlock)/i);
   // The button sits before the status line, like the other buttons.
   assert.ok(html.indexOf('id="run-judge"') < html.indexOf('id="status"'));
-  for (const file of ['judge-runner.js', 'attempt_set.json']) assert.ok(existsSync(`public/test/${file}`), file);
+  for (const file of ['judge-runner.js', 'attempt_set.json', 'attempt_set_v2.json']) assert.ok(existsSync(`public/test/${file}`), file);
   const page = readFileSync('public/test/test-page.js', 'utf8');
   assert.match(page, /\} from '\.\/judge-runner\.js';/);
-  assert.match(page, /const BUTTONS = \[[^\]]*'run-judge'\];/);
+  assert.match(page, /const BUTTONS = \[[^\]]*'run-judge', 'run-judge-v2'\];/);
   assert.match(readFileSync('public/test/judge-runner.js', 'utf8'), /export const JUDGE_SET_FILE = 'attempt_set\.json';/);
   // The scoring script and the result file name it reads about.
   assert.ok(existsSync('scripts/score_attempts.py'));

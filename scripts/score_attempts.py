@@ -53,9 +53,27 @@ LABELS = ("correct", "close", "wrong")
 VERDICT_EDGES = re.compile(r"""^[\s"'“”‘’`]+|[\s"'“”‘’`.!]+$""")
 
 
+# The three checks of the judge since Nov 21, 2026 (JUDGE_CHECKS in public/js/attempt.js).
+JUDGE_CHECKS = ("grammatical", "sameMeaning", "sameChange")
+
+
 def read_verdict(raw):
-    """The verdict the app reads from a raw answer, or None when the answer is not one of the three words."""
-    text = VERDICT_EDGES.sub("", str(raw if raw is not None else "").lower())
+    """The verdict the app reads from a raw answer, or None when the app would read it as "wrong" by default.
+
+    A JSON answer with the three checks gives the verdict of verdictFromChecks in public/js/attempt.js.
+    Any other answer must be one of the three words."""
+    answer = str(raw if raw is not None else "").strip()
+    if answer.startswith("{"):
+        try:
+            checks = json.loads(answer)
+        except ValueError:
+            return None
+        if not isinstance(checks, dict) or not all(isinstance(checks.get(name), bool) for name in JUDGE_CHECKS):
+            return None
+        if checks["grammatical"] and checks["sameMeaning"]:
+            return "correct"
+        return "close" if checks["sameChange"] else "wrong"
+    text = VERDICT_EDGES.sub("", answer.lower())
     return text if text in LABELS else None
 
 

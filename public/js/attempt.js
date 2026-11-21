@@ -46,7 +46,30 @@ export function localVerdict(userText, slip) {
   // "Joined" or "joined." for "joined" is the same fix. The essay then gets the suggested spelling.
   const near = looseFix(typed);
   if (near !== '' && near === looseFix(slip.corrected) && near !== looseFix(slip.original)) return 'exact';
+  // "do not" for "don't" is the same words written out, so the error is still there. Only when one side
+  // has a contraction; other typing goes to the model as before.
+  const original = normalizeFix(slip.original);
+  const [typedLong, originalLong] = [withoutContractions(typed), withoutContractions(original)];
+  if ((typedLong !== typed.toLowerCase() || originalLong !== original.toLowerCase()) && typedLong === originalLong) {
+    return 'unchanged';
+  }
   return 'ask';
+}
+
+// Lower case, with contractions written out: "Don't" -> "do not", "can't" -> "can not". Only the forms that
+// have one reading ("'s" and "'d" have two, so they stay).
+function withoutContractions(text) {
+  return text.toLowerCase()
+    .replace(/\bcannot\b/g, 'can not')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bcan't\b/g, 'can not')
+    .replace(/\bshan't\b/g, 'shall not')
+    .replace(/n't\b/g, ' not')
+    .replace(/'re\b/g, ' are')
+    .replace(/'m\b/g, ' am')
+    .replace(/'ve\b/g, ' have')
+    .replace(/'ll\b/g, ' will')
+    .replace(/\s+/g, ' ');
 }
 
 // Why a wording was not judged, in words for the card. The page picks the reason, in own-essay mode and
@@ -114,23 +137,57 @@ export function sentenceWithFix(slip, userText) {
   return sentence.text.slice(0, from) + normalizeFix(userText) + sentence.text.slice(to);
 }
 
-// Prompt for the on-device check of a wording that differs from the model's fix.
-// The answer is limited to VERDICTS by a response constraint.
+// The three checks the on-device model answers with true or false (judge of Nov 21, 2026). Plain code,
+// not the model, turns them into a verdict (verdictFromChecks), so "correct" needs every check to pass.
+export const JUDGE_CHECKS = ['grammatical', 'sameMeaning', 'sameChange'];
+
+// Response constraint for the on-device judge: an object with the three checks as booleans.
+export const JUDGE_SCHEMA = {
+  type: 'object',
+  properties: Object.fromEntries(JUDGE_CHECKS.map((name) => [name, { type: 'boolean' }])),
+  required: JUDGE_CHECKS,
+  additionalProperties: false,
+};
+
+// Prompt for the on-device check of a wording that differs from the model's fix. The model sees the
+// suggested fix as a reference sentence and answers three strict true/false checks (JUDGE_SCHEMA).
 export function attemptCheckPrompt(slip, userText) {
   return [
-    'A learner of English rewrote one sentence to fix a grammar error.',
-    `Original sentence: ${slip.sentence.text}`,
-    `New sentence: ${sentenceWithFix(slip, userText)}`,
-    'Answer "correct" if the new sentence is grammatically correct and keeps the meaning of the original.',
-    'Answer "close" if it is nearly right but still has a small grammar error.',
-    'Answer "wrong" if the error is still there or the meaning changed.',
+    'You check one fix typed by a learner of English. Be strict.',
+    `Original sentence, with one grammar error: ${slip.sentence.text}`,
+    `Reference sentence, with the error fixed: ${sentenceWithFix(slip, slip.corrected)}`,
+    `Learner's sentence: ${sentenceWithFix(slip, userText)}`,
+    'Answer three checks about the learner\'s sentence with true or false.',
+    '"grammatical": the learner\'s sentence has no grammar or spelling error at all. Check each verb tense against time words such as "yesterday", "last year", "when I was a child" or "since then", check that the verb agrees with its subject, and check articles and singular or plural nouns.',
+    '"sameMeaning": the learner\'s sentence means the same as the reference sentence.',
+    '"sameChange": the learner changed the wrong words in the same direction as the reference (the same tense, number, article, preposition or word form), even if the spelling is not perfect.',
+    'If you are not sure, answer false.',
   ].join('\n');
 }
 
+// The verdict from the three checks: "correct" only when the sentence is grammatical and means the same,
+// "close" when the change goes the right way but the sentence is not right yet, otherwise "wrong".
+export function verdictFromChecks(checks) {
+  if (checks.grammatical && checks.sameMeaning) return 'correct';
+  return checks.sameChange ? 'close' : 'wrong';
+}
+
 // Reads the model's answer. Anything unreadable counts as "wrong", so a fix is never confirmed by accident.
+// The judge answers JSON with the three checks; an answer that is one bare verdict word is still read.
 export function parseVerdict(raw) {
+  const answer = String(raw ?? '').trim();
+  if (answer.startsWith('{')) {
+    try {
+      const checks = JSON.parse(answer);
+      const ok = checks && typeof checks === 'object'
+        && JUDGE_CHECKS.every((name) => typeof checks[name] === 'boolean');
+      return ok ? verdictFromChecks(checks) : 'wrong';
+    } catch {
+      return 'wrong';
+    }
+  }
   // The whole answer must be one of the three words: "This is not correct." is not a verdict.
-  const text = String(raw ?? '').toLowerCase().replace(/^[\s"'“”‘’`]+|[\s"'“”‘’`.!]+$/g, '');
+  const text = answer.toLowerCase().replace(/^[\s"'“”‘’`]+|[\s"'“”‘’`.!]+$/g, '');
   return VERDICTS.includes(text) ? text : 'wrong';
 }
 

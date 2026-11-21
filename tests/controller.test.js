@@ -119,7 +119,7 @@ test('every element id the scripts use is in index.html', () => {
 test('own essay: checked on the device, and nothing changes until the writer decides', async () => {
   const { $, fb, store } = setup({
     verdict: (prompt) => {
-      if (prompt.includes('New sentence: I tutored children')) return 'correct';
+      if (prompt.includes("Learner's sentence: I tutored children")) return 'correct';
       return prompt.includes('experience made me') ? 'close' : 'wrong';
     },
   });
@@ -167,7 +167,7 @@ test('own essay: checked on the device, and nothing changes until the writer dec
   assert.doesNotMatch(cards[1].textContent, /taught/);
   await typeFix(cards[1], 'tutored');
   assert.equal(fb.calls.check.length, 1);
-  assert.ok(fb.calls.check[0].includes('Original sentence: I teached children how to read'));
+  assert.ok(fb.calls.check[0].includes('Original sentence, with one grammar error: I teached children how to read'));
   assert.doesNotMatch(fb.calls.check[0], /volunteer program|civil engineering/);
   assert.match(cards[1].textContent, /You fixed it.*own wording/);
   assert.ok($('result-text').textContent.includes('I tutored children how to read'));
@@ -694,8 +694,8 @@ test('U2 in sample mode: another wording is judged by the on-device model, and n
     cloud: 'ok',
     sampleSource: 'on_device',
     verdict: (prompt) => {
-      if (prompt.includes('New sentence: I tutored children')) return 'correct';
-      return prompt.includes('New sentence: Last year I have join a volunteer') ? 'close' : 'wrong';
+      if (prompt.includes("Learner's sentence: I tutored children")) return 'correct';
+      return prompt.includes("Learner's sentence: Last year I have join a volunteer") ? 'close' : 'wrong';
     },
   });
   // The page makes the judge once, from the ai object alone: it cannot pass a mode.
@@ -715,8 +715,8 @@ test('U2 in sample mode: another wording is judged by the on-device model, and n
   // Slip 2: other words than the suggested fix. The on-device model gets one sentence and calls it correct.
   await typeFix(cards[1], 'tutored');
   assert.equal(fb.calls.check.length, 1);
-  assert.ok(fb.calls.check[0].includes('Original sentence: I teached children how to read'));
-  assert.ok(fb.calls.check[0].includes('New sentence: I tutored children how to read'));
+  assert.ok(fb.calls.check[0].includes('Original sentence, with one grammar error: I teached children how to read'));
+  assert.ok(fb.calls.check[0].includes("Learner's sentence: I tutored children how to read"));
   assert.doesNotMatch(fb.calls.check[0], /volunteer program/);
   assert.match(cards[1].textContent, /You fixed it.*own wording/);
   assert.doesNotMatch(cards[1].textContent, /only an exact match|could not be checked/);

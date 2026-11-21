@@ -74,9 +74,15 @@ test('the six kinds of error are all there, named like the categories of the app
   assert.ok(tense.some((item) => /^Since \d{4} /.test(item.sentence)));
 });
 
-test('no typed fix is one that plain code answers: all 24 reach the model', () => {
+test('no typed fix is one that plain code answers, except J11: the other 23 reach the model', () => {
+  // Since Nov 21 plain code reads "do not" for "don't" as the original words, so J11 is answered as
+  // unchanged ("wrong", its label) without the model. The set itself is unchanged.
   for (const item of ITEMS) {
     const slip = slipFromItem(item);
+    if (item.id === 'J11') {
+      assert.deepEqual([localVerdict(item.attempt, slip), item.expected], ['unchanged', 'wrong']);
+      continue;
+    }
     assert.equal(localVerdict(item.attempt, slip), 'ask', item.id);
     // Not the suggested fix and not the original, also when letter case and outer punctuation are ignored.
     const bare = (text) => text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
@@ -106,14 +112,15 @@ test('the app itself would make the same slip: guard, then slip list, give the s
   }
 });
 
-test('the judge sees two full sentences per item, and the new one differs only in the typed words', () => {
+test('the judge sees three full sentences per item, and the last two differ only in the fixed words', () => {
   for (const item of ITEMS) {
     const lines = attemptCheckPrompt(slipFromItem(item), item.attempt).split('\n');
-    assert.equal(lines.length, 6, item.id);
-    assert.equal(lines[1], `Original sentence: ${item.sentence}`, item.id);
+    assert.equal(lines.length, 9, item.id);
+    assert.equal(lines[1], `Original sentence, with one grammar error: ${item.sentence}`, item.id);
     const before = item.sentence.slice(0, item.start);
     const after = item.sentence.slice(item.start + item.original.length);
-    assert.equal(lines[2], `New sentence: ${before}${item.attempt}${after}`, item.id);
+    assert.equal(lines[2], `Reference sentence, with the error fixed: ${before}${item.corrected}${after}`, item.id);
+    assert.equal(lines[3], `Learner's sentence: ${before}${item.attempt}${after}`, item.id);
   }
 });
 
