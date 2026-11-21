@@ -1,0 +1,96 @@
+{
+  "version": "2026-11-21",
+  "note": "Machine-translation set: 10 fictional Indonesian paragraphs written by Claude, translated with Google Translate by a team member on Nov 21, 2026 and pasted unedited. Labelled by Claude before any model ran: no grammar error found, so all paragraphs are clean and the test counts false edits and stability only. No real people.",
+  "paragraphs": [
+    {
+      "id": "M01",
+      "source_id": "Tahun lalu saya mengikuti lomba debat bahasa Inggris tingkat provinsi bersama dua teman kampus. Walaupun kami tidak menang, pengalaman tersebut sangat berharga bagi saya karena saya belajar untuk berbicara di depan banyak orang.",
+      "original": "Last year, I participated in a provincial-level English debate competition with two friends from university. Although we did not win, the experience was incredibly valuable to me because I learned how to speak in front of a large audience.",
+      "reference": "Last year, I participated in a provincial-level English debate competition with two friends from university. Although we did not win, the experience was incredibly valuable to me because I learned how to speak in front of a large audience.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M02",
+      "source_id": "Sejak 2022 saya mengajar anak-anak di desa saya membaca setiap hari Sabtu. Kegiatan ini membuat saya sadar bahwa banyak anak tidak memiliki buku di rumah mereka.",
+      "original": "Since 2022, I have been teaching children in my village how to read every Saturday. This activity has made me realize that many of these children do not have any books at home.",
+      "reference": "Since 2022, I have been teaching children in my village how to read every Saturday. This activity has made me realize that many of these children do not have any books at home.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M03",
+      "source_id": "Saya ingin menempuh pendidikan magister di bidang kesehatan masyarakat agar dapat membantu menurunkan angka stunting di daerah saya. Ilmu yang saya dapatkan nanti akan saya terapkan di puskesmas tempat saya bekerja.",
+      "original": "I intend to pursue a master’s degree in public health so that I can help reduce stunting rates in my region. I plan to apply the knowledge I gain to the community health center (puskesmas) where I work.",
+      "reference": "I intend to pursue a master’s degree in public health so that I can help reduce stunting rates in my region. I plan to apply the knowledge I gain to the community health center (puskesmas) where I work.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M04",
+      "source_id": "Orang tua saya bekerja sebagai petani padi dan penghasilan mereka tidak menentu. Oleh karena itu, saya sudah terbiasa membagi waktu antara kuliah dan membantu mereka di sawah.",
+      "original": "My parents work as rice farmers, and their income is unstable. Consequently, I have become accustomed to balancing my time between university studies and helping them in the rice fields.",
+      "reference": "My parents work as rice farmers, and their income is unstable. Consequently, I have become accustomed to balancing my time between university studies and helping them in the rice fields.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M05",
+      "source_id": "Ketika saya masih kecil, listrik di kampung saya sering padam pada malam hari. Saya belajar dengan lampu minyak, dan pengalaman itu yang mendorong saya memilih jurusan teknik elektro.",
+      "original": "When I was a child, the electricity in my village would often go out at night. I studied by the light of an oil lamp, and that experience is what led me to choose a major in electrical engineering.",
+      "reference": "When I was a child, the electricity in my village would often go out at night. I studied by the light of an oil lamp, and that experience is what led me to choose a major in electrical engineering.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M06",
+      "source_id": "Selama tiga tahun saya bergabung dengan organisasi relawan yang mengurus sampah plastik di pantai. Saya bertanggung jawab mengatur jadwal kegiatan dan menjalin kerja sama dengan pemerintah desa.",
+      "original": "For three years, I was part of a volunteer organization that dealt with plastic waste on beaches. I was responsible for coordinating activity schedules and establishing partnerships with the village government.",
+      "reference": "For three years, I was part of a volunteer organization that dealt with plastic waste on beaches. I was responsible for coordinating activity schedules and establishing partnerships with the village government.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M07",
+      "source_id": "Saya sangat tertarik untuk meneliti cara petani kecil menghadapi perubahan iklim. Menurut saya, penelitian ini penting karena hasil panen di daerah saya terus menurun dalam lima tahun terakhir.",
+      "original": "I am very interested in researching how small-scale farmers cope with climate change. In my view, this research is important because crop yields in my area have been steadily declining over the last five years.",
+      "reference": "I am very interested in researching how small-scale farmers cope with climate change. In my view, this research is important because crop yields in my area have been steadily declining over the last five years.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M08",
+      "source_id": "Setelah lulus, saya akan kembali ke Indonesia dan mengabdi sebagai dosen di kampus daerah. Saya ingin mahasiswa di sana mendapatkan kesempatan yang sama dengan mahasiswa di kota besar.",
+      "original": "After graduating, I will return to Indonesia and serve as a lecturer at a university in a regional area. I want students there to have the same opportunities as students in big cities.",
+      "reference": "After graduating, I will return to Indonesia and serve as a lecturer at a university in a regional area. I want students there to have the same opportunities as students in big cities.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M09",
+      "source_id": "Nilai bahasa Inggris saya dulu rendah, tetapi saya tidak menyerah. Saya belajar sendiri lewat video dan berlatih berbicara dengan turis di tempat wisata dekat rumah saya.",
+      "original": "My English grades used to be low, but I didn’t give up. I taught myself using videos and practiced speaking with tourists at a tourist spot near my home.",
+      "reference": "My English grades used to be low, but I didn’t give up. I taught myself using videos and practiced speaking with tourists at a tourist spot near my home.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    },
+    {
+      "id": "M10",
+      "source_id": "Beasiswa ini akan menjadi jembatan bagi saya untuk meningkatkan kemampuan dan memperluas wawasan. Saya berkomitmen untuk membagikan ilmu yang saya peroleh kepada masyarakat sekitar.",
+      "original": "This scholarship will serve as a bridge for me to enhance my skills and broaden my horizons. I am committed to sharing the knowledge I gain with the community around me.",
+      "reference": "This scholarship will serve as a bridge for me to enhance my skills and broaden my horizons. I am committed to sharing the knowledge I gain with the community around me.",
+      "errors": [],
+      "optional": [],
+      "traps": []
+    }
+  ]
+}
