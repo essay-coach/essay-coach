@@ -155,3 +155,10 @@ test('review R2-21: a link runs the handler it was given', async () => {
   await container.tag('a')[0].click();
   assert.deepEqual(clicked, ['x']);
 });
+
+test('scripts, sets and pages are checked again on every load, so one deploy never mixes two versions', () => {
+  // On Nov 21, 2026 a judge run took the new attempt.js and an hour-old firebase.js from the browser cache.
+  const config = JSON.parse(readFileSync('firebase.json', 'utf8'));
+  const entry = config.hosting.headers.find((each) => each.source === '**/*.@(js|json|html)');
+  assert.deepEqual(entry.headers, [{ key: 'Cache-Control', value: 'no-cache' }]);
+});
