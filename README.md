@@ -53,10 +53,15 @@ Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we me
 - The second masking set and both try-first judge sets, on 21 November on a Windows laptop (Chrome 158).
 - Sample mode on 25 November on the same macOS laptop: with the on-device model ready, "Check this sample" sent no request and the SDK reported `on_device`. With the model reported as unavailable, the Network tab showed the App Check token request, a reCAPTCHA Enterprise request and one `generateContent` call to the cloud model.
 
+On the hosted site (version 2026-11-25.2), in Chrome 158 on the same macOS laptop, on 25 November 2026:
+
+- The sample screen, one cloud explanation of a fictional sentence with the consent dialog, and the answer in Indonesian. The log showed mode `ONLY_IN_CLOUD` and source `in_cloud`. This was one manual run, not a measurement.
+- The Content Security Policy is enforced (header `Content-Security-Policy`). We saw no violation event in that run.
+- In the Firebase console, App Check for Firebase AI Logic shows "Basic - Enforced", with 100% of requests verified and replay protection off.
+
 No recorded device test yet:
 
-- The cloud explanation call, the consent dialog and the app screen.
-- The Content Security Policy, which is sent in report-only mode for now.
+- The full own-essay flow on the hosted site with a real personal statement. We tested with fictional text only.
 
 ## How we used Firebase AI Logic
 
