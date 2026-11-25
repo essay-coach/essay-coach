@@ -2,7 +2,9 @@
 // It imports no SDK itself. app.js passes the firebase.js module in as `fb`, so this file also runs
 // under node with a stand-in (see tests/controller.test.js).
 import { $, h } from './dom.js';
-import { APP_NAME, ACTIVE_PROMPT, activePrompt } from './config.js';
+import {
+  APP_NAME, ACTIVE_PROMPT, activePrompt, SAMPLE_CLOUD_INSTRUCTION,
+} from './config.js';
 import { guardCorrection } from './guard.js';
 import { splitParagraphs, countWords } from './paragraphs.js';
 import { buildSlips, essayWithDecisions } from './slips.js';
@@ -370,7 +372,7 @@ export async function startApp(fb, options = {}) {
       try {
         // correctSampleInCloud takes a sample id only and lists the payload under "Data sent to the cloud" first.
         const result = await correctSampleInCloud(id, {
-          model: plan.model, prompt: activePrompt(), record: recordCloudPayload, mayStayOnDevice: plan.mode.preferOnDevice,
+          model: plan.model, prompt: activePrompt(), instruction: SAMPLE_CLOUD_INSTRUCTION, record: recordCloudPayload, mayStayOnDevice: plan.mode.preferOnDevice,
         });
         logInference({ feature: 'sample correction', mode: plan.mode.name, source: result.inferenceSource, ms: elapsed(started), ok: true });
         raw = result.text;

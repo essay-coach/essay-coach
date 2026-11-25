@@ -6,7 +6,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gst
 import {
   getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, Schema,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js';
-import { SETTINGS, EXPLAIN_SYSTEM_INSTRUCTION } from './config.js';
+import { SETTINGS, EXPLAIN_SYSTEM_INSTRUCTION, SAMPLE_CLOUD_INSTRUCTION } from './config.js';
 import { JUDGE_SCHEMA } from './attempt.js';
 
 export { InferenceMode };
@@ -98,6 +98,7 @@ export function sampleModeFor(deviceStatus) {
 export function createSampleCorrectionModel(ai, { deviceStatus = 'unavailable', json = false } = {}) {
   const inCloudParams = {
     model: SETTINGS.cloudModel,
+    systemInstruction: SAMPLE_CLOUD_INSTRUCTION,
     generationConfig: {
       responseMimeType: 'application/json',
       responseSchema: Schema.object({ properties: { corrected: Schema.string() } }),

@@ -62,6 +62,17 @@ export const EXPLAIN_SYSTEM_INSTRUCTION = [
   'Never name a scholarship, a university or any other organisation.',
 ].join('\n');
 
+// System instruction for the cloud model in sample mode only (bundled fictional essays, never the writer's own
+// text). The correction prompt itself is not changed: version 3 is still the user message. On Nov 25, 2026 the cloud
+// model with that prompt alone fixed 2 of the 4 slips in the volunteer sample, so the cloud path gets this
+// instruction, which lists what to check (docs/AI_LOG.md has the scores before and after).
+export const SAMPLE_CLOUD_INSTRUCTION = [
+  'You correct the grammar of English learners writing scholarship essays.',
+  'Check every sentence for verb tense against its time words, subject-verb agreement, singular and plural forms, articles and spelling.',
+  'Fix every error you find with the smallest possible change.',
+  'Never rephrase or change wording that is already correct.',
+].join(' ');
+
 // Working title.
 export const APP_NAME = 'Essay Coach';
 

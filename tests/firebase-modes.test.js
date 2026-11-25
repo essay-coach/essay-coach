@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as nodeModule from 'node:module';
-import { SETTINGS } from '../public/js/config.js';
+import { SETTINGS, SAMPLE_CLOUD_INSTRUCTION, PROMPTS } from '../public/js/config.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/';
 const STUBS = {
@@ -84,6 +84,7 @@ test('sample mode: status "available" gives PREFER_ON_DEVICE, with the on-device
     assert.equal(params.mode, fb.InferenceMode.PREFER_ON_DEVICE);
     assert.deepEqual(params.onDeviceParams, fb.createCorrectionModel(AI, { json }).params.onDeviceParams);
     assert.equal(params.inCloudParams.model, SETTINGS.cloudModel);
+    assert.equal(params.inCloudParams.systemInstruction, SAMPLE_CLOUD_INSTRUCTION);
   }
 });
 
@@ -94,6 +95,7 @@ test('sample mode: any other status gives ONLY_IN_CLOUD, so no model download ca
     assert.equal(params.mode, 'only_in_cloud', String(status));
     assert.equal('onDeviceParams' in params, false, String(status));
     assert.equal(params.inCloudParams.model, SETTINGS.cloudModel);
+    assert.equal(params.inCloudParams.systemInstruction, SAMPLE_CLOUD_INSTRUCTION, String(status));
   }
   // Without options the sample model is cloud only too.
   assert.equal(fb.createSampleCorrectionModel(AI).params.mode, 'only_in_cloud');
@@ -106,4 +108,12 @@ test('U1: the explanation model stays cloud only, and no model prefers the cloud
   // The two names sampleModeFor returns are names of the SDK's InferenceMode.
   for (const status of ['available', 'unavailable']) assert.ok(fb.InferenceMode[fb.sampleModeFor(status).name]);
   assert.deepEqual(Object.keys(fb).filter((name) => /Rubric|Label/.test(name)), []);
+});
+
+test('sample mode: the cloud instruction is a fixed text, and the version 3 correction prompt is untouched', () => {
+  assert.equal(typeof SAMPLE_CLOUD_INSTRUCTION, 'string');
+  assert.match(SAMPLE_CLOUD_INSTRUCTION, /subject-verb agreement/);
+  assert.doesNotMatch(SAMPLE_CLOUD_INSTRUCTION, /\{|\[|<</);
+  assert.equal(PROMPTS.correctV3.split('\n').length, 7);
+  assert.match(PROMPTS.correctV3, /^Fix only grammar, spelling, and punctuation errors in the paragraph below\.\nMake the smallest change for each error\./);
 });

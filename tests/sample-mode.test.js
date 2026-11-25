@@ -46,3 +46,12 @@ test('J4: with "on-device first" the entry says the SDK may send the text, and i
   // Cloud only: no remark, and never marked.
   assert.deepEqual(await run('on_device', false), { events: [['sample correction', 'sample-volunteer', undefined]], marks: 0 });
 });
+
+test('the system instruction of the cloud model is listed in the payload when there is one, after the prompt and before the text', async () => {
+  const seen = [];
+  const record = (feature, payload) => { seen.push(Object.keys(payload)); return {}; };
+  const model = { generateContent: async () => ({ response: { text: () => '{"corrected":"x"}' } }) };
+  await correctSampleInCloud('sample-volunteer', { model, prompt: 'P', instruction: 'I', record });
+  await correctSampleInCloud('sample-volunteer', { model, prompt: 'P', record });
+  assert.deepEqual(seen, [['sampleId', 'prompt', 'instruction', 'text'], ['sampleId', 'prompt', 'text']]);
+});

@@ -39,12 +39,14 @@ export function storedResultForSample(sampleId) {
 // entry says the SDK may send the text, and it is marked afterwards when the SDK reports "on_device".
 export const MAY_SEND_NOTE = 'fictional sample paragraph, the SDK may send it to the cloud';
 
+// instruction: the fixed system instruction the cloud model gets in sample mode (config.js SAMPLE_CLOUD_INSTRUCTION).
+// It goes to the cloud with the prompt and the text, so it is listed with them.
 export async function correctSampleInCloud(sampleId, {
-  model, prompt, record, mayStayOnDevice = false,
+  model, prompt, instruction = '', record, mayStayOnDevice = false,
 } = {}) {
   const text = cloudTextForSample(sampleId);
   if (typeof record !== 'function') throw new Error('A cloud request must be recorded before it is sent.');
-  const payload = { sampleId, prompt, text };
+  const payload = instruction ? { sampleId, prompt, instruction, text } : { sampleId, prompt, text };
   const entry = mayStayOnDevice ? record('sample correction', payload, { note: MAY_SEND_NOTE }) : record('sample correction', payload);
   const result = await model.generateContent(`${prompt}\n\n${text}`);
   const { inferenceSource } = result.response;
