@@ -29,7 +29,7 @@ These numbers describe the setting. They do not say how many people will use thi
 Many applicants write a rough draft themselves and then ask an AI tool to paraphrase it so it sounds polished. Others speak English well but write it with difficulty, so they translate their Indonesian draft with a machine translator and then ask an AI tool to make it sound professional. In both cases the essay stops sounding like the person who will sit the interview.
 
 - The Australia Awards 2026 AI guide allows checking spelling and grammar, but not rewriting, paraphrasing or polishing your writing to sound more professional. It says that written and spoken communication may be assessed in interviews, that writing which does not match how you speak may raise concerns about authenticity, and that AI detection tools are used for indicative checks only.
-- AI detectors can also flag text that a person wrote. In one study, seven GPT detectors of March 2023 flagged on average 61% of 91 human-written TOEFL essays as AI-generated, while essays by US eighth graders were classified almost perfectly (Liang et al., 2023, *Patterns*). Turnitin was not among the detectors tested.
+- AI detectors can also flag text that a person wrote. In one study, seven GPT detectors of March 2023 flagged on average 61.22% of 91 human-written TOEFL essays as AI-generated, while essays by US eighth graders were classified almost perfectly (Liang et al., 2023, *Patterns*). The essays came from one Chinese education forum, not from Indonesian applicants, and Turnitin was not among the detectors tested.
 
 Essay Coach therefore does not paraphrase, translate or polish. It proposes the smallest grammar fix, and you type it yourself first. It makes no promise about Turnitin or any other detector. Two plain-code features show how much of the essay is still yours: "Your own words kept" after a check, and "Bring back your own words" for a paragraph that a tool has already rewritten.
 
@@ -154,11 +154,11 @@ These are internal-test numbers, not a study with real applicants.
 
 **Why does the app never rewrite the essay?** Scholarship programmes restrict AI-written applications. Chevening prohibits using AI to generate essay answers (Chevening FAQ, accessed 19 Nov 2026). The Australia Awards 2026 AI guide allows checking spelling and grammar but not drafting, rewriting or paraphrasing. The Rhodes Trust asks applicants to name the AI tool they used and how. None of this is an approval of this app. The coach proposes minimal grammar fixes, and every change needs an action by the writer.
 
-**Why make me try the fix myself?** Students tend to rely on AI help instead of learning from it (Darvishi et al., 2024, *Computers & Education* 210, 1,625 students), and deliberate friction improved writing outcomes in a similar writing task (Al-Damen et al., 2026, pre-proof).
+**Why make me try the fix myself?** Students tend to rely on AI help instead of learning from it (Darvishi et al., 2024, *Computers & Education* 210), and deliberate friction improved writing outcomes in a similar writing task (Al-Damen et al., 2026, pre-proof).
 
 **Why explain in Indonesian?** In one classroom study, feedback in the learner's first language was taken up more (Aldosari, 2026: 0.81 against 0.68 of feedback adopted; teacher feedback, Saudi learners). We have not tested this for AI explanations yet.
 
-**Why a guard layer?** Corrections from a language model can differ between sessions on the same text (Lin & Crosthwaite, 2024), and in our own test the guard removed 18 false edits across the two prompts.
+**Why a guard layer?** Corrections from a language model can differ between sessions on the same text (Lin & Crosthwaite, 2024), and in our own test the guard cut the false edits of prompt version 1 from 36 to 19 and those of version 2 from 1 to 0. The guard rules were written after we had seen those outputs, so this is not a blind result.
 
 **Will this help my essay pass Turnitin or another AI detector?** We make no such claim and have not tested any detector. Detectors can flag human writing too (Liang et al., 2023), and the Australia Awards guide uses them as an indicative check only. What the app does is keep your own wording: it never paraphrases, and it shows how many of your words are kept.
 
