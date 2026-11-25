@@ -11,9 +11,9 @@ test('review R2-16: the CSP is report-only for now and lists the sources the app
   const { headers } = config.hosting.headers.find((entry) => entry.source === '**');
   const keys = headers.map((header) => header.key);
   assert.ok(keys.includes('X-Content-Type-Options') && keys.includes('Referrer-Policy'));
-  // Not enforced until the team has looked at the violations Chrome reports.
-  assert.equal(keys.includes('Content-Security-Policy'), false);
-  const csp = headers.find((header) => header.key === 'Content-Security-Policy-Report-Only').value;
+  // Enforced once the console showed no violation on the home page and the test page.
+  assert.equal(keys.includes('Content-Security-Policy-Report-Only'), false);
+  const csp = headers.find((header) => header.key === 'Content-Security-Policy').value;
   assert.deepEqual(csp.split('; '), [
     "default-src 'self'",
     "script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net",

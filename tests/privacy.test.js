@@ -42,7 +42,7 @@ test('no ONLY_IN_CLOUD or PREFER_* model is created outside public/js/firebase.j
 test('firebase.js: the modes are a fixed short list, and "on-device first" is for bundled samples only', () => {
   const source = readFileSync('public/js/firebase.js', 'utf8');
   assert.doesNotMatch(source, /PREFER_IN_CLOUD/);
-  const makers = [...source.matchAll(/export function (\w+)\([^]*?\n}\n/g)];
+  const makers = [...source.matchAll(/export function (\w+)\([^]*?\r?\n}\r?\n/g)];
   const using = (mode) => makers.filter((m) => m[0].includes(`InferenceMode.${mode}`)).map((m) => m[1]).sort();
   assert.deepEqual(using('ONLY_IN_CLOUD'), ['createExplanationModel', 'createSampleCorrectionModel']);
   // "On-device first, cloud as fallback" exists once, in the model for bundled fictional essays.
@@ -78,7 +78,7 @@ test('only explain.js and firebase.js touch the explanation model', () => {
 
   // The model itself: cloud only, JSON output with six string fields, a cap on the answer length, fixed system instruction.
   const firebase = readFileSync('public/js/firebase.js', 'utf8');
-  const maker = firebase.match(/export function createExplanationModel\([^]*?\n}\n/)[0];
+  const maker = firebase.match(/export function createExplanationModel\([^]*?\r?\n}\r?\n/)[0];
   for (const part of [
     'InferenceMode.ONLY_IN_CLOUD', "responseMimeType: 'application/json'", 'systemInstruction: EXPLAIN_SYSTEM_INSTRUCTION',
     'explanation_id: Schema.string()', 'explanation_en: Schema.string()', 'contrast_id: Schema.string()', 'contrast_en: Schema.string()',
