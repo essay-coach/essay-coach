@@ -51,13 +51,13 @@ Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we me
 - The retest on 10 new paragraphs.
 - The two masking layers on the first masking set.
 - The second masking set and both try-first judge sets, on 21 November on a Windows laptop (Chrome 158).
-- Sample mode on 25 November on the same macOS laptop: with the on-device model ready, "Check this sample" sent no request and the SDK reported `on_device`. With the model reported as unavailable, the Network tab showed the App Check token request, a reCAPTCHA Enterprise request and one `generateContent` call to the cloud model.
+- Sample mode on 25 November on the same macOS laptop: with the on-device model ready, "Check this sample" sent no request and the SDK reported `on_device`. With the app's own model call replayed with the on-device status set to unavailable (not a click on the screen), the Network tab showed the App Check token request, a reCAPTCHA Enterprise request and one `generateContent` call to the cloud model.
 
 On the hosted site (version 2026-11-25.2), in Chrome 158 on the same macOS laptop, on 25 November 2026:
 
 - The sample screen, one cloud explanation of a fictional sentence with the consent dialog, and the answer in Indonesian. The log showed mode `ONLY_IN_CLOUD` and source `in_cloud`. This was one manual run, not a measurement.
 - The Content Security Policy is enforced (header `Content-Security-Policy`). We saw no violation event in that run.
-- In the Firebase console, App Check for Firebase AI Logic shows "Basic - Enforced", with 100% of requests verified and replay protection off.
+- In the Firebase console, App Check for Firebase AI Logic shows "Basic - Enforced", with 100% of requests verified.
 
 No recorded device test yet:
 
@@ -65,7 +65,7 @@ No recorded device test yet:
 
 ## How we used Firebase AI Logic
 
-The inference mode is chosen by data sensitivity. Every AI call goes through the Firebase AI Logic SDK (`public/js/firebase.js`, five model makers).
+The inference mode is chosen by data sensitivity. Every model call that the app and the test page make goes through the Firebase AI Logic SDK (`public/js/firebase.js`, five model makers). The app also asks Chrome directly whether the on-device model is available (`LanguageModel.availability()`), which only reads a status.
 
 | Feature | Inference mode | What leaves the device |
 |---|---|---|
@@ -79,7 +79,7 @@ Plain code, no AI: the slip list (word diff), the output guard, the first maskin
 
 - **Own essay, device only.** A personal statement is full of identifying details. There is no cloud fallback for your own text. Without the on-device model, the app offers sample mode instead.
 - **Explanation, cloud only.** Chrome's Prompt API accepts only English, Japanese, Spanish, German and French (Chrome Prompt API documentation, accessed 19 Nov 2026; the page says more languages are in development). An explanation in Indonesian has to come from the cloud.
-- **Samples, device first.** The sample essays are fictional and hold no personal data, so the cloud fallback is safe there. If the cloud cannot be reached, a stored example result is shown and labelled.
+- **Samples, device first.** The sample essays are fictional and hold no personal data, so the cloud fallback carries no personal data. If the cloud cannot be reached, a stored example result is shown and labelled.
 
 **Output guard.** It drops a change that deletes or rewrites content, moves a phrase of three or more words, changes a number written in digits or a negation, or only switches British and American spelling. It removes labels and notes the model adds, and rejects an answer that changes more than 40% of the words.
 
@@ -99,7 +99,7 @@ Plain code, no AI: the slip list (word diff), the output guard, the first maskin
 
 - The version 3 row is not a blind result: its tense rule was written after we had seen these 25 paragraphs.
 - Same output in all 3 runs: version 2 for 20 of 25 paragraphs, version 3 for 16 of 25. The raw rate of version 2 was 0.03 false edits per 100 words.
-- Verb tense that depends on a time word was missed most often. With version 3, three of the five errors still missed are tense errors.
+- Verb tense that depends on a time word is where version 3 still misses errors. Our own count from the raw results file: across the 3 runs, version 3 missed 4 different errors on these 25 paragraphs (2 verb tense, 1 noun number, 1 preposition; 11 of 156 error instances) and 1 more verb tense error on the 10 held-out paragraphs below (3 of 60 instances). Three of the 5 errors missed on the 35 paragraphs are tense errors.
 - The guard removed false edits of versions 1 and 2 and lost no error that the model had found. Its rules were written after that run, with those outputs in view, so this is not a blind test of the guard. In the evening session it changed none of the 135 answers.
 
 **Retest, internal test, 10 team-written held-out paragraphs, 20 errors, 3 runs, one laptop.** The answer key (`public/test/heldout.json`, SHA-256 `35596ae7...25d7`) was recorded before the model ran. Version 3 found 57 of 60 error instances and version 2 found 51 of 60, both without a false edit. Seven verbs that were already correct next to a time word stayed unchanged in all 3 runs (21 checks). The gap comes from two tense errors whose time word is named in the version 3 prompt, so it is not evidence for every time word.
@@ -133,7 +133,7 @@ These are internal-test numbers, not a study with real applicants.
 - Slips are counted per changed word. "every children deserve" becomes "every child deserves" and shows as two slips.
 - Masking also hides some ordinary words: "city" or "school" in the first masking test, and "Will", "Can" or "Do" at the start of a sentence when the next words look like a person ("Will, not talent, decides ..." becomes "[NAME], not talent, decides ..."). The explanation can be less exact then. You can edit the sentence before you send it.
 - A first name at the start of a sentence can stay readable to the code layer, for example before a verb that does not agree with it ("Will are my best friend"), before a modal ("Will might join") or before a dash or a bracket ("Will (my roommate) lent me ..."). Only the on-device layer and your own review can catch it then.
-- Sample mode without the on-device model calls the cloud model with a fixed instruction text. We tuned that text on the two bundled sample essays and measured it on the same two, so it says little about other essays. The free tier of the cloud model allows about 15 requests per minute (we saw HTTP 429 above that). When the limit is reached, the app shows the stored result of the sample and says so.
+- Sample mode without the on-device model calls the cloud model with a fixed instruction text. We tuned that text on the two bundled sample essays and measured it on the same two, so it says little about other essays. The free tier of the cloud model has a request limit: we saw HTTP 429 when we sent requests in quick succession. When the limit is reached, the app shows the stored result of the sample and says so.
 - A fix typed before the on-device model is ready is not judged, and that slip cannot be tried again.
 - The try-first judge is strict: in the tests above it turned down 5 to 8 of 24 right wordings and still accepted a few faulty ones. Its verdict is a hint. After two tries the suggested fix is shown, and you choose.
 
@@ -158,7 +158,7 @@ These are internal-test numbers, not a study with real applicants.
 
 ## FAQ for judges
 
-**Why does the app never rewrite the essay?** Scholarship programmes restrict AI-written applications. Chevening prohibits using AI to generate essay answers (Chevening FAQ, accessed 19 Nov 2026). The Australia Awards 2026 AI guide allows checking spelling and grammar but not drafting, rewriting or paraphrasing. The Rhodes Trust asks applicants to name the AI tool they used and how. None of this is an approval of this app. The coach proposes minimal grammar fixes, and every change needs an action by the writer.
+**Why does the app never rewrite the essay?** Some scholarship programmes restrict AI-written applications. Chevening prohibits using AI to generate essay answers (Chevening FAQ, accessed 19 Nov 2026). The Australia Awards 2026 AI guide allows checking spelling and grammar but not drafting, rewriting or paraphrasing. The Rhodes Trust asks applicants to name the AI tool they used and how. None of this is an approval of this app. The coach proposes minimal grammar fixes, and every change needs an action by the writer.
 
 **Why make me try the fix myself?** Students tend to rely on AI help instead of learning from it (Darvishi et al., 2024, *Computers & Education* 210), and deliberate friction improved writing outcomes in a similar writing task (Al-Damen et al., 2026, pre-proof).
 
@@ -168,7 +168,7 @@ These are internal-test numbers, not a study with real applicants.
 
 **Will this help my essay pass Turnitin or another AI detector?** We make no such claim and have not tested any detector. Detectors can flag human writing too (Liang et al., 2023), and the Australia Awards guide uses them as an indicative check only. What the app does is keep your own wording: it never paraphrases, and it shows how many of your words are kept.
 
-**Why not Chrome's Proofreader API?** The contest is about Firebase AI Logic, so every AI call in this app goes through its SDK.
+**Why not Chrome's Proofreader API?** The contest is about Firebase AI Logic, so every model call in this app goes through its SDK.
 
 ## Run locally
 
