@@ -135,7 +135,7 @@ test('the guard accepts every reference of both sets without dropping a fix', ()
 test('the test page has the two old buttons, the retest button and both anonymisation buttons', () => {
   const html = read('../public/test/index.html');
   const page = read('../public/test/test-page.js');
-  for (const id of ['run-sdk', 'run-direct', 'run-retest', 'run-pii', 'run-pii-v2']) {
+  for (const id of ['run-sdk', 'run-retest', 'run-pii', 'run-pii-v2']) {
     assert.ok(html.includes(`<button id="${id}">`), id);
     assert.ok(page.includes(`'${id}'`), id);
   }

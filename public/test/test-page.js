@@ -1,6 +1,6 @@
 // Test page controller. The Firebase path uses the same model setup as the app (js/firebase.js).
 import {
-  runCorrectionTest, runRetest, runAnonymisationTest, directPromptApiCorrector, downloadJson, fetchSet, withSetInfo,
+  runCorrectionTest, runRetest, runAnonymisationTest, downloadJson, fetchSet, withSetInfo,
   TEST_PROMPTS,
 } from './runner.js';
 import {
@@ -16,7 +16,7 @@ export const deps = {
 };
 
 const $ = (id) => document.getElementById(id);
-const BUTTONS = ['run-sdk', 'run-direct', 'run-retest', 'run-mt', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
+const BUTTONS = ['run-sdk', 'run-retest', 'run-mt', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
 // Machine-translation test (Nov 22): 10 Indonesian paragraphs translated by a team member with a machine
 // translator, prompt v3 only, 3 runs (30 calls). Rows carry dataset 'mt'.
 export const MT_SET_FILE = 'mt_paragraphs.json';
@@ -178,6 +178,5 @@ $('app-version').textContent = APP_VERSION;
 for (const id of Object.keys(JUDGE_SETS)) $(id).addEventListener('click', () => startJudgeTest(id));
 for (const id of Object.keys(PII_SETS)) $(id).addEventListener('click', () => startAnonymisationTest(id));
 $('run-sdk').addEventListener('click', () => start(firebaseCorrector));
-$('run-direct').addEventListener('click', () => start(directPromptApiCorrector));
 $('run-retest').addEventListener('click', () => start(firebaseCorrector, { retest: true }));
 $('run-mt').addEventListener('click', () => start(firebaseCorrector, { mt: true }));

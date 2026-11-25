@@ -2,7 +2,7 @@
   "name": "bha26-web",
   "private": true,
   "version": "0.1.0",
-  "description": "Private feedback on scholarship personal statements, built with Firebase AI Logic hybrid inference.",
+  "description": "On-device feedback on scholarship personal statements, built with Firebase AI Logic hybrid inference.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {

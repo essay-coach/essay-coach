@@ -5,7 +5,7 @@ An on-device coach for scholarship essays and personal statements, made for Indo
 Not affiliated with or endorsed by any scholarship programme. Check your programme's own rules.
 
 - Hosted app: https://bha26-essay-coach.web.app
-- Reproduce our test: https://bha26-essay-coach.web.app/test/ (published on purpose, so anyone can repeat the test)
+- Reproduce our test: https://bha26-essay-coach.web.app/test/ (published on purpose; to repeat it you need desktop Chrome with Gemini Nano 4 ready on the device)
 
 ## Value proposition
 
@@ -33,9 +33,9 @@ Many applicants write a rough draft themselves and then ask an AI tool to paraph
 
 Essay Coach therefore does not paraphrase, translate or polish. It proposes the smallest grammar fix, and you type it yourself first. It makes no promise about Turnitin or any other detector. Two plain-code features show how much of the essay is still yours: "Your own words kept" after a check, and "Bring back your own words" for a paragraph that a tool has already rewritten.
 
-## What works today (20 November 2026)
+## What works today (25 November 2026)
 
-In the code, with 260 automated tests that use stand-in models:
+In the code, with 264 automated tests that use stand-in models:
 
 - Paragraph check on the device, the slip list from a word diff, and the output guard.
 - Attempt-first fixing: the suggested fix stays hidden until you type your own. A typed fix that is not an exact match is judged on the device, in your own essay and in sample mode.
@@ -51,11 +51,11 @@ Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we me
 - The retest on 10 new paragraphs.
 - The two masking layers on the first masking set.
 - The second masking set and both try-first judge sets, on 21 November on a Windows laptop (Chrome 158).
+- Sample mode on 25 November on the same macOS laptop: with the on-device model ready, "Check this sample" sent no request and the SDK reported `on_device`. With the model reported as unavailable, the Network tab showed the App Check token request, a reCAPTCHA Enterprise request and one `generateContent` call to the cloud model.
 
 No recorded device test yet:
 
 - The cloud explanation call, the consent dialog and the app screen.
-- `PREFER_ON_DEVICE` in sample mode.
 - The Content Security Policy, which is sent in report-only mode for now.
 
 ## How we used Firebase AI Logic
@@ -68,7 +68,7 @@ The inference mode is chosen by data sensitivity. Every AI call goes through the
 | Judging the fix you typed, when it is not an exact match, in your own essay and in sample mode. Without a ready on-device model only an exact match is recognised, and the card says so | `ONLY_ON_DEVICE` | Nothing |
 | Second masking layer for one sentence | `ONLY_ON_DEVICE` | Nothing |
 | Explanation of one slip (Gemini in the cloud) | `ONLY_IN_CLOUD` | One masked sentence, the error category, the team's hint for that category and, once you have seen it, the suggested fix. Only after you see them and tap "Send this sentence" |
-| Sample mode, bundled fictional essays | `PREFER_ON_DEVICE` with the SDK's cloud fallback when the on-device model is ready, `ONLY_IN_CLOUD` when it is not | Fictional sample text, and a sample sentence you approve for an explanation, as you edited it. A fix you type is checked on the device only |
+| Sample mode, bundled fictional essays | `PREFER_ON_DEVICE` with the SDK's cloud fallback when the on-device model is ready, `ONLY_IN_CLOUD` when it is not | Fictional sample text, a fixed instruction text (listed in the panel), and a sample sentence you approve for an explanation, as you edited it. A fix you type is checked on the device only |
 
 Plain code, no AI: the slip list (word diff), the output guard, the first masking layer, the checks on each cloud answer, and the pattern profile.
 
@@ -128,6 +128,7 @@ These are internal-test numbers, not a study with real applicants.
 - Slips are counted per changed word. "every children deserve" becomes "every child deserves" and shows as two slips.
 - Masking also hides some ordinary words: "city" or "school" in the first masking test, and "Will", "Can" or "Do" at the start of a sentence when the next words look like a person ("Will, not talent, decides ..." becomes "[NAME], not talent, decides ..."). The explanation can be less exact then. You can edit the sentence before you send it.
 - A first name at the start of a sentence can stay readable to the code layer, for example before a verb that does not agree with it ("Will are my best friend"), before a modal ("Will might join") or before a dash or a bracket ("Will (my roommate) lent me ..."). Only the on-device layer and your own review can catch it then.
+- Sample mode without the on-device model calls the cloud model with a fixed instruction text. We tuned that text on the two bundled sample essays and measured it on the same two, so it says little about other essays. The free tier of the cloud model allows about 15 requests per minute (we saw HTTP 429 above that). When the limit is reached, the app shows the stored result of the sample and says so.
 - A fix typed before the on-device model is ready is not judged, and that slip cannot be tried again.
 - The try-first judge is strict: in the tests above it turned down 5 to 8 of 24 right wordings and still accepted a few faulty ones. Its verdict is a hint. After two tries the suggested fix is shown, and you choose.
 

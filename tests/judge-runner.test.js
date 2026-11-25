@@ -95,7 +95,7 @@ const downloads = [];
 page.deps.firebase = async () => fakeFirebase;
 page.deps.download = (data, name) => downloads.push({ data, name });
 
-const BUTTON_IDS = ['run-sdk', 'run-direct', 'run-retest', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
+const BUTTON_IDS = ['run-sdk', 'run-retest', 'run-pii', 'run-pii-v2', 'run-judge', 'run-judge-v2'];
 const STAMP = String.raw`\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$`;
 
 async function press(model) {

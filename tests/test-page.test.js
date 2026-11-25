@@ -79,7 +79,7 @@ const downloads = [];
 page.deps.firebase = async () => fakeFirebase;
 page.deps.download = (data, name) => downloads.push({ data, name });
 
-const BUTTON_IDS = ['run-sdk', 'run-direct', 'run-retest', 'run-mt', 'run-pii', 'run-pii-v2'];
+const BUTTON_IDS = ['run-sdk', 'run-retest', 'run-mt', 'run-pii', 'run-pii-v2'];
 const STAMP = String.raw`\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$`;
 
 async function press(id) {
@@ -255,4 +255,12 @@ test('the machine-translation test runs its own set with prompt v3 only and mark
   assert.deepEqual(data.prompts, ['v3']);
   assert.equal(data.results.length, 30);
   assert.ok(data.results.every((row) => row.dataset === 'mt' && row.prompt === 'v3'));
+});
+
+test('the public test page has no button that bypasses Firebase AI Logic', () => {
+  const html = readFileSync('public/test/index.html', 'utf8');
+  const page = readFileSync('public/test/test-page.js', 'utf8');
+  assert.ok(!html.includes('run-direct'));
+  assert.ok(!html.includes('Prompt API (fallback)'));
+  assert.ok(!page.includes('directPromptApiCorrector'));
 });

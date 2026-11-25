@@ -34,7 +34,7 @@ export const PROMPTS = {
 };
 
 // Prompt version the app uses for paragraph correction: 'v1', 'v2' or 'v3'.
-export const ACTIVE_PROMPT = 'v3'; // pending the Nov 24 retest
+export const ACTIVE_PROMPT = 'v3'; // chosen after the Nov 24 retest
 
 // The text of the active correction prompt.
 export function activePrompt() {
