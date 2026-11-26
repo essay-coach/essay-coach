@@ -53,7 +53,7 @@ Run on a device so far, on one macOS laptop on 19 November 2026 (see "What we me
 - The second masking set and both try-first judge sets, on 21 November on a Windows laptop (Chrome 158).
 - Sample mode on 25 November on the same macOS laptop: with the on-device model ready, "Check this sample" sent no request and the SDK reported `on_device`. With the app's own model call replayed with the on-device status set to unavailable (not a click on the screen), the Network tab showed the App Check token request, a reCAPTCHA Enterprise request and one `generateContent` call to the cloud model.
 
-On the hosted site (version 2026-11-25.2), in Chrome 158 on the same macOS laptop, on 25 November 2026:
+On the hosted site (version 2026-11-25.2), in Chrome 158 on the same macOS laptop, on 25 November 2026 (the site now runs version 2026-11-26.1, which removes the direct Prompt API code from the test page and rewords two sentences, one on the home page and one in the consent dialog; we did not repeat these runs on it, but all 35 hosted files were compared with the repository and the home page and test page load):
 
 - The sample screen, one cloud explanation of a fictional sentence with the consent dialog, and the answer in Indonesian. The log showed mode `ONLY_IN_CLOUD` and source `in_cloud`. This was one manual run, not a measurement.
 - The Content Security Policy is enforced (header `Content-Security-Policy`). We saw no violation event in that run.
