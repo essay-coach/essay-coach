@@ -9,7 +9,7 @@ Not affiliated with or endorsed by any scholarship programme. Check your program
 
 ## Value proposition
 
-Gemini Nano 4 checks the grammar of your essay inside Chrome, so your full essay never leaves your computer, and you try each fix yourself before you see the suggestion. When you ask why something is wrong, one masked sentence that you have reviewed goes to the cloud, and Gemini explains the slip by comparing English with Indonesian grammar.
+Gemini Nano 4 checks the grammar of your essay inside Chrome, so your full essay never leaves your computer, and it asks you to try your own fix before it shows the suggestion. When you ask why something is wrong, one masked sentence that you have reviewed goes to the cloud, and Gemini explains the slip by comparing English with Indonesian grammar.
 
 The contest FAQ calls the on-device model Gemini Nano 4. The Chrome flag that turns it on is called "Gemma 4 for Built-in AI".
 
@@ -31,14 +31,14 @@ Some applicants write a rough draft themselves and then ask an AI tool to paraph
 - The Australia Awards 2026 AI guide allows checking spelling and grammar, but not rewriting, paraphrasing or polishing your writing to sound more professional. It says that written and spoken communication may be assessed in interviews, that writing which does not match how you speak may raise concerns about authenticity, and that AI detection tools are used for indicative checks only.
 - AI detectors can also flag text that a person wrote. In one study, seven GPT detectors of March 2023 flagged on average 61.22% of 91 human-written TOEFL essays as AI-generated, while essays by US eighth graders were classified almost perfectly (Liang et al., 2023, *Patterns*). The essays came from one Chinese education forum, not from Indonesian applicants, and Turnitin was not among the detectors tested.
 
-Essay Coach therefore does not paraphrase, translate or polish. It proposes the smallest grammar fix, and you type it yourself first. It makes no promise about Turnitin or any other detector. Two plain-code features show how much of the essay is still yours: "Your own words kept" after a check, and "Bring back your own words" for a paragraph that a tool has already rewritten.
+Essay Coach therefore does not paraphrase, translate or polish. It proposes the smallest grammar fix, and it asks you to try your own fix first. It makes no promise about Turnitin or any other detector. Two plain-code features show how much of the essay is still yours: "Your own words kept" after a check, and "Bring back your own words" for a paragraph that a tool has already rewritten.
 
 ## What works today (25 November 2026)
 
 In the code, with 264 automated tests that use stand-in models:
 
 - Paragraph check on the device, the slip list from a word diff, and the output guard.
-- Attempt-first fixing: the suggested fix stays hidden until you type your own. A typed fix that is not an exact match is judged on the device, in your own essay and in sample mode.
+- Attempt-first fixing: the suggested fix stays hidden until you try your own or choose "Show the fix". Optional punctuation suggestions, and slips with nothing to retype, show the fix at once. A typed fix that is not an exact match is judged on the device, in your own essay and in sample mode.
 - Masking of one sentence, the consent dialog, and the cloud explanation in Indonesian and English.
 - A pattern profile across drafts, kept on this computer without essay text.
 - "Your own words kept": after a check, the share of your words that are still in the essay with your decisions. Plain code, no AI.
