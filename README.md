@@ -1,4 +1,4 @@
-# Essay Coach (working title)
+# Essay Coach
 
 An on-device coach for scholarship essays and personal statements, made for Indonesian applicants and built with **Firebase AI Logic hybrid inference** in Chrome.
 
@@ -26,7 +26,7 @@ These numbers describe the setting. They do not say how many people will use thi
 
 ## Paraphrasing, translation and AI detectors
 
-Many applicants write a rough draft themselves and then ask an AI tool to paraphrase it so it sounds polished. Others speak English well but write it with difficulty, so they translate their Indonesian draft with a machine translator and then ask an AI tool to make it sound professional. In both cases the essay stops sounding like the person who will sit the interview.
+Some applicants write a rough draft themselves and then ask an AI tool to paraphrase it so it sounds polished. Others speak English well but write it with difficulty, so they translate their Indonesian draft with a machine translator and then ask an AI tool to make it sound professional. In both cases the essay can stop sounding like the person who will sit the interview.
 
 - The Australia Awards 2026 AI guide allows checking spelling and grammar, but not rewriting, paraphrasing or polishing your writing to sound more professional. It says that written and spoken communication may be assessed in interviews, that writing which does not match how you speak may raise concerns about authenticity, and that AI detection tools are used for indicative checks only.
 - AI detectors can also flag text that a person wrote. In one study, seven GPT detectors of March 2023 flagged on average 61.22% of 91 human-written TOEFL essays as AI-generated, while essays by US eighth graders were classified almost perfectly (Liang et al., 2023, *Patterns*). The essays came from one Chinese education forum, not from Indonesian applicants, and Turnitin was not among the detectors tested.
