@@ -45,7 +45,7 @@ test('test page: both anonymisation buttons, the version line, and every file th
   assert.match(html, /<button id="run-pii">Run anonymisation test<\/button>/);
   assert.match(html, /<button id="run-pii-v2">Run anonymisation test, new set \(Nov 20\)<\/button>/);
   assert.match(html, /<p>App version: <b id="app-version">not loaded yet<\/b>\. Every result file records this version, the name of\s+the set file it ran and the SHA-256 of that file\.<\/p>/);
-  // 30 sentences: the count in the hash note of the new set (Nov 20) and in the subject of commit c2cbe4f.
+  // 30 sentences: the count in the hash note of the new set (Nov 20) and in the subject of commit b224dcb.
   assert.match(html, /The second button runs the same test on a new set of 30 fictional sentences, added on Nov 20\. Its result\s+file has <code>v2<\/code> in its name\./);
   assert.doesNotMatch(html, /\b(?:delve|leverage|robust|seamless|pivotal|showcase|foster|empower|unlock)/i);
   // Checked by name only. The new set (pii_sentences_v2.json) is a blind set and is not opened here.
