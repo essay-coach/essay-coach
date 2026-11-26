@@ -158,7 +158,7 @@ These are internal-test numbers, not a study with real applicants.
 
 ## FAQ for judges
 
-**Why does the app never rewrite the essay?** Some scholarship programmes restrict AI-written applications. Chevening prohibits using AI to generate essay answers (Chevening FAQ, accessed 19 Nov 2026). The Australia Awards 2026 AI guide allows checking spelling and grammar but not drafting, rewriting or paraphrasing. The Rhodes Trust asks applicants to name the AI tool they used and how. None of this is an approval of this app. The coach proposes minimal grammar fixes, and every change needs an action by the writer.
+**Why does the app never rewrite the essay?** Some scholarship programmes restrict AI-written applications. Chevening prohibits using AI to generate essay answers (Chevening FAQ, read on 19 and 26 Nov 2026, same wording). The Australia Awards 2026 AI guide allows checking spelling and grammar but not drafting, rewriting or paraphrasing. The Rhodes Trust asks applicants to name the AI tool they used and how. None of this is an approval of this app. The coach proposes minimal grammar fixes, and every change needs an action by the writer.
 
 **Why make me try the fix myself?** Students tend to rely on AI help instead of learning from it (Darvishi et al., 2024, *Computers & Education* 210), and deliberate friction improved writing outcomes in a similar writing task (Al-Damen et al., 2026, pre-proof).
 
