@@ -326,7 +326,7 @@ test('consent dialog: focus on "Don\'t send", editable sentence, Send disabled w
     assert.equal(first.send.disabled, false);
     const text = first.dialog.textContent;
     assert.equal(CONSENT_TITLE, 'Send this one sentence to the cloud?');
-    assert.equal(CONSENT_NOTICE, "Only what you see here is sent, to Google's Gemini API through Firebase AI Logic. This project uses the free tier: Google may use what is sent to improve its products, and human reviewers may read it. Do not send personal details.");
+    assert.equal(CONSENT_NOTICE, "Only what you see here, plus a fixed instruction written by the team, is sent to Google's Gemini API through Firebase AI Logic. This project uses the free tier: Google may use what is sent to improve its products, and human reviewers may read it. Do not send personal details.");
     // Finding Q02 (Nov 20): the project stores every request (sampling rate 100%, claim K28), so the notice
     // does not say "sampled", and it says that the team can read what is sent (writing rule K32).
     // The team chose this wording on Nov 20, with that point first.

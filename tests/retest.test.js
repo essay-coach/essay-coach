@@ -142,16 +142,3 @@ test('the test page has the two old buttons, the retest button and both anonymis
   assert.match(html, /Run retest \(Nov 24\)/);
   // What each button does, with a stand-in model, is in tests/test-page.test.js.
 });
-
-test('the runner is still usable as a Console snippet: exports start a line, and nothing is imported', () => {
-  // scripts/build_console_snippet.py removes "export " at the start of a line and pastes the rest into
-  // one function, so every export has to be a plain declaration.
-  const source = read('../public/test/runner.js');
-  const exported = source.match(/^export .*$/gm);
-  assert.ok(exported.length >= 12);
-  for (const line of exported) assert.match(line, /^export (?:const|function|async function) [A-Za-z0-9_]+\b/, line);
-  assert.equal(/^[ \t]+export\s|\bexport\s*\{|\bexport default\b/m.test(source), false);
-  for (const name of ['runAnonymisationTest', 'sha256Hex', 'fetchSet', 'withSetInfo']) {
-    assert.match(source, new RegExp(`^export (?:async )?function ${name}\\(`, 'm'), name);
-  }
-});

@@ -5,7 +5,7 @@
 // asks for it by name, and the stand-in fetch below answers with a few sentences of the first set instead.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { installFakeDom } from './helpers/fake-dom.js';
 import { APP_VERSION } from '../public/js/version.js';
@@ -263,4 +263,26 @@ test('the public test page has no button that bypasses Firebase AI Logic', () =>
   assert.ok(!html.includes('run-direct'));
   assert.ok(!html.includes('Prompt API (fallback)'));
   assert.ok(!page.includes('directPromptApiCorrector'));
+});
+
+test('no file served from public/ calls the browser Prompt API directly', () => {
+  // Every model call goes through the Firebase AI Logic SDK, as the README says. A direct call to
+  // LanguageModel would bypass it, so no served file may hold one, and the old Console snippets are gone.
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
+    e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  const served = walk('public').filter((f) => /\.(?:js|html)$/.test(f));
+  assert.ok(served.length > 10);
+  for (const file of served) {
+    const source = readFileSync(file, 'utf8');
+    assert.doesNotMatch(source, /directPromptApiCorrector|prompt-api-direct/, file);
+    // The one allowed use is the status check in controller.js (api.availability), which reads no model output.
+    if (file === 'public/js/controller.js') {
+      assert.equal(source.match(/\bLanguageModel\b/g).length, 1, file);
+      assert.doesNotMatch(source, /\bapi\.(?:create|prompt|promptStreaming|clone)\b/, file);
+    } else {
+      assert.doesNotMatch(source, /\bLanguageModel\b/, file);
+    }
+  }
+  assert.ok(!existsSync('public/test/console_snippet.js'));
+  assert.ok(!existsSync('public/test/console_snippet_retest.js'));
 });

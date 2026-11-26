@@ -3,9 +3,9 @@
 // Scoring happens later from the answer key (scripts/score_test.py), so this file only collects data.
 // It also holds the loop of the anonymisation test and the helpers that stamp a result file with the
 // set file, its hash and the app version (see the end of the file).
-// This file has no imports, so scripts/build_console_snippet.py can turn it into a DevTools Console snippet
-// for the fallback path that does not need Firebase. tests/retest.test.js checks that the prompt texts
-// below are the same as in js/config.js.
+// Every model call of the test page goes through the Firebase AI Logic SDK (see test-page.js); this file
+// has no model code of its own. tests/retest.test.js checks that the prompt texts below are the same as
+// in js/config.js.
 
 export const PROMPT_V1 = 'Correct the grammar of the following paragraph. Return only the corrected paragraph.';
 export const PROMPT_V2 = [
@@ -40,8 +40,6 @@ export const CORRECTED_SCHEMA = {
   additionalProperties: false,
 };
 
-const ENGLISH = [{ type: 'text', languages: ['en'] }];
-
 // Reads the corrected paragraph from a model answer. Prompts v2 and v3 answer in JSON.
 export function readCorrected(raw, json) {
   const text = String(raw ?? '').trim();
@@ -51,30 +49,6 @@ export function readCorrected(raw, json) {
   } catch {
     return text;
   }
-}
-
-// Corrector that calls Chrome's Prompt API directly (fallback path, no Firebase).
-export async function directPromptApiCorrector() {
-  if (!('LanguageModel' in self)) throw new Error('LanguageModel is not available in this browser.');
-  const availability = await LanguageModel.availability({ expectedInputs: ENGLISH, expectedOutputs: ENGLISH });
-  if (availability !== 'available') throw new Error(`On-device model is "${availability}", not "available".`);
-  const base = await LanguageModel.create({ expectedInputs: ENGLISH, expectedOutputs: ENGLISH });
-  return {
-    path: 'prompt-api-direct',
-    availability,
-    async correct(promptText, json) {
-      // A fresh copy of the session for every call, so earlier paragraphs do not influence the next one.
-      const session = typeof base.clone === 'function'
-        ? await base.clone()
-        : await LanguageModel.create({ expectedInputs: ENGLISH, expectedOutputs: ENGLISH });
-      try {
-        const raw = await session.prompt(promptText, json ? { responseConstraint: CORRECTED_SCHEMA } : undefined);
-        return { raw, source: 'on_device' };
-      } finally {
-        session.destroy?.();
-      }
-    },
-  };
 }
 
 // Options: runs, prompts = [{ version, text, json }] (default: v1 and v2), dataset (label written to every

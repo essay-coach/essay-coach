@@ -17,7 +17,7 @@ import {
 import { openExplanationCache } from './store.js';
 
 export const CONSENT_TITLE = 'Send this one sentence to the cloud?';
-export const CONSENT_NOTICE = "Only what you see here is sent, to Google's Gemini API through Firebase AI Logic. "
+export const CONSENT_NOTICE = "Only what you see here, plus a fixed instruction written by the team, is sent to Google's Gemini API through Firebase AI Logic. "
   + 'This project uses the free tier: Google may use what is sent to improve its products, and human reviewers may read it. '
   + 'Do not send personal details.';
 // Read in the Firebase console on Nov 20, 2026: AI monitoring is switched on for this project and its
