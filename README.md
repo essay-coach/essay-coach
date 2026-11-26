@@ -65,7 +65,7 @@ No recorded device test yet:
 
 ## How we used Firebase AI Logic
 
-The inference mode is chosen by data sensitivity. Every model call that the app and the test page make goes through the Firebase AI Logic SDK (`public/js/firebase.js`, five model makers). The app also asks Chrome directly whether the on-device model is available (`LanguageModel.availability()`), which only reads a status.
+The inference mode is chosen by data sensitivity. Every model call that the app and the test page make goes through the Firebase AI Logic SDK (`public/js/firebase.js`, five model makers). The app also asks Chrome directly whether the on-device model is available (`LanguageModel.availability()`), which only reads a status. Before version 2026-11-25.2 the test page also had a fallback button that called Chrome's Prompt API directly. The five result files in `docs/results` were not made with it (each records the path `firebase-sdk-only-on-device`). The button was removed in 2026-11-25.2, and its code and two Console snippets that used that code were removed in 2026-11-26.1. All of them remain in the git history.
 
 | Feature | Inference mode | What leaves the device |
 |---|---|---|
