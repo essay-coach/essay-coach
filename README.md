@@ -9,7 +9,7 @@ Not affiliated with or endorsed by any scholarship programme. Check your program
 
 ## Value proposition
 
-Gemini Nano 4 checks the grammar of your essay inside Chrome, so your full essay never leaves your computer, and it asks you to try your own fix before it shows the suggestion. When you ask why something is wrong, one masked sentence that you have reviewed goes to the cloud, and Gemini explains the slip by comparing English with Indonesian grammar.
+Gemini Nano 4 checks the grammar of your essay inside Chrome, so your full essay never leaves your computer, and the app asks you to try your own fix before it shows the suggestion. When you ask why something is wrong, one masked sentence that you have reviewed goes to the cloud, and Gemini explains the slip by comparing English with Indonesian grammar.
 
 The contest FAQ calls the on-device model Gemini Nano 4. The Chrome flag that turns it on is called "Gemma 4 for Built-in AI".
 
